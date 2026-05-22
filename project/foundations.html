@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>02 · Brand Foundations — Tafi Brand System</title>
+<link rel="stylesheet" href="colors_and_type.css" />
+<link rel="stylesheet" href="brand-system-shared.css" />
+<style>
+  /* ── Color swatches ─────────────────────────── */
+  .swatch-group { margin-bottom: 32px; }
+  .swatch-group-title {
+    font-family: var(--font-family-body);
+    font-weight: 700; font-size: 13px;
+    text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--fg3); margin-bottom: 16px;
+  }
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 12px;
+  }
+  .swatch {
+    border-radius: var(--radius-m);
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .swatch .chip { height: 88px; position: relative; }
+  .swatch .chip .token {
+    position: absolute; bottom: 8px; left: 10px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 10px; padding: 2px 6px;
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--fg1); border-radius: 4px;
+  }
+  .swatch .chip.dark .token { background: rgba(27,24,25,0.6); color: white; }
+  .swatch .meta { padding: 10px 12px; font-size: 12px; }
+  .swatch .meta .name { font-weight: 600; color: var(--fg1); }
+  .swatch .meta .hex { color: var(--fg3); font-family: ui-monospace, monospace; }
+
+  /* Semantic tokens table */
+  .sem-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 16px;
+  }
+  .sem-table th, .sem-table td {
+    text-align: left; padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sem-table thead th {
+    font-family: ui-monospace, monospace;
+    font-size: 11px; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--fg3);
+    font-weight: 600;
+  }
+  .sem-table td.tok {
+    font-family: ui-monospace, monospace;
+    color: var(--color-primary-tafi-08);
+    white-space: nowrap;
+  }
+  .sem-table td.chip { width: 36px; }
+  .sem-table td.chip div {
+    width: 24px; height: 24px;
+    border-radius: 6px;
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+  .sem-table td.ref {
+    font-family: ui-monospace, monospace;
+    font-size: 11px; color: var(--fg3);
+  }
+
+  /* Typography specimens */
+  .specimen {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 32px;
+    padding: 24px 0;
+    border-top: 1px solid var(--border);
+    align-items: baseline;
+  }
+  .specimen:first-of-type { border-top: 0; padding-top: 0; }
+  .specimen .label {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px; color: var(--fg3);
+    line-height: 1.5;
+  }
+  .specimen .label .cls { color: var(--color-primary-tafi-07); }
+  .specimen .sample { color: var(--fg1); }
+
+  /* Style tokens */
+  .style-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 16px;
+  }
+  .elev-tile, .radius-tile, .border-tile {
+    background: var(--color-gray-11);
+    aspect-ratio: 1 / 1;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 16px; text-align: center;
+  }
+  .elev-tile { border: 1px solid var(--border); border-radius: var(--radius-m); }
+  .radius-tile { background: var(--color-primary-tafi-02); color: var(--color-primary-tafi-09); }
+  .border-tile { border-radius: var(--radius-m); background: var(--bg2); }
+  .elev-tile .name, .radius-tile .name, .border-tile .name {
+    font-family: var(--font-family-body); font-weight: 700;
+    font-size: 13px; margin-bottom: 6px;
+  }
+  .elev-tile .val, .radius-tile .val, .border-tile .val {
+    font-family: ui-monospace, monospace;
+    font-size: 11px; opacity: 0.7;
+  }
+  .elev-tile[data-s="s"]  { box-shadow: var(--shadow-s); }
+  .elev-tile[data-s="m"]  { box-shadow: var(--shadow-m); }
+  .elev-tile[data-s="l"]  { box-shadow: var(--shadow-l); }
+  .elev-tile[data-s="xl"] { box-shadow: var(--shadow-xl); }
+  .elev-tile[data-s="brand"] { box-shadow: var(--shadow-brand); }
+
+  /* Spacing scale */
+  .space-row {
+    display: grid;
+    grid-template-columns: 140px 1fr 80px;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+  }
+  .space-row:first-child { border-top: 0; }
+  .space-row .token-name {
+    font-family: ui-monospace, monospace;
+    font-size: 12px; color: var(--fg2);
+  }
+  .space-bar {
+    height: 16px;
+    background: var(--color-primary-tafi-03);
+    border-radius: 4px;
+  }
+  .space-row .px {
+    font-size: 12px; color: var(--fg3);
+    text-align: right; font-family: ui-monospace, monospace;
+  }
+
+  /* Layout grid demo */
+  .grid-demo {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 12px;
+    padding: 16px;
+    background: var(--bg2);
+    border-radius: var(--radius-m);
+    border: 1px solid var(--border);
+  }
+  .grid-demo .col {
+    background: var(--color-primary-tafi-02);
+    border-radius: 4px;
+    height: 56px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: ui-monospace, monospace;
+    font-size: 10px;
+    color: var(--color-primary-tafi-08);
+  }
+
+  /* Photography — Dirección de arte */
+  .photo-intro {
+    display: grid; grid-template-columns: 1.3fr 1fr;
+    gap: 32px; align-items: center;
+    padding: 40px; margin: 24px 0 40px;
+    background: var(--color-primary-tafi-02);
+    border-radius: var(--radius-xl);
+  }
+  .photo-intro h3 { margin: 0 0 12px; font-family: var(--font-family-display);
+    font-weight: 700; font-size: 36px; line-height: 1.1; letter-spacing: -0.02em; color: var(--fg1); }
+  .photo-intro p { font-size: 15px; line-height: 1.55; color: var(--fg2); margin: 0; }
+  .photo-intro .rule {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;
+    margin-top: 20px; font-family: ui-monospace, monospace; font-size: 11px;
+  }
+  .photo-intro .rule > div {
+    padding: 10px 12px; border-radius: var(--radius-s);
+    background: white; color: var(--fg1);
+  }
+  .photo-intro .rule strong { display: block; font-family: var(--font-family-display);
+    font-size: 20px; color: var(--color-primary-tafi-07); font-weight: 700; }
+
+  /* Principio = real token row from Figma */
+  .photo-principle {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 56px;
+    align-items: center; margin-bottom: 40px;
+  }
+  .photo-principle.reverse { grid-template-columns: 1fr 1fr; }
+  .photo-principle.reverse .photo-principle-text { order: 2; }
+  .photo-principle-img {
+    aspect-ratio: 600/364;
+    border-radius: var(--radius-xxl);
+    overflow: hidden; border: 1px solid var(--border);
+    background: #FBF9F9 center/cover no-repeat;
+    position: relative;
+  }
+  .photo-principle-img .num {
+    position: absolute; top: 16px; left: 20px;
+    font-family: ui-monospace, monospace; font-size: 11px;
+    background: rgba(255,255,255,0.9); color: var(--fg1);
+    padding: 4px 10px; border-radius: 999px;
+  }
+  .photo-principle-text h4 {
+    font-family: var(--font-family-body);
+    font-weight: 700; font-size: 22px;
+    color: var(--fg1); margin: 0 0 10px;
+  }
+  .photo-principle-text p {
+    font-size: 14px; line-height: 1.55; color: var(--fg3);
+    margin: 0; white-space: pre-line;
+  }
+  .photo-avoid {
+    padding: 28px 32px; margin-top: 32px;
+    background: #FBE0E5; border-radius: var(--radius-xl);
+    border-left: 4px solid #CF2541;
+  }
+  .photo-avoid h3 { margin: 0 0 12px; font-family: var(--font-family-display);
+    font-weight: 700; font-size: 24px; color: #8A1829; }
+  .photo-avoid ul { margin: 0; padding-left: 22px; color: #8A1829; font-size: 14px; line-height: 1.8; }
+
+  /* Legacy photo tile (unused but kept so CSS validates) */
+  .photo-tile { display: none; }
+  .photo-tile .ph {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 8px;
+    color: white;
+    font-family: var(--font-family-body);
+    font-size: 13px;
+    text-align: center;
+    padding: 24px;
+    background-size: cover;
+  }
+  .photo-tile .ph .eyebrow {
+    font-family: ui-monospace, monospace;
+    font-size: 10px; opacity: 0.85;
+    text-transform: uppercase; letter-spacing: 0.14em;
+  }
+  .photo-tile .ph h4 {
+    font-family: var(--font-family-display);
+    font-weight: 700; font-size: 20px;
+    margin: 0; line-height: 1.1;
+  }
+  .photo-tile .ph p { margin: 0; font-size: 12px; opacity: 0.9; line-height: 1.4; }
+  .photo-tile[data-s="1"] .ph { background: linear-gradient(135deg, #FF80B2 0%, #EB4789 100%); }
+  .photo-tile[data-s="2"] .ph { background: linear-gradient(135deg, #FBE9F0 0%, #F7A1C3 100%); color: #9F144C; }
+  .photo-tile[data-s="3"] .ph { background: linear-gradient(135deg, #1B1819 0%, #353132 100%); }
+  .photo-tile[data-s="4"] .ph { background: linear-gradient(135deg, #BAF15B 0%, #8DC43A 100%); color: #1B1819; }
+  .photo-tile[data-s="5"] .ph { background: linear-gradient(135deg, #61A6FA 0%, #3479E9 100%); }
+  .photo-tile[data-s="6"] .ph { background: linear-gradient(135deg, #B7A6FD 0%, #8A75E6 100%); }
+
+  .photo-do-dont {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 16px; margin-top: 24px;
+  }
+  .photo-do-dont .side {
+    padding: 20px 24px;
+    border-radius: var(--radius-l);
+    font-size: 14px; line-height: 1.6;
+  }
+  .photo-do-dont .side.do {
+    background: #E4F7EF; color: #0A7A55;
+  }
+  .photo-do-dont .side.dont {
+    background: #FBE0E5; color: #8A1829;
+  }
+  .photo-do-dont h4 {
+    font-family: var(--font-family-display);
+    font-weight: 700; font-size: 18px;
+    margin: 0 0 10px;
+  }
+  .photo-do-dont ul { margin: 0; padding-left: 18px; }
+  .photo-do-dont li { margin: 4px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="ds-topnav">
+    <a href="index.html">Índice</a>
+    <a href="brand-system.html">Brand System</a>
+    <a href="product-components.html">Product Components</a>
+    <span class="sep"></span>
+    <span class="tag">02 · Foundations</span>
+  </nav>
+
+  <div class="ds-breadcrumb">
+    <a href="brand-system.html">Brand System</a>
+    <span class="arrow">›</span>
+    <span>02 — Brand Foundations</span>
+  </div>
+
+  <header class="hero">
+    <div class="eyebrow">02 · Brand Foundations</div>
+    <h1>Fundaciones.</h1>
+    <p>Los átomos del sistema: color (global y semántico), tipografía, styles (elevación,
+      bordes, radios, spacing, grids) y fotografía. Si algo se usa en más de un lugar,
+      vive acá como token.</p>
+    <span data-tafi-logo="wordmark" data-color="white" data-width="96"
+          style="position:absolute;top:48px;right:64px;"></span>
+  </header>
+
+  <div class="in-page-toc">
+    <span class="title">En esta página</span>
+    <a href="#colors">2.1 Colors</a>
+    <a href="#typography">2.2 Typography</a>
+    <a href="#styles">2.3 Styles</a>
+    <a href="#photography">2.4 Fotografía</a>
+  </div>
+
+  <!-- 2.1 COLORS -->
+  <section class="block" id="colors">
+    <div class="section-num">2.1 · Colors</div>
+    <h2>Color</h2>
+    <p class="sub">La paleta sigue la regla <strong>40-20-10-30</strong>:
+      40% rosa primario, 20% grises, 10% acentos (lime/blue/violet), 30% blanco/fondo.
+      Los secundarios nunca son protagonistas — acentúan, no dominan.</p>
+
+    <h3>Global Colors</h3>
+    <p class="sub" style="margin-bottom:16px;">Tokens primitivos — referenciables por hex y por número. No cambian entre themes.</p>
+
+    <div class="swatch-group">
+      <div class="swatch-group-title">Primary · Tafi Pink</div>
+      <div class="swatches" id="sw-primary"></div>
+    </div>
+
+    <div class="swatch-group">
+      <div class="swatch-group-title">Grays + Neutrales</div>
+      <div class="swatches" id="sw-gray"></div>
+    </div>
+
+    <div class="swatch-group">
+      <div class="swatch-group-title">Secondary · acentos (10%)</div>
+      <div class="swatches" id="sw-secondary"></div>
+    </div>
+
+    <div class="swatch-group">
+      <div class="swatch-group-title">Functional</div>
+      <div class="swatches" id="sw-functional"></div>
+    </div>
+
+    <h3 style="margin-top:40px;">Semantic Colors</h3>
+    <p class="sub" style="margin-bottom:16px;">Tokens con significado — usalos en lugar de los hex directos.
+      Si Tafi cambia de theme (light/dark), cambian estos apuntando a otros global tokens.</p>
+
+    <table class="sem-table">
+      <thead>
+        <tr><th>Token</th><th></th><th>Rol</th><th>Apunta a</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="tok">--fg1</td>   <td class="chip"><div style="background:#1B1819"></div></td> <td>Texto principal</td>     <td class="ref">--color-gray-01</td></tr>
+        <tr><td class="tok">--fg2</td>   <td class="chip"><div style="background:#353132"></div></td> <td>Texto secundario</td>    <td class="ref">--color-gray-02</td></tr>
+        <tr><td class="tok">--fg3</td>   <td class="chip"><div style="background:#6B6164"></div></td> <td>Texto terciario</td>     <td class="ref">--color-gray-03</td></tr>
+        <tr><td class="tok">--bg1</td>   <td class="chip"><div style="background:#FFFFFF"></div></td> <td>Fondo principal</td>     <td class="ref">--color-gray-11</td></tr>
+        <tr><td class="tok">--bg2</td>   <td class="chip"><div style="background:#F7F3F4"></div></td> <td>Fondo suave</td>         <td class="ref">--color-gray-10</td></tr>
+        <tr><td class="tok">--border</td><td class="chip"><div style="background:#EEE8E9"></div></td> <td>Bordes y divisores</td>  <td class="ref">--color-gray-09</td></tr>
+        <tr><td class="tok">--color-brand</td>   <td class="chip"><div style="background:#FF80B2"></div></td> <td>Color de marca — CTA, logo</td>   <td class="ref">--color-primary-tafi-05</td></tr>
+        <tr><td class="tok">--color-success</td> <td class="chip"><div style="background:#10B77F"></div></td> <td>Confirmaciones</td>               <td class="ref">#10B77F</td></tr>
+        <tr><td class="tok">--color-warning</td> <td class="chip"><div style="background:#EAAD00"></div></td> <td>Advertencias</td>                 <td class="ref">#EAAD00</td></tr>
+        <tr><td class="tok">--color-error</td>   <td class="chip"><div style="background:#CF2541"></div></td> <td>Errores destructivos</td>         <td class="ref">#CF2541</td></tr>
+        <tr><td class="tok">--color-info</td>    <td class="chip"><div style="background:#3479E9"></div></td> <td>Info neutral</td>                 <td class="ref">#3479E9</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="margin-top:40px;">Tokens Test</h3>
+    <p class="sub" style="margin-bottom:16px;">Smoke test: los semánticos deben pintar correctamente sobre cada superficie.</p>
+
+    <div class="cols-2">
+      <div style="background:var(--bg1);border:1px solid var(--border);border-radius:var(--radius-m);padding:24px;">
+        <div style="font-family:ui-monospace,monospace;font-size:11px;color:var(--fg3);margin-bottom:12px;">--bg1 + --fg1/2/3</div>
+        <p style="color:var(--fg1);font-size:16px;margin:0 0 4px;font-weight:600;">Texto principal (--fg1)</p>
+        <p style="color:var(--fg2);font-size:14px;margin:0 0 4px;">Texto secundario (--fg2)</p>
+        <p style="color:var(--fg3);font-size:13px;margin:0;">Texto terciario (--fg3)</p>
+      </div>
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-m);padding:24px;">
+        <div style="font-family:ui-monospace,monospace;font-size:11px;color:var(--fg3);margin-bottom:12px;">--bg2 + --color-brand</div>
+        <button style="background:var(--color-brand);color:white;border:0;padding:10px 18px;border-radius:999px;font-weight:600;cursor:pointer;">CTA principal</button>
+        <span style="margin-left:12px;color:var(--color-success);font-weight:600;font-size:14px;">✓ Success</span>
+        <span style="margin-left:12px;color:var(--color-error);font-weight:600;font-size:14px;">✗ Error</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2.2 TYPOGRAPHY -->
+  <section class="block" id="typography">
+    <div class="section-num">2.2 · Typography</div>
+    <h2>Tipografía</h2>
+    <p class="sub">
+      <strong>Goldplay Alt</strong> (display) para titulares — personalidad, calidez, redondez.
+      <strong>Be Vietnam Pro</strong> (body) para todo lo demás — legible y neutra.
+      La familia <strong>Goldplay</strong> (sister face) está disponible como variante para
+      composiciones que piden más estructura.
+    </p>
+
+    <h3>Familias</h3>
+    <div class="specimen">
+      <div class="label"><div class="cls">Goldplay Alt</div><div>Display · 7 pesos tipográficos</div></div>
+      <div class="sample" style="font-family: var(--font-family-display); font-size: 48px; line-height: 1.05; letter-spacing: -0.02em;">
+        <div style="font-weight: 100;">Thin · Dulces por dentro</div>
+        <div style="font-weight: 300;">Light · Dulces por dentro</div>
+        <div style="font-weight: 400;">Regular · Dulces por dentro</div>
+        <div style="font-weight: 600;">SemiBold · Dulces por dentro</div>
+        <div style="font-weight: 800;">Bold · Dulces por dentro</div>
+      </div>
+    </div>
+
+    <div class="specimen">
+      <div class="label"><div class="cls">Be Vietnam Pro</div><div>UI / body · 4 pesos tipográficos</div></div>
+      <div class="sample" style="font-family: var(--font-family-body); font-size: 24px; line-height: 1.3;">
+        <div style="font-weight: 400;">Regular — Manejá tu dinero con claridad.</div>
+        <div style="font-weight: 500;">Medium — Manejá tu dinero con claridad.</div>
+        <div style="font-weight: 600;">SemiBold — Manejá tu dinero con claridad.</div>
+        <div style="font-weight: 700;">Bold — Manejá tu dinero con claridad.</div>
+      </div>
+    </div>
+
+    <h3>Escala tipográfica</h3>
+    <div class="specimen">
+      <div class="label"><div class="cls">.tf-title-l</div><div>Goldplay 84/80</div><div>Bold</div></div>
+      <div class="sample tf-title-l">Dulces por dentro.</div>
+    </div>
+    <div class="specimen">
+      <div class="label"><div class="cls">.tf-title-m</div><div>Goldplay 72/72</div></div>
+      <div class="sample tf-title-m">Tu dinero, más simple.</div>
+    </div>
+    <div class="specimen">
+      <div class="label"><div class="cls">.tf-title-s</div><div>Goldplay 56/56</div></div>
+      <div class="sample tf-title-s">Cuentas y tarjetas sin vueltas</div>
+    </div>
+    <div class="specimen">
+      <div class="label"><div class="cls">.tf-h1</div><div>Be Vietnam 32/36 · Bold</div></div>
+      <div class="sample tf-h1">Beneficios para ti y tu comercio</div>
+    </div>
+    <div class="specimen">
+      <div class="label"><div class="cls">.tf-h2</div><div>Be Vietnam 28/32</div></div>
+      <div class="sample tf-h2">Movimientos recientes</div>
+    </div>
+    <div class="specimen">
+      <div class="label"><div class="cls">.tf-h3</div><div>Be Vietnam 24/28</div></div>
+      <div class="sample tf-h3">Cobro por QR</div>
+    </div>
+    <div class="specimen">
+      <div class="label"><div class="cls">.tf-body-l</div><div>Be Vietnam 18/26</div></div>
+      <div class="sample tf-body-l">Tafi te ayuda a manejar tu dinero con una cuenta que suma, una tarjeta que rinde y una app que no te complica.</div>
+    </div>
+    <div class="specimen">
+      <div class="label"><div class="cls">.tf-body</div><div>Be Vietnam 16/22</div></div>
+      <div class="sample tf-body">Recibe tu salario, paga servicios, invierte el saldo — todo desde la app.</div>
+    </div>
+    <div class="specimen">
+      <div class="label"><div class="cls">.tf-detail</div><div>Be Vietnam 12/16</div></div>
+      <div class="sample tf-detail">Tasa efectiva anual 7.5% · Valores informativos sujetos a aprobación regulatoria.</div>
+    </div>
+
+    <h3>Ejemplos de uso</h3>
+    <div class="cols-2">
+      <div style="padding:32px;background:var(--color-primary-tafi-05);border-radius:var(--radius-l);color:white;">
+        <div style="font-family:ui-monospace,monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;opacity:0.85;margin-bottom:12px;">Hero · Brand</div>
+        <div style="font-family:var(--font-family-display);font-weight:800;font-size:48px;line-height:0.95;letter-spacing:-0.025em;margin-bottom:12px;">Dulces<br/>por dentro.</div>
+        <div style="font-size:15px;line-height:1.5;opacity:0.9;">Una fintech que es amigable sin ser infantil.</div>
+      </div>
+      <div style="padding:32px;background:var(--color-gray-11);border:1px solid var(--border);border-radius:var(--radius-l);">
+        <div style="font-family:ui-monospace,monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--fg3);margin-bottom:12px;">Product · Card</div>
+        <div style="font-family:var(--font-family-body);font-weight:700;font-size:18px;margin-bottom:4px;color:var(--fg1);">Movimientos recientes</div>
+        <div style="font-family:var(--font-family-body);font-size:13px;color:var(--fg3);margin-bottom:16px;">Últimas 24 horas</div>
+        <div style="font-family:var(--font-family-display);font-weight:800;font-size:36px;letter-spacing:-0.02em;color:var(--fg1);">B/. 248,500</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2.3 STYLES -->
+  <section class="block" id="styles">
+    <div class="section-num">2.3 · Styles</div>
+    <h2>Styles</h2>
+    <p class="sub">Elevación, bordes, radios, spacing y grids. Todos los números del sistema — expuestos como tokens CSS.</p>
+
+    <h3>Elevation · Shadows</h3>
+    <p class="sub" style="margin-bottom:16px;">Cinco niveles. La sombra de marca (<span class="code-chip">--shadow-brand</span>) es una versión tenue del rosa primario — úsala solo en elementos destacados (tarjetas de producto, CTAs flotantes).</p>
+    <div class="style-grid">
+      <div class="elev-tile" data-s="s"><div class="name">shadow-s</div><div class="val">0 1px 2px</div></div>
+      <div class="elev-tile" data-s="m"><div class="name">shadow-m</div><div class="val">0 4px 8px</div></div>
+      <div class="elev-tile" data-s="l"><div class="name">shadow-l</div><div class="val">0 10px 20px</div></div>
+      <div class="elev-tile" data-s="xl"><div class="name">shadow-xl</div><div class="val">0 20px 40px</div></div>
+      <div class="elev-tile" data-s="brand"><div class="name">shadow-brand</div><div class="val">rosa tint</div></div>
+    </div>
+
+    <h3>Border Width</h3>
+    <p class="sub" style="margin-bottom:16px;">Tres anchos — fino (divisores), medio (inputs) y fuerte (focus rings).</p>
+    <div class="cols-3">
+      <div class="border-tile" style="border: 1px solid var(--color-primary-tafi-05);"><div class="name">border-thin</div><div class="val">1px</div></div>
+      <div class="border-tile" style="border: 1.5px solid var(--color-primary-tafi-05);"><div class="name">border-medium</div><div class="val">1.5px</div></div>
+      <div class="border-tile" style="border: 3px solid var(--color-primary-tafi-05);"><div class="name">border-strong</div><div class="val">3px</div></div>
+    </div>
+
+    <h3>Border Radius</h3>
+    <p class="sub" style="margin-bottom:16px;">Tafi es una marca redonda. Las tarjetas principales usan <span class="code-chip">--radius-xxl</span> o <span class="code-chip">--radius-jumbo</span>.</p>
+    <div class="style-grid" id="radii-scale"></div>
+
+    <h3>Padding Spacing</h3>
+    <p class="sub" style="margin-bottom:16px;">Escala dentro de componentes — padding interno de botones, inputs, tarjetas.</p>
+    <div id="padding-scale"></div>
+
+    <h3>Layout Spacing</h3>
+    <p class="sub" style="margin-bottom:16px;">Escala entre componentes — gap de grids, márgenes entre secciones.</p>
+    <div id="layout-scale"></div>
+
+    <h3>Layout Grid</h3>
+    <p class="sub" style="margin-bottom: 16px;">
+      <strong>Márgenes:</strong> nuestro margen estándar para los diseños es del <strong>5% del lado más corto</strong>.
+      En casos especiales donde la escala es mayor y el diseño necesita más espacio, podemos usar un margen doble del 10%.
+    </p>
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px;">
+      <div style="padding: 16px; background: var(--bg2); border-radius: var(--radius-m); font-size: 12px; line-height: 1.45;">
+        <div style="font-family: var(--font-family-display); font-weight: 700; font-size: 16px; color: var(--fg1); margin-bottom: 4px;">Horizontal S</div>
+        <div style="font-family: ui-monospace, monospace; color: var(--fg3);">Columns: 6<br/>Rows: 4<br/>Margin: 28px (5%)<br/>Gutter: 20px</div>
+      </div>
+      <div style="padding: 16px; background: var(--bg2); border-radius: var(--radius-m); font-size: 12px; line-height: 1.45;">
+        <div style="font-family: var(--font-family-display); font-weight: 700; font-size: 16px; color: var(--fg1); margin-bottom: 4px;">Horizontal M</div>
+        <div style="font-family: ui-monospace, monospace; color: var(--fg3);">Columns: 8<br/>Rows: 4<br/>Margin: 28px (5%)<br/>Gutter: 20px</div>
+      </div>
+      <div style="padding: 16px; background: var(--bg2); border-radius: var(--radius-m); font-size: 12px; line-height: 1.45;">
+        <div style="font-family: var(--font-family-display); font-weight: 700; font-size: 16px; color: var(--fg1); margin-bottom: 4px;">Vertical S</div>
+        <div style="font-family: ui-monospace, monospace; color: var(--fg3);">Columns: 4<br/>Rows: 6<br/>Margin: 28px (5%)<br/>Gutter: 20px</div>
+      </div>
+      <div style="padding: 16px; background: var(--bg2); border-radius: var(--radius-m); font-size: 12px; line-height: 1.45;">
+        <div style="font-family: var(--font-family-display); font-weight: 700; font-size: 16px; color: var(--fg1); margin-bottom: 4px;">Cuadrado</div>
+        <div style="font-family: ui-monospace, monospace; color: var(--fg3);">Columns: 4<br/>Rows: 4<br/>Margin: 28px (5%)<br/>Gutter: 20px</div>
+      </div>
+    </div>
+    <p class="sub" style="margin-bottom: 16px; font-size: 13px;">
+      <strong>Jerarquía:</strong> establece la importancia relativa de los elementos visuales, guiando al espectador
+      a través de variaciones de tamaño, color y ubicación. <strong>Composición:</strong> organiza los elementos
+      dentro del marco para crear un arreglo armonioso que comunique eficazmente el mensaje.
+    </p>
+    <p class="sub" style="margin-bottom: 16px;">Ejemplo — grid horizontal de 12 columnas para la web.</p>
+    <div class="grid-demo">
+      <div class="col">1</div><div class="col">2</div><div class="col">3</div><div class="col">4</div>
+      <div class="col">5</div><div class="col">6</div><div class="col">7</div><div class="col">8</div>
+      <div class="col">9</div><div class="col">10</div><div class="col">11</div><div class="col">12</div>
+    </div>
+  </section>
+
+  <!-- 2.4 PHOTOGRAPHY -->
+  <section class="block" id="photography">
+    <div class="section-num">2.4 · Fotografía</div>
+    <h2>Dirección de arte</h2>
+    <p class="sub">Desde imágenes hasta anuncios, nuestro estilo visual busca transmitir
+      <strong>lo atípico dentro de lo relax</strong>, un humor que transmite confianza y cercanía.
+      Nuestro lenguaje visual se basa en el bienestar y la simplicidad: una nueva forma de mostrar
+      el dinero sin tensión, sin rigidez y con total naturalidad. Queremos que cada imagen se sienta
+      real, relajada y accesible, como una conversación entre amigos.</p>
+
+    <div class="photo-intro">
+      <div>
+        <h3>Nuestra personalidad:<br/>Simple, transparente y humana</h3>
+        <p>Tafi no necesita adornos. Su fuerza está en la claridad y la autenticidad.
+          Visualmente, nos movemos en un tono transparente, amigable y sencillo.</p>
+        <div class="rule">
+          <div><strong>40%</strong>Transparente</div>
+          <div><strong>35%</strong>Amigable</div>
+          <div><strong>25%</strong>Sencillo</div>
+        </div>
+      </div>
+      <div style="font-family: var(--font-family-display); font-weight: 700; font-size: 72px;
+                  line-height: 0.95; letter-spacing: -0.025em; color: var(--color-primary-tafi-07);">
+        Lo atípico<br/>dentro<br/>de lo relax.
+      </div>
+    </div>
+
+    <h3>Tipo de fotografía</h3>
+    <p class="sub" style="margin-bottom: 24px;">Cinco principios que guían toda selección y
+      producción de imagen. Cada pieza debe leerse en al menos uno de estos registros.</p>
+
+    <div class="photo-principle">
+      <div class="photo-principle-text">
+        <h4>Lifestyle espontáneo</h4>
+        <p>Personas reales en entornos cotidianos — sofá, cama, cocina, parque, una amaca.
+          Nunca sets armados, nunca estudio. La casa tal como es.</p>
+      </div>
+      <div class="photo-principle-img" style="background-image:url('assets/photos/lifestyle-espontaneo.jpg');">
+        <span class="num">01 · Lifestyle</span>
+      </div>
+    </div>
+
+    <div class="photo-principle reverse">
+      <div class="photo-principle-img" style="background-image:url('assets/photos/retratos-naturales.jpg');">
+        <span class="num">02 · Retratos</span>
+      </div>
+      <div class="photo-principle-text">
+        <h4>Retratos naturales</h4>
+        <p>Gestos relajados, miradas sinceras o momentos de microexpresión — una risa, un bostezo,
+          una pausa. Lo contrario del stock sonriente: buscamos la toma entre tomas.</p>
+      </div>
+    </div>
+
+    <div class="photo-principle">
+      <div class="photo-principle-text">
+        <h4>Detalles simbólicos</h4>
+        <p>Manos, pantallas, objetos cotidianos que complementan el relato — una taza, un celular,
+          una almohada, una sábana. Macro del mundo real, no del producto.</p>
+      </div>
+      <div class="photo-principle-img" style="background-image:url('assets/photos/detalles-simbolicos.jpg');">
+        <span class="num">03 · Detalle</span>
+      </div>
+    </div>
+
+    <div class="photo-principle reverse">
+      <div class="photo-principle-img" style="background-image:url('assets/photos/humor-cotidiano.jpg');">
+        <span class="num">04 · Humor</span>
+      </div>
+      <div class="photo-principle-text">
+        <h4>Escenas con un toque de humor cotidiano</h4>
+        <p>Exageraciones leves o situaciones que rompen la rutina, pero sin artificio.
+          La gracia surge del contexto, no del gag.</p>
+      </div>
+    </div>
+
+    <div class="photo-principle">
+      <div class="photo-principle-text">
+        <h4>Presencia del producto</h4>
+        <p>El producto no es el protagonista absoluto, sino el acompañante natural de la escena.
+          Debe integrarse de manera orgánica, mostrando cómo facilita la vida real.
+
+          Ejemplos: una persona usando WhatsApp en su cama o sofá, un celular en la mesa con una
+          conversación abierta, un cliente sonriendo luego de completar un pago.
+          El producto aparece como un facilitador, nunca como un elemento invasivo o técnico.</p>
+      </div>
+      <div class="photo-principle-img" style="background-image:url('assets/photos/presencia-producto.png');">
+        <span class="num">05 · Producto</span>
+      </div>
+    </div>
+
+    <h3 style="margin-top: 56px;">Configuración visual</h3>
+    <div class="photo-principle reverse">
+      <div class="photo-principle-img" style="background-image:url('assets/photos/configuracion-visual.png');">
+        <span class="num">06 · Formas</span>
+      </div>
+      <div class="photo-principle-text">
+        <p>El sistema de formas es parte esencial del lenguaje de Tafi. Construido con curvas simples
+          y geométricas, funciona como un ecosistema visual que <strong>envuelve, resalta o contiene</strong> contenido,
+          del mismo modo en que compartimos imágenes o mensajes en una conversación de WhatsApp.
+
+          <strong>Usos recomendados:</strong>
+          • Como fondo para fotografías o composiciones.
+          • Como contenedor de imágenes o mensajes clave.
+          • Para generar ritmo y jerarquía en interfaces o piezas gráficas.</p>
+      </div>
+    </div>
+
+    <div class="photo-avoid">
+      <h3>Lo que debemos evitar</h3>
+      <ul>
+        <li>Poses forzadas o fingidas.</li>
+        <li>Modelos que parezcan actores publicitarios.</li>
+        <li>Escenarios de oficina, negocios formales o corporativos.</li>
+        <li>Colores desaturados o iluminación fría.</li>
+        <li>Imágenes que comuniquen estrés, urgencia o perfección.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="ds-footer">
+    <a href="brand-strategy.html" style="color:inherit;">← 01 Strategy</a> ·
+    02 · Foundations · <a href="brand-system.html" style="color:inherit">hub</a> ·
+    <a href="components.html" style="color:var(--color-primary-tafi-07);font-weight:600;">siguiente → 03 Components</a>
+  </footer>
+</div>
+
+<script src="assets/logos/tafi-logo.js"></script>
+<script>
+  // Swatches
+  const data = {
+    primary: [
+      ['01','#FDF6F9','Primary 01'],['02','#FBE9F0','Primary 02'],['03','#FAD1E1','Primary 03'],
+      ['04','#F7A1C3','Primary 04'],['05','#FF80B2','Primary 05 · Tafi'],['06','#EB4789','Primary 06'],
+      ['07','#D9266E','Primary 07'],['08','#9F144C','Primary 08'],['09','#660F32','Primary 09'],
+    ],
+    gray: [
+      ['01','#1B1819','Gray 01'],['02','#353132','Gray 02'],['03','#6B6164','Gray 03'],
+      ['04','#86797D','Gray 04'],['07','#D1C7CA','Gray 07'],['09','#EEE8E9','Gray 09'],
+      ['10','#F7F3F4','Gray 10'],['11','#FFFFFF','Gray 11'],
+    ],
+    secondary: [
+      ['blue','#61A6FA','Blue'],['lime','#BAF15B','Lime'],['violet','#B7A6FD','Violet'],
+    ],
+    functional: [
+      ['success','#10B77F','Success'],['warning','#EAAD00','Warning'],
+      ['error','#CF2541','Error'],['info','#3479E9','Info'],
+    ]
+  };
+  const isDark = (hex) => {
+    const r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
+    return (0.299*r + 0.587*g + 0.114*b) < 150;
+  };
+  for (const [group, arr] of Object.entries(data)) {
+    const el = document.getElementById('sw-'+group);
+    const prefix = group==='primary' ? '--color-primary-tafi-'
+                 : group==='gray'    ? '--color-gray-'
+                 : group==='secondary' ? '--color-secondary-'
+                 : '--color-';
+    arr.forEach(([key, hex, name]) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'swatch';
+      wrap.innerHTML = `
+        <div class="chip ${isDark(hex) ? 'dark' : ''}" style="background:${hex}">
+          <span class="token">${prefix}${key}</span>
+        </div>
+        <div class="meta"><div class="name">${name}</div><div class="hex">${hex}</div></div>`;
+      el.appendChild(wrap);
+    });
+  }
+
+  // Radii
+  const rad = [['xs',4],['s',8],['m',12],['l',16],['xl',24],['xxl',32],['jumbo',56]];
+  const rd = document.getElementById('radii-scale');
+  rad.forEach(([name,px]) => {
+    const t = document.createElement('div');
+    t.className = 'radius-tile';
+    t.style.borderRadius = px+'px';
+    t.innerHTML = `<div class="name">--radius-${name}</div><div class="val">${px}px</div>`;
+    rd.appendChild(t);
+  });
+
+  // Padding spacing (component-internal)
+  const pad = [['xs',4],['s',8],['m',12],['l',16],['xl',20]];
+  const pp = document.getElementById('padding-scale');
+  pad.forEach(([name,px]) => {
+    const row = document.createElement('div');
+    row.className = 'space-row';
+    row.innerHTML = `<div class="token-name">--padding-${name}</div>
+      <div class="space-bar" style="width:${px*4}px"></div>
+      <div class="px">${px}px</div>`;
+    pp.appendChild(row);
+  });
+
+  // Layout spacing (between-component)
+  const lay = [['s',16],['m',24],['l',32],['xl',48],['xxl',80],['xxxl',120]];
+  const ls = document.getElementById('layout-scale');
+  lay.forEach(([name,px]) => {
+    const row = document.createElement('div');
+    row.className = 'space-row';
+    row.innerHTML = `<div class="token-name">--layout-${name}</div>
+      <div class="space-bar" style="width:${Math.min(px*3, 560)}px"></div>
+      <div class="px">${px}px</div>`;
+    ls.appendChild(row);
+  });
+</script>
+</body>
+</html>

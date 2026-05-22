@@ -1,0 +1,396 @@
+/**
+ * Tafi — Colors & Type
+ * Source of truth: rquiroz-code/tafi-design-system (tokens/*.json, css/variables.css)
+ * Figma: Tafi — BrandSystem + Tafi — Core Components V1.0
+ *
+ * Naming is kept 1:1 with the published design tokens (--color-primary-tafi-05 etc).
+ * Plus this file adds semantic aliases (fg1/fg2, h1…h6, etc) so agents can author
+ * quickly without memorising the token tree.
+ */
+
+/* ─────────────────────────────────────────────────────────────
+   FONTS
+   Goldplay Alt and Be Vietnam Pro are Tafi's official pair.
+   Goldplay Alt is *not* on Google Fonts — if you lack a licence,
+   Nunito (700/800) is the closest free substitute (same soft,
+   rounded, friendly personality and x-height). Be Vietnam Pro
+   IS on Google Fonts and should always be used.
+────────────────────────────────────────────────────────────── */
+
+/* Be Vietnam Pro via Google Fonts (official body face) */
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap");
+
+/* ── Goldplay Alt — display face (licensed) ─────────────────────── */
+@font-face { font-family: "Goldplay Alt"; font-weight: 100; font-style: normal;
+  font-display: swap; src: url("./fonts/Goldplay_Alt_Thin.otf") format("opentype"); }
+@font-face { font-family: "Goldplay Alt"; font-weight: 100; font-style: italic;
+  font-display: swap; src: url("./fonts/Goldplay_Alt_Thin_It.otf") format("opentype"); }
+@font-face { font-family: "Goldplay Alt"; font-weight: 300; font-style: normal;
+  font-display: swap; src: url("./fonts/Goldplay_Alt_Light.otf") format("opentype"); }
+@font-face { font-family: "Goldplay Alt"; font-weight: 300; font-style: italic;
+  font-display: swap; src: url("./fonts/Goldplay_Alt_Light_It.otf") format("opentype"); }
+@font-face { font-family: "Goldplay Alt"; font-weight: 400; font-style: normal;
+  font-display: swap; src: url("./fonts/Goldplay_Alt_Regular.otf") format("opentype"); }
+@font-face { font-family: "Goldplay Alt"; font-weight: 400; font-style: italic;
+  font-display: swap; src: url("./fonts/Goldplay_Alt_It.otf") format("opentype"); }
+@font-face { font-family: "Goldplay Alt"; font-weight: 500; font-style: normal;
+  font-display: swap; src: url("./fonts/Goldplay_Alt_Medium.otf") format("opentype"); }
+@font-face { font-family: "Goldplay Alt"; font-weight: 500; font-style: italic;
+  font-display: swap; src: url("./fonts/Goldplay_Alt_Medium_It.otf") format("opentype"); }
+@font-face { font-family: "Goldplay Alt"; font-weight: 600; font-style: normal;
+  font-display: swap; src: url("./fonts/Goldplay_Alt_SemiBold.otf") format("opentype"); }
+@font-face { font-family: "Goldplay Alt"; font-weight: 600; font-style: italic;
+  font-display: swap; src: url("./fonts/Goldplay_Alt_SemiBold_It.otf") format("opentype"); }
+@font-face { font-family: "Goldplay Alt"; font-weight: 700; font-style: normal;
+  font-display: swap; src: url("./fonts/Goldplay_Alt_Bold.otf") format("opentype"); }
+@font-face { font-family: "Goldplay Alt"; font-weight: 700; font-style: italic;
+  font-display: swap; src: url("./fonts/Goldplay_Alt_Bold_It.otf") format("opentype"); }
+@font-face { font-family: "Goldplay Alt"; font-weight: 900; font-style: normal;
+  font-display: swap; src: url("./fonts/Goldplay_Alt_Black.otf") format("opentype"); }
+@font-face { font-family: "Goldplay Alt"; font-weight: 900; font-style: italic;
+  font-display: swap; src: url("./fonts/Goldplay_Alt_Black_It.otf") format("opentype"); }
+
+/* ── Goldplay — sister face (use for secondary displays) ─────────── */
+@font-face { font-family: "Goldplay"; font-weight: 100; font-style: normal;
+  font-display: swap; src: url("./fonts/Goldplay_Thin.otf") format("opentype"); }
+@font-face { font-family: "Goldplay"; font-weight: 100; font-style: italic;
+  font-display: swap; src: url("./fonts/Goldplay_Thin_It.otf") format("opentype"); }
+@font-face { font-family: "Goldplay"; font-weight: 300; font-style: normal;
+  font-display: swap; src: url("./fonts/Goldplay_Light.otf") format("opentype"); }
+@font-face { font-family: "Goldplay"; font-weight: 300; font-style: italic;
+  font-display: swap; src: url("./fonts/Goldplay_Light_It.otf") format("opentype"); }
+@font-face { font-family: "Goldplay"; font-weight: 400; font-style: normal;
+  font-display: swap; src: url("./fonts/Goldplay_Regular.otf") format("opentype"); }
+@font-face { font-family: "Goldplay"; font-weight: 400; font-style: italic;
+  font-display: swap; src: url("./fonts/Goldplay_Regular_It.otf") format("opentype"); }
+@font-face { font-family: "Goldplay"; font-weight: 500; font-style: normal;
+  font-display: swap; src: url("./fonts/Goldplay_Medium.otf") format("opentype"); }
+@font-face { font-family: "Goldplay"; font-weight: 600; font-style: normal;
+  font-display: swap; src: url("./fonts/Goldplay_SemiBold.otf") format("opentype"); }
+@font-face { font-family: "Goldplay"; font-weight: 600; font-style: italic;
+  font-display: swap; src: url("./fonts/Goldplay_SemiBold_It.otf") format("opentype"); }
+@font-face { font-family: "Goldplay"; font-weight: 700; font-style: normal;
+  font-display: swap; src: url("./fonts/Goldplay_Bold.otf") format("opentype"); }
+@font-face { font-family: "Goldplay"; font-weight: 700; font-style: italic;
+  font-display: swap; src: url("./fonts/Goldplay_Bold_It.otf") format("opentype"); }
+@font-face { font-family: "Goldplay"; font-weight: 900; font-style: normal;
+  font-display: swap; src: url("./fonts/Goldplay_Black.otf") format("opentype"); }
+@font-face { font-family: "Goldplay"; font-weight: 900; font-style: italic;
+  font-display: swap; src: url("./fonts/Goldplay_Black_It.otf") format("opentype"); }
+
+:root {
+  /* ═══════════════════════════════════════════════════════
+     COLOR — Primary Tafi (pink, 40% of the palette)
+  ═══════════════════════════════════════════════════════ */
+  --color-primary-tafi-01: #FDF6F9;   /* hover backgrounds       */
+  --color-primary-tafi-02: #FBE9F0;   /* soft surfaces           */
+  --color-primary-tafi-03: #FAD1E1;   /* highlighted backgrounds */
+  --color-primary-tafi-04: #F7A1C3;   /* secondary accents       */
+  --color-primary-tafi-05: #FF80B2;   /* ⭐ Tafi Pink — CTAs, logo */
+  --color-primary-tafi-06: #EB4789;   /* hover of primary        */
+  --color-primary-tafi-07: #D9266E;   /* active / pressed        */
+  --color-primary-tafi-08: #9F144C;   /* inverted text on pink   */
+  --color-primary-tafi-09: #660F32;   /* dark brand wine         */
+
+  --color-primary-dark: #1B1819;      /* footer / dark mode      */
+  --color-primary-gray: #F7F3F4;      /* base neutral background */
+
+  /* ═══════════════════════════════════════════════════════
+     COLOR — Grays (20% of the palette)
+  ═══════════════════════════════════════════════════════ */
+  --color-gray-01: #1B1819;  /* primary text          */
+  --color-gray-02: #353132;  /* secondary text        */
+  --color-gray-03: #6B6164;  /* tertiary text         */
+  --color-gray-04: #86797D;  /* disabled              */
+  --color-gray-07: #D1C7CA;  /* borders, separators   */
+  --color-gray-09: #EEE8E9;  /* subtle surfaces       */
+  --color-gray-10: #F7F3F4;  /* neutral page bg       */
+  --color-gray-11: #FFFFFF;  /* pure white            */
+
+  /* ═══════════════════════════════════════════════════════
+     COLOR — Secondary (10% lift / accent)
+  ═══════════════════════════════════════════════════════ */
+  --color-secondary-blue:   #61A6FA;  /* info accents   */
+  --color-secondary-lime:   #BAF15B;  /* fresh energy   */
+  --color-secondary-violet: #B7A6FD;  /* creative lift  */
+
+  /* ═══════════════════════════════════════════════════════
+     COLOR — Functional (system states)
+  ═══════════════════════════════════════════════════════ */
+  --color-success: #10B77F;
+  --color-warning: #EAAD00;
+  --color-error:   #CF2541;
+  --color-info:    #3479E9;
+
+  /* ═══════════════════════════════════════════════════════
+     COLOR — Semantic aliases (ALWAYS prefer these in UI)
+  ═══════════════════════════════════════════════════════ */
+  --color-text-primary:   var(--color-gray-01);
+  --color-text-secondary: var(--color-gray-02);
+  --color-text-tertiary:  var(--color-gray-03);
+  --color-text-disabled:  var(--color-gray-04);
+  --color-text-white:     var(--color-gray-11);
+  --color-text-brand:     var(--color-primary-tafi-07);
+
+  --color-bg-primary:     var(--color-gray-11);
+  --color-bg-secondary:   var(--color-gray-10);
+  --color-bg-tertiary:    var(--color-gray-09);
+  --color-bg-dark:        var(--color-primary-dark);
+  --color-bg-brand-soft:  var(--color-primary-tafi-02);
+  --color-bg-brand:       var(--color-primary-tafi-05);
+  --color-bg-brand-wine:  var(--color-primary-tafi-09);
+
+  --color-surface-default:  var(--color-gray-11);
+  --color-surface-hover:    var(--color-gray-09);
+  --color-surface-disabled: var(--color-gray-09);
+
+  --color-border-default: var(--color-gray-07);
+  --color-border-strong:  var(--color-gray-04);
+  --color-border-brand:   var(--color-primary-tafi-05);
+
+  /* Convenience short aliases used throughout this system */
+  --fg1: var(--color-text-primary);
+  --fg2: var(--color-text-secondary);
+  --fg3: var(--color-text-tertiary);
+  --bg1: var(--color-bg-primary);
+  --bg2: var(--color-bg-secondary);
+  --brand: var(--color-primary-tafi-05);
+  --brand-hover: var(--color-primary-tafi-06);
+  --brand-active: var(--color-primary-tafi-07);
+  --brand-wine: var(--color-primary-tafi-09);
+  --border: var(--color-border-default);
+
+  /* ═══════════════════════════════════════════════════════
+     TYPOGRAPHY — Families
+     Display (Goldplay Alt): warmth + personality — headlines,
+     display, hero moments.
+     Body (Be Vietnam Pro): clarity + neutrality — UI, copy.
+  ═══════════════════════════════════════════════════════ */
+  --font-family-display: "Goldplay Alt", "Goldplay", ui-rounded, system-ui, sans-serif;
+  --font-family-display-alt: "Goldplay", "Goldplay Alt", ui-rounded, system-ui, sans-serif;
+  --font-family-body:    "Be Vietnam Pro", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+
+  --font-weight-regular: 400;
+  --font-weight-medium:  500;
+  --font-weight-semibold: 600;
+  --font-weight-bold:    700;
+  --font-weight-extrabold: 800;
+
+  /* Type scale — exact from tokens/typography.json */
+  --font-size-detail-s:   12px;
+  --font-size-detail-m:   14px;
+  --font-size-body:       16px;
+  --font-size-body-l:     18px;
+  --font-size-heading-xs: 18px;
+  --font-size-heading-s:  20px;
+  --font-size-heading-m:  24px;
+  --font-size-heading-l:  28px;
+  --font-size-heading-xl: 32px;
+  --font-size-title-xxs:  36px;
+  --font-size-title-xs:   40px;
+  --font-size-title-s:    56px;
+  --font-size-title-m:    72px;
+  --font-size-title-l:    84px;
+  --font-size-title-xl:   92px;
+  --font-size-title-xxl:  120px;
+
+  --line-height-detail-s:   16px;
+  --line-height-detail-m:   20px;
+  --line-height-body:       22px;
+  --line-height-body-l:     26px;
+  --line-height-heading-xs: 22px;
+  --line-height-heading-s:  24px;
+  --line-height-heading-m:  28px;
+  --line-height-heading-l:  32px;
+  --line-height-heading-xl: 36px;
+  --line-height-title-xxs:  36px;
+  --line-height-title-xs:   40px;
+  --line-height-title-s:    56px;
+  --line-height-title-m:    72px;
+  --line-height-title-l:    80px;
+  --line-height-title-xl:   96px;
+  --line-height-title-xxl:  116px;
+
+  --letter-spacing-default: 0;
+  --letter-spacing-tight:   -0.01em;
+  --letter-spacing-tighter: -0.02em;
+
+  /* ═══════════════════════════════════════════════════════
+     SPACING  (4-px base)
+  ═══════════════════════════════════════════════════════ */
+  --spacing-xs:  4px;
+  --spacing-s:   8px;
+  --spacing-m:   16px;
+  --spacing-l:   24px;
+  --spacing-xl:  32px;
+  --spacing-xxl: 48px;
+  --spacing-xxxl: 80px;
+
+  /* ═══════════════════════════════════════════════════════
+     RADII  — Tafi cards are soft (full-bleed "cálidas")
+  ═══════════════════════════════════════════════════════ */
+  --radius-xs:   4px;
+  --radius-s:    8px;
+  --radius-m:    12px;
+  --radius-l:    16px;
+  --radius-xl:   24px;
+  --radius-xxl:  32px;   /* hero cards, pricing tables */
+  --radius-jumbo: 56px;  /* full-bleed hero containers */
+  --radius-full: 9999px;
+
+  /* ═══════════════════════════════════════════════════════
+     SHADOWS — subtle, never dramatic
+  ═══════════════════════════════════════════════════════ */
+  --shadow-xs: 0px 1px 2px rgba(27, 24, 25, 0.05);
+  --shadow-s:  0px 1px 3px rgba(27, 24, 25, 0.08), 0px 1px 2px rgba(27, 24, 25, 0.06);
+  --shadow-m:  0px 4px 8px rgba(27, 24, 25, 0.10), 0px 2px 4px rgba(27, 24, 25, 0.06);
+  --shadow-l:  0px 12px 24px rgba(27, 24, 25, 0.12), 0px 4px 8px rgba(27, 24, 25, 0.08);
+  --shadow-brand: 0px 8px 24px rgba(235, 71, 137, 0.25);
+
+  /* ═══════════════════════════════════════════════════════
+     MOTION
+  ═══════════════════════════════════════════════════════ */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-xs: 120ms;
+  --dur-s:  180ms;
+  --dur-m:  260ms;
+  --dur-l:  420ms;
+}
+
+/* ═══════════════════════════════════════════════════════
+   BASE
+═══════════════════════════════════════════════════════ */
+html, body {
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  color: var(--fg1);
+  background: var(--bg1);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ═══════════════════════════════════════════════════════
+   SEMANTIC TYPOGRAPHY CLASSES
+   (use as utility classes on any element)
+═══════════════════════════════════════════════════════ */
+
+/* Display — Goldplay Alt, big & emotive */
+.tf-display-xxl,
+.tf-title-xxl {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-title-xxl);
+  line-height: var(--line-height-title-xxl);
+  letter-spacing: var(--letter-spacing-tighter);
+  color: var(--fg1);
+}
+.tf-title-xl {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-title-xl);
+  line-height: var(--line-height-title-xl);
+  letter-spacing: var(--letter-spacing-tighter);
+}
+.tf-title-l {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-title-l);
+  line-height: var(--line-height-title-l);
+  letter-spacing: var(--letter-spacing-tighter);
+}
+.tf-title-m {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-title-m);
+  line-height: var(--line-height-title-m);
+  letter-spacing: var(--letter-spacing-tight);
+}
+.tf-title-s {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-title-s);
+  line-height: var(--line-height-title-s);
+  letter-spacing: var(--letter-spacing-tight);
+}
+.tf-title-xs {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-title-xs);
+  line-height: var(--line-height-title-xs);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+/* Headings — Be Vietnam Pro, UI weight */
+.tf-h1 {
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-heading-xl);
+  line-height: var(--line-height-heading-xl);
+  letter-spacing: var(--letter-spacing-tight);
+}
+.tf-h2 {
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-heading-l);
+  line-height: var(--line-height-heading-l);
+  letter-spacing: var(--letter-spacing-tight);
+}
+.tf-h3 {
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-heading-m);
+  line-height: var(--line-height-heading-m);
+  letter-spacing: var(--letter-spacing-tight);
+}
+.tf-h4 {
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-heading-s);
+  line-height: var(--line-height-heading-s);
+}
+.tf-h5 {
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-heading-xs);
+  line-height: var(--line-height-heading-xs);
+}
+
+/* Body */
+.tf-body-l {
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-body-l);
+  line-height: var(--line-height-body-l);
+}
+.tf-body {
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+.tf-body-bold {
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+.tf-label {
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-detail-m);
+  line-height: var(--line-height-detail-m);
+}
+.tf-detail {
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-detail-s);
+  line-height: var(--line-height-detail-s);
+  color: var(--fg3);
+}
+
+/* Tone helpers */
+.tf-muted { color: var(--fg2); }
+.tf-subtle { color: var(--fg3); }
+.tf-brand-text { color: var(--color-primary-tafi-07); }

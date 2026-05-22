@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tafi — Brand System</title>
+<link rel="stylesheet" href="colors_and_type.css" />
+<link rel="stylesheet" href="brand-system-shared.css" />
+<style>
+  /* Hub-specific layout */
+  .hub-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 48px;
+  }
+  .hub-card {
+    background: var(--color-gray-11);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 40px;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-height: 320px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 200ms var(--ease-out), transform 200ms var(--ease-out);
+  }
+  .hub-card:hover {
+    border-color: var(--color-primary-tafi-05);
+    transform: translateY(-2px);
+  }
+  .hub-card .num {
+    font-family: ui-monospace, monospace;
+    font-size: 12px;
+    color: var(--fg3);
+    letter-spacing: 0.14em;
+  }
+  .hub-card h3 {
+    font-family: var(--font-family-display);
+    font-weight: 800;
+    font-size: 48px;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  .hub-card p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--fg3);
+    max-width: 420px;
+  }
+  .hub-card .chapters {
+    margin-top: auto;
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .hub-card .chapters span {
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: var(--color-gray-10);
+    color: var(--fg2);
+  }
+  .hub-card .arrow {
+    position: absolute;
+    top: 32px; right: 32px;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--color-gray-10);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--fg2);
+    transition: background 200ms, color 200ms;
+  }
+  .hub-card:hover .arrow {
+    background: var(--color-primary-tafi-05);
+    color: white;
+  }
+  .hub-card[data-accent="rosa"]::before {
+    content: "";
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: var(--color-primary-tafi-05);
+  }
+  .hub-card[data-accent="dark"]::before {
+    content: "";
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: var(--color-primary-dark);
+  }
+  .hub-card[data-accent="lime"]::before {
+    content: "";
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: var(--color-secondary-lime);
+  }
+  .hub-card[data-accent="blue"]::before {
+    content: "";
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: var(--color-secondary-blue);
+  }
+
+  /* Meta row */
+  .meta-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+  .meta-card {
+    background: var(--color-gray-11);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-l);
+    padding: 20px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .meta-card .l {
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--fg3);
+    margin-bottom: 6px;
+  }
+  .meta-card .v {
+    font-weight: 600; color: var(--fg1);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="ds-topnav">
+    <a href="index.html">Índice</a>
+    <a href="brand-system.html" class="active">Brand System</a>
+    <a href="product-components.html">Product Components</a>
+    <span class="sep"></span>
+    <span class="tag">v1.0 · Brand</span>
+  </nav>
+
+  <header class="hero">
+    <div class="eyebrow">Tafi — Brand System · v1.0</div>
+    <h1>Dulces<br/>por dentro.</h1>
+    <p>La base de la marca Tafi: estrategia, fundaciones, componentes y templates.
+      Documentación que replica la estructura del archivo maestro en Figma
+      <span class="mono" style="opacity:0.85">Tafi — BrandSystem</span>.</p>
+    <span data-tafi-logo="wordmark" data-color="white" data-width="120"
+          style="position:absolute;top:48px;right:64px;"></span>
+  </header>
+
+  <!-- Meta -->
+  <div class="meta-row">
+    <div class="meta-card">
+      <div class="l">Versión</div>
+      <div class="v">v1.0 · Abril 2026</div>
+    </div>
+    <div class="meta-card">
+      <div class="l">Mantenido por</div>
+      <div class="v">Dinámico × Tafi</div>
+    </div>
+    <div class="meta-card">
+      <div class="l">Fuente</div>
+      <div class="v">Figma: Tafi — BrandSystem</div>
+    </div>
+    <div class="meta-card">
+      <div class="l">Paquete CSS</div>
+      <div class="v">@tafi/design-system</div>
+    </div>
+  </div>
+
+  <!-- Four sections -->
+  <div class="hub-grid">
+
+    <a class="hub-card" data-accent="rosa" href="brand-strategy.html">
+      <div class="num">01 — Brand Strategy</div>
+      <h3>Estrategia<br/>de marca.</h3>
+      <p>Esencia, propósito, posicionamiento, valores, voz y principios. El porqué antes de cualquier token.</p>
+      <div class="chapters">
+        <span>Esencia</span>
+        <span>Propósito</span>
+        <span>Posicionamiento</span>
+        <span>Valores</span>
+        <span>Voz y tono</span>
+      </div>
+      <div class="arrow">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </div>
+    </a>
+
+    <a class="hub-card" data-accent="dark" href="foundations.html">
+      <div class="num">02 — Brand Foundations</div>
+      <h3>Fundaciones.</h3>
+      <p>Color, tipografía, estilos (elevación, radios, bordes, spacing, grids) y fotografía. Los tokens que todo componente usa.</p>
+      <div class="chapters">
+        <span>2.1 Colors</span>
+        <span>2.2 Typography</span>
+        <span>2.3 Styles</span>
+        <span>2.4 Fotografía</span>
+      </div>
+      <div class="arrow">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </div>
+    </a>
+
+    <a class="hub-card" data-accent="lime" href="components.html">
+      <div class="num">03 — Components</div>
+      <h3>Componentes<br/>de marca.</h3>
+      <p>Logo (wordmark, símbolo, app icon, avatar, badge), sistema visual (grids, shapes) y bloques de contenido.</p>
+      <div class="chapters">
+        <span>3.1 Logos</span>
+        <span>3.2 Sistema Visual</span>
+        <span>3.3 Content Blocks</span>
+      </div>
+      <div class="arrow">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </div>
+    </a>
+
+    <a class="hub-card" data-accent="blue" href="templates.html">
+      <div class="num">04 — Templates</div>
+      <h3>Templates.</h3>
+      <p>Piezas listas para producir: mailers y plantillas de presentación. Vienen con todos los tokens aplicados.</p>
+      <div class="chapters">
+        <span>4.1 Mailers</span>
+        <span>4.2 Presentación</span>
+      </div>
+      <div class="arrow">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- How it maps back to Figma -->
+  <section class="block">
+    <h2>Cómo leer esta documentación</h2>
+    <p class="sub">Cada sección replica, a nivel estructural y numérico, los capítulos del archivo maestro
+      en Figma <strong>Tafi — BrandSystem</strong>. Los tokens publicados en
+      <span class="code-chip">colors_and_type.css</span> y el repo
+      <span class="code-chip">rquiroz-code/tafi-design-system</span> son la fuente de verdad:
+      lo que veas aquí está ahí. Si no está ahí, no es oficial.</p>
+
+    <div class="cols-2" style="margin-top: 24px;">
+      <div>
+        <h3>Qué hay en cada sección</h3>
+        <ul style="padding-left:18px;line-height:1.9;color:var(--fg2);font-size:15px;">
+          <li><strong>01 Strategy</strong> — el porqué de Tafi. Esencia, propósito, posicionamiento, valores.</li>
+          <li><strong>02 Foundations</strong> — los átomos: tokens de color (global + semánticos), typography con ejemplos, styles (elevación, radios, bordes, spacing, grids) y fotografía.</li>
+          <li><strong>03 Components</strong> — las piezas de marca: logo y sus variantes (app icon, avatar, badge), sistema visual (layout grids, dynamic shapes, color use) y content blocks (bubble text, cierres, text block).</li>
+          <li><strong>04 Templates</strong> — composiciones terminadas: mailers y presentación.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Fuera del Brand System</h3>
+        <p style="color:var(--fg2);font-size:15px;line-height:1.7;">
+          Los componentes de producto (botones, inputs, tablas, modales, cards específicas
+          de app o web) viven aparte, en
+          <a href="product-components.html" style="color:var(--color-primary-tafi-07);font-weight:600">Product Components</a>.
+          Ese es el nivel de <em>UI kit</em> por producto —
+          consume los tokens documentados aquí.
+        </p>
+        <div class="callout">
+          <strong>Regla simple.</strong> Si es marca (estrategia, identidad, fotografía, bloques expresivos) → Brand System.
+          Si es UI funcional → Product Components.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="ds-footer">
+    Tafi Design System · Mantenido por Dinámico × Tafi · 2026
+  </footer>
+</div>
+
+<script src="assets/logos/tafi-logo.js"></script>
+</body>
+</html>

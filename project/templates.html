@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>04 · Templates — Tafi Brand System</title>
+<link rel="stylesheet" href="colors_and_type.css" />
+<link rel="stylesheet" href="brand-system-shared.css" />
+<style>
+  /* Mailer inventory table */
+  .mailer-table {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    font-family: var(--font-family-body);
+  }
+  .mt-row {
+    display: grid; grid-template-columns: 48px 2fr 1fr 2fr 1.5fr;
+    gap: 16px; align-items: center;
+    padding: 14px 20px;
+    font-size: 13px; color: var(--fg1);
+    border-top: 1px solid var(--border);
+  }
+  .mt-row:first-child { border-top: 0; }
+  .mt-row.mt-head {
+    background: var(--bg1);
+    font-family: ui-monospace, monospace; font-size: 10px;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--fg3); font-weight: 600;
+    padding: 12px 20px;
+  }
+  .mt-row > div:first-child {
+    font-family: ui-monospace, monospace; font-size: 11px;
+    color: var(--fg3);
+  }
+  .mt-row > div:nth-child(2) { font-weight: 600; }
+  .mt-tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-family: ui-monospace, monospace; font-size: 10px;
+    letter-spacing: 0.06em;
+    width: fit-content;
+  }
+  .mt-tag.personas  { background: var(--color-primary-tafi-02); color: var(--color-primary-tafi-07); }
+  .mt-tag.comercios { background: var(--color-primary-dark); color: white; }
+
+  /* Mailer mock */
+  .mailer-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+  }
+  .mailer {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    font-family: var(--font-family-body);
+  }
+  .mailer .frame-chrome {
+    background: var(--bg2);
+    padding: 10px 14px;
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+    color: var(--fg3);
+    border-bottom: 1px solid var(--border);
+  }
+  .mailer .frame-chrome .from { color: var(--fg2); font-weight: 600; }
+  .mailer .frame-chrome .subj { color: var(--fg1); font-weight: 600; margin-top: 2px; font-family: var(--font-family-body); font-size: 12px; }
+  .mailer .body-m { padding: 32px 28px; }
+
+  .m-hero {
+    background: var(--color-primary-tafi-05);
+    color: white;
+    border-radius: var(--radius-xl);
+    padding: 36px 28px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  .m-hero .eyebrow {
+    font-family: ui-monospace, monospace; font-size: 10px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    opacity: 0.85; margin-bottom: 14px;
+  }
+  .m-hero h2 {
+    font-family: var(--font-family-display);
+    font-weight: 800; font-size: 38px;
+    line-height: 1; letter-spacing: -0.02em;
+    margin: 0 0 12px;
+  }
+  .m-hero p { margin: 0; font-size: 14px; line-height: 1.5; opacity: 0.95; }
+
+  .m-cta {
+    display: inline-block;
+    padding: 12px 24px; background: white;
+    color: var(--color-primary-tafi-07);
+    border-radius: 999px;
+    font-weight: 700; font-size: 14px;
+    text-decoration: none;
+    margin-top: 16px;
+  }
+
+  .m-section { padding: 20px 4px; font-size: 14px; line-height: 1.55; color: var(--fg2); }
+  .m-section h3 {
+    font-family: var(--font-family-display);
+    font-weight: 700; font-size: 22px;
+    margin: 0 0 10px; color: var(--fg1);
+    letter-spacing: -0.01em;
+  }
+
+  .m-footer {
+    border-top: 1px solid var(--border);
+    padding: 20px 0 0;
+    text-align: center;
+    font-size: 11px; color: var(--fg3);
+  }
+  .m-footer .links {
+    margin-top: 6px; font-family: ui-monospace, monospace;
+  }
+  .m-footer .links a { color: var(--fg3); text-decoration: none; margin: 0 6px; }
+
+  /* Slide mock */
+  .slide-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
+  }
+  .slide {
+    aspect-ratio: 16/9;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    position: relative;
+    padding: 40px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    font-family: var(--font-family-body);
+  }
+  .slide .eyebrow-s {
+    font-family: ui-monospace, monospace;
+    font-size: 10px; letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .slide .title-s {
+    font-family: var(--font-family-display);
+    font-weight: 800; font-size: 44px;
+    line-height: 0.98; letter-spacing: -0.025em;
+  }
+  .slide .foot {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 11px;
+  }
+  .slide .n {
+    font-family: ui-monospace, monospace;
+    opacity: 0.7; font-size: 10px;
+  }
+  .slide[data-v="cover"] { background: var(--color-primary-tafi-05); color: white; }
+  .slide[data-v="dark"]  { background: var(--color-primary-dark); color: white; }
+  .slide[data-v="light"] { background: white; color: var(--fg1); }
+  .slide[data-v="lime"]  { background: var(--color-secondary-lime); color: var(--color-primary-dark); }
+
+  .slide .kpi {
+    font-family: var(--font-family-display);
+    font-weight: 800; font-size: 72px;
+    line-height: 0.95; letter-spacing: -0.03em;
+    margin: 0;
+  }
+  .slide .kpi-label {
+    font-size: 13px; margin-top: 8px; opacity: 0.85;
+    max-width: 320px; line-height: 1.45;
+  }
+
+  .slide-cover-shape {
+    position: absolute;
+    right: -60px; bottom: -60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+  }
+  .slide[data-v="cover"] .slide-cover-shape { background: var(--color-primary-dark); opacity: 0.15; }
+
+  .slide-bullets li {
+    font-family: var(--font-family-body);
+    font-size: 16px; line-height: 1.55;
+    margin-bottom: 8px; position: relative;
+    padding-left: 20px;
+  }
+  .slide-bullets li::before {
+    content: "•"; position: absolute; left: 0;
+    color: var(--color-primary-tafi-05); font-weight: 700;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="ds-topnav">
+    <a href="index.html">Índice</a>
+    <a href="brand-system.html">Brand System</a>
+    <a href="product-components.html">Product Components</a>
+    <span class="sep"></span>
+    <span class="tag">04 · Templates</span>
+  </nav>
+
+  <div class="ds-breadcrumb">
+    <a href="brand-system.html">Brand System</a>
+    <span class="arrow">›</span>
+    <span>04 — Templates</span>
+  </div>
+
+  <header class="hero" data-variant="dark">
+    <div class="eyebrow">04 · Templates</div>
+    <h1>Templates.</h1>
+    <p>Piezas listas para producir. Vienen con todos los tokens aplicados — cambiá copy y datos,
+      mantené el sistema. Todo lo de aquí usa <span class="mono" style="opacity:0.85">colors_and_type.css</span>
+      sin modificaciones.</p>
+    <span data-tafi-logo="wordmark" data-color="rosa" data-star="white" data-width="96"
+          style="position:absolute;top:48px;right:64px;"></span>
+  </header>
+
+  <div class="in-page-toc">
+    <span class="title">En esta página</span>
+    <a href="#mailers">4.1 Mailers</a>
+    <a href="#presentacion">4.2 Presentación</a>
+  </div>
+
+  <!-- 4.1 MAILERS -->
+  <section class="block" id="mailers">
+    <div class="section-num">4.1 · Mailers</div>
+    <h2>Mailers</h2>
+    <p class="sub">Plantillas de email transaccional y de campaña. Ancho máximo 640px, cuerpo en
+      Be Vietnam Pro, hero con color de marca y CTA blanco sobre rosa. Footer con datos legales
+      y unsubscribe obligatorio.</p>
+
+    <h3>Inventario · Mailers del sistema</h3>
+    <p class="sub" style="margin-bottom: 16px;">Las 12 plantillas canónicas que cubren el ciclo de vida
+      de usuarios (Personas) y comercios (Business). Cada una tiene su disparador, su asunto sugerido y su CTA principal.</p>
+    <div class="mailer-table">
+      <div class="mt-row mt-head">
+        <div>#</div><div>Template</div><div>Audiencia</div><div>Disparador</div><div>CTA</div>
+      </div>
+      <div class="mt-row"><div>01</div><div>Validación de correo</div><div class="mt-tag personas">Personas</div><div>Signup</div><div>Verificar email</div></div>
+      <div class="mt-row"><div>02</div><div>Compra completada</div><div class="mt-tag personas">Personas</div><div>Checkout OK</div><div>Ver comprobante</div></div>
+      <div class="mt-row"><div>03</div><div>Token de compra</div><div class="mt-tag personas">Personas</div><div>Pago pendiente</div><div>Ingresar token</div></div>
+      <div class="mt-row"><div>04</div><div>Cambio de celular</div><div class="mt-tag personas">Personas</div><div>Seguridad</div><div>Confirmar cambio</div></div>
+      <div class="mt-row"><div>05</div><div>Correo validado</div><div class="mt-tag personas">Personas</div><div>Email verificado</div><div>Abrir la app</div></div>
+      <div class="mt-row"><div>06</div><div>Verificación de correo</div><div class="mt-tag comercios">Comercios</div><div>Onboarding</div><div>Verificar</div></div>
+      <div class="mt-row"><div>07</div><div>Nuevo empleado</div><div class="mt-tag comercios">Comercios</div><div>Alta staff</div><div>Aceptar invitación</div></div>
+      <div class="mt-row"><div>08</div><div>Solicitud firma contrato</div><div class="mt-tag comercios">Comercios</div><div>Contrato</div><div>Firmar contrato</div></div>
+      <div class="mt-row"><div>09</div><div>Rechazo de contrato</div><div class="mt-tag comercios">Comercios</div><div>Contrato rechazado</div><div>Contactar</div></div>
+      <div class="mt-row"><div>10</div><div>Notificación Jira · nuevo comercio</div><div class="mt-tag comercios">Comercios</div><div>Alta backoffice</div><div>Abrir ticket</div></div>
+    </div>
+
+    <h3 style="margin-top: 56px;">Ejemplos renderizados</h3>
+    <p class="sub" style="margin-bottom: 20px;">Cuatro variantes del sistema — welcome, campaña, business y transaccional —
+      que cubren los <em>modes</em> de tono más comunes. El hero siempre carga el color del mensaje;
+      el cuerpo mantiene tokens estándar.</p>
+
+    <div class="mailer-grid">
+      <!-- Mailer 1 · Welcome -->
+      <div class="mailer">
+        <div class="frame-chrome">
+          <div class="from">hola@tafi.com · Tafi</div>
+          <div class="subj">Bienvenida a Tafi, Juana ✨</div>
+        </div>
+        <div class="body-m">
+          <div class="m-hero">
+            <div class="eyebrow">Tu cuenta está lista</div>
+            <h2>¡Bienvenida,<br/>Juana!</h2>
+            <p>Tu cuenta Tafi ya está activa.<br/>Empieza a recibir dinero en 3 minutos.</p>
+            <a class="m-cta" href="#">Abrir la app</a>
+          </div>
+          <div class="m-section">
+            <h3>Primeros pasos</h3>
+            <p style="margin:0 0 12px;">Valida tu identidad, personaliza tu tarjeta y recibe tu primer pago — todo desde la app.</p>
+            <ul style="padding-left:18px;margin:0;">
+              <li>Confirma tu correo</li>
+              <li>Carga tu foto de perfil</li>
+              <li>Conecta tu cuenta Tafi</li>
+            </ul>
+          </div>
+          <div class="m-footer">
+            <span data-tafi-logo="wordmark" data-color="dark" data-width="60" style="display:inline-block;margin-bottom:8px;"></span>
+            <div>Tafi, S.A. · RUC 155678901-2-2026 · Ciudad de Panamá, Panamá</div>
+            <div class="links"><a href="#">Preferencias</a> · <a href="#">Desuscribirse</a> · <a href="#">Ayuda</a></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mailer 2 · Campaign -->
+      <div class="mailer">
+        <div class="frame-chrome">
+          <div class="from">hola@tafi.com · Tafi</div>
+          <div class="subj">Este mes, tu dinero rinde un 7.5% más</div>
+        </div>
+        <div class="body-m">
+          <div class="m-hero" style="background:var(--color-primary-dark);">
+            <div class="eyebrow" style="color:var(--color-primary-tafi-04);">Beneficio abril</div>
+            <h2>Tu dinero,<br/>más fuerte.</h2>
+            <p>Mueves tu salario a Tafi y<br/>generas 7.5% de rendimiento anual.</p>
+            <a class="m-cta" href="#" style="color:var(--color-primary-dark);">Activar beneficio</a>
+          </div>
+          <div class="m-section">
+            <h3>¿Cómo funciona?</h3>
+            <p style="margin:0 0 12px;">Sin trámites, sin cambiar de banco. Automatizamos el traslado de tu salario y generamos el rendimiento a diario.</p>
+            <p class="tf-detail" style="font-size:11px;color:var(--fg3);margin:12px 0 0;">Tasa efectiva anual 7.5% · Valores informativos. Sujeto a aprobación regulatoria.</p>
+          </div>
+          <div class="m-footer">
+            <span data-tafi-logo="wordmark" data-color="dark" data-width="60" style="display:inline-block;margin-bottom:8px;"></span>
+            <div>Tafi, S.A. · RUC 155678901-2-2026 · Ciudad de Panamá, Panamá</div>
+            <div class="links"><a href="#">Preferencias</a> · <a href="#">Desuscribirse</a> · <a href="#">Ayuda</a></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mailer 3 · Business -->
+      <div class="mailer">
+        <div class="frame-chrome">
+          <div class="from">merchants@tafi.com · Tafi Business</div>
+          <div class="subj">Cobra desde hoy con Tafi Business</div>
+        </div>
+        <div class="body-m">
+          <div class="m-hero" style="background:var(--color-secondary-lime);color:var(--color-primary-dark);">
+            <div class="eyebrow">Tafi Business</div>
+            <h2>Cobra desde<br/>el primer día.</h2>
+            <p style="color:var(--color-primary-dark);">QR, link de pago y POS virtual.<br/>Liquidación al instante, tarifas claras.</p>
+            <a class="m-cta" href="#" style="background:var(--color-primary-dark);color:white;">Crear mi cuenta</a>
+          </div>
+          <div class="m-section">
+            <h3>Tu comercio, más grande</h3>
+            <p>Activamos las herramientas en menos de 24h. Sin equipos costosos — cobras desde el celular del local.</p>
+          </div>
+          <div class="m-footer">
+            <span data-tafi-logo="wordmark" data-color="dark" data-width="60" style="display:inline-block;margin-bottom:8px;"></span>
+            <div>Tafi, S.A. · RUC 155678901-2-2026 · Ciudad de Panamá, Panamá</div>
+            <div class="links"><a href="#">Preferencias</a> · <a href="#">Desuscribirse</a></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mailer 4 · Transactional -->
+      <div class="mailer">
+        <div class="frame-chrome">
+          <div class="from">notificaciones@tafi.com</div>
+          <div class="subj">Recibiste B/. 450.00 de María López</div>
+        </div>
+        <div class="body-m">
+          <div class="m-hero" style="background:white;color:var(--fg1);border:1px solid var(--border);">
+            <div class="eyebrow" style="color:var(--color-primary-tafi-07);opacity:1;">Transferencia recibida</div>
+            <h2 style="color:var(--fg1);">+ B/. 450.00</h2>
+            <p style="color:var(--fg3);">De <strong style="color:var(--fg1);">María López</strong><br/>22 abril, 14:38</p>
+          </div>
+          <div class="m-section">
+            <h3>Detalles</h3>
+            <p style="margin:0 0 6px;"><strong>Cuenta origen:</strong> 03-29-··········1234</p>
+            <p style="margin:0 0 6px;"><strong>Referencia:</strong> Alquiler abril</p>
+            <p style="margin:0;"><strong>ID operación:</strong> TF-2026-0422-58391</p>
+          </div>
+          <div class="m-footer">
+            <span data-tafi-logo="wordmark" data-color="dark" data-width="60" style="display:inline-block;margin-bottom:8px;"></span>
+            <div>Tafi, S.A. · Si no reconoces esta operación, escríbenos.</div>
+            <div class="links"><a href="#">Reportar</a> · <a href="#">Ayuda</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:32px;">
+      <strong>Anatomía estándar.</strong> Todo mailer Tafi tiene: <strong>chrome</strong> (sender + subject) · <strong>hero</strong> (color de marca + claim + CTA blanco) · <strong>body section</strong> (h3 en Goldplay + párrafo en Be Vietnam) · <strong>footer legal</strong> (logo, RUC, preferencias + unsubscribe).
+    </div>
+  </section>
+
+  <!-- 4.2 PRESENTACIÓN -->
+  <section class="block" id="presentacion">
+    <div class="section-num">4.2 · Presentación</div>
+    <h2>Presentación</h2>
+    <p class="sub">Plantilla de slides 16:9 · 1920×1080. Cuatro layouts base: cover, título + contenido,
+      KPI y split con visual. Tipografía Goldplay para títulos, Be Vietnam para body.</p>
+
+    <h3>Layouts del sistema</h3>
+    <p class="sub" style="margin-bottom: 20px;">Ocho layouts base. Cada uno tiene su propósito —
+      portada, sección, contenido, KPI, cita, split y cierre. Mezclar variantes de color para
+      marcar cambios de capítulo.</p>
+
+    <div class="slide-grid">
+      <!-- Slide 1 · Cover -->
+      <div class="slide" data-v="cover">
+        <div class="slide-cover-shape"></div>
+        <div>
+          <div class="eyebrow-s" style="opacity:0.9;">Tafi · Q2 2026</div>
+        </div>
+        <div class="title-s" style="position:relative;z-index:1;">Dulces<br/>por dentro.</div>
+        <div class="foot" style="position:relative;z-index:1;">
+          <span data-tafi-logo="wordmark" data-color="white" data-width="72"></span>
+          <span class="n">01 / 12</span>
+        </div>
+      </div>
+
+      <!-- Slide 2 · Content -->
+      <div class="slide" data-v="light">
+        <div>
+          <div class="eyebrow-s" style="color:var(--color-primary-tafi-07);">Contexto</div>
+        </div>
+        <div>
+          <div class="title-s" style="margin-bottom:20px;">El mercado fintech<br/>panameño en 2026.</div>
+          <ul class="slide-bullets" style="margin:0;padding:0;list-style:none;color:var(--fg2);">
+            <li>3.2M de personas con cuenta digital activa</li>
+            <li>58% prefiere una fintech antes que un banco</li>
+            <li>Crecimiento anual sostenido del 32%</li>
+          </ul>
+        </div>
+        <div class="foot">
+          <span data-tafi-logo="wordmark" data-color="dark" data-width="72"></span>
+          <span class="n">02 / 12</span>
+        </div>
+      </div>
+
+      <!-- Slide 3 · KPI -->
+      <div class="slide" data-v="dark">
+        <div>
+          <div class="eyebrow-s" style="color:var(--color-primary-tafi-04);">Impacto Q1 2026</div>
+        </div>
+        <div>
+          <div class="kpi">+ 120 K</div>
+          <div class="kpi-label">nuevas cuentas activas · 48% arriba del objetivo trimestral.</div>
+        </div>
+        <div class="foot" style="color:rgba(255,255,255,0.7);">
+          <span data-tafi-logo="wordmark" data-color="rosa" data-star="white" data-width="72"></span>
+          <span class="n">03 / 12</span>
+        </div>
+      </div>
+
+      <!-- Slide 4 · Statement -->
+      <div class="slide" data-v="lime">
+        <div>
+          <div class="eyebrow-s">Propuesta</div>
+        </div>
+        <div class="title-s">Hacer simple<br/>lo financiero.</div>
+        <div class="foot">
+          <span data-tafi-logo="wordmark" data-color="dark" data-width="72"></span>
+          <span class="n">04 / 12</span>
+        </div>
+      </div>
+
+      <!-- Slide 5 · Section header -->
+      <div class="slide" data-v="cover" style="background: var(--color-primary-tafi-07);">
+        <div class="eyebrow-s" style="opacity: 0.8;">Capítulo 02</div>
+        <div>
+          <div style="font-family: ui-monospace, monospace; font-size: 64px; font-weight: 700; opacity: 0.25;">02</div>
+          <div class="title-s" style="margin-top: -20px;">Cómo<br/>lo hacemos.</div>
+        </div>
+        <div class="foot">
+          <span data-tafi-logo="wordmark" data-color="white" data-width="72"></span>
+          <span class="n">05 / 12</span>
+        </div>
+      </div>
+
+      <!-- Slide 6 · Quote -->
+      <div class="slide" data-v="light">
+        <div class="eyebrow-s" style="color: var(--color-primary-tafi-07);">Testimonio</div>
+        <div style="position: relative;">
+          <div style="position: absolute; top: -20px; left: -8px; font-family: var(--font-family-display); font-size: 120px; line-height: 1; color: var(--color-primary-tafi-03);">"</div>
+          <div style="font-family: var(--font-family-display); font-weight: 600; font-size: 28px; line-height: 1.2; letter-spacing: -0.01em; padding-left: 56px;">
+            Con Tafi cobras desde el celular, sin equipos caros ni trámites. Es el futuro.
+          </div>
+          <div style="padding-left: 56px; margin-top: 16px; font-size: 13px; color: var(--fg3);">
+            <strong style="color: var(--fg1);">María López</strong> · Socia, Café Casco Viejo
+          </div>
+        </div>
+        <div class="foot">
+          <span data-tafi-logo="wordmark" data-color="dark" data-width="72"></span>
+          <span class="n">06 / 12</span>
+        </div>
+      </div>
+
+      <!-- Slide 7 · Split -->
+      <div class="slide" data-v="light" style="padding: 0; overflow: hidden;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; height: 100%;">
+          <div style="padding: 40px; display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="eyebrow-s" style="color: var(--color-primary-tafi-07);">Comparativo</div>
+            <div>
+              <div class="title-s" style="font-size: 36px;">Banca tradicional<br/>vs. Tafi.</div>
+            </div>
+            <div class="foot">
+              <span data-tafi-logo="wordmark" data-color="dark" data-width="60"></span>
+              <span class="n">07 / 12</span>
+            </div>
+          </div>
+          <div style="background: var(--color-primary-tafi-05); padding: 40px; color: white; display: flex; flex-direction: column; justify-content: center; gap: 14px;">
+            <div style="font-family: ui-monospace, monospace; font-size: 10px; letter-spacing: 0.2em; opacity: 0.8;">RESULTADO</div>
+            <div><span style="font-family: var(--font-family-display); font-weight: 800; font-size: 48px;">3 min</span><div style="font-size: 12px; opacity: 0.9;">para abrir cuenta</div></div>
+            <div><span style="font-family: var(--font-family-display); font-weight: 800; font-size: 48px;">0 %</span><div style="font-size: 12px; opacity: 0.9;">costo de mantenimiento</div></div>
+            <div><span style="font-family: var(--font-family-display); font-weight: 800; font-size: 48px;">24/7</span><div style="font-size: 12px; opacity: 0.9;">transferencias instantáneas</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 8 · Closing -->
+      <div class="slide" data-v="dark" style="justify-content: center; align-items: center; text-align: center;">
+        <div style="position: absolute; top: 40px; left: 0; right: 0; display: flex; justify-content: space-between; padding: 0 40px;">
+          <div class="eyebrow-s" style="color: var(--color-primary-tafi-04);">Gracias</div>
+          <div class="n" style="color: rgba(255,255,255,0.5);">08 / 12</div>
+        </div>
+        <div style="position: absolute; right: -80px; bottom: -80px; width: 280px; height: 280px; background: var(--color-primary-tafi-05); opacity: 0.25; border-radius: 50%;"></div>
+        <div style="position: relative; z-index: 1;">
+          <span data-tafi-logo="wordmark" data-color="rosa" data-star="white" data-width="220"
+                style="display: inline-block; margin-bottom: 24px;"></span>
+          <div style="font-family: var(--font-family-display); font-weight: 700; font-size: 32px; letter-spacing: -0.015em; color: rgba(255,255,255,0.85);">
+            Dulces por dentro.
+          </div>
+          <div style="font-size: 13px; margin-top: 20px; opacity: 0.6; font-family: ui-monospace, monospace;">
+            tafi.com.pa · @tafi.pa
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:32px;">
+      <strong>Reglas de slides.</strong>
+      <ul style="margin:8px 0 0;padding-left:18px;">
+        <li>Una idea por slide. Si necesitas dos, son dos slides.</li>
+        <li>Títulos en Goldplay Bold, máximo 2 líneas.</li>
+        <li>Bullets en Be Vietnam 18–22px, máximo 5 por slide.</li>
+        <li>Logo siempre en el footer, número de slide a la derecha.</li>
+        <li>Variar el color de fondo para marcar cambios de capítulo — no todo rosa.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="ds-footer">
+    <a href="components.html" style="color:inherit;">← 03 Components</a> ·
+    04 · Templates · <a href="brand-system.html" style="color:inherit">hub</a>
+  </footer>
+</div>
+
+<script src="assets/logos/tafi-logo.js"></script>
+</body>
+</html>

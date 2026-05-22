@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>01 · Brand Strategy — Tafi Brand System</title>
+<link rel="stylesheet" href="colors_and_type.css" />
+<link rel="stylesheet" href="brand-system-shared.css" />
+<style>
+  .chapter-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    margin: 24px 0 8px;
+  }
+  .chapter-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-l);
+    padding: 24px;
+    text-decoration: none; color: inherit;
+    transition: transform .12s ease, background .12s ease;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .chapter-card:hover { transform: translateY(-2px); background: var(--color-primary-tafi-02); }
+  .chapter-card .n {
+    font-family: ui-monospace, monospace; font-size: 11px;
+    letter-spacing: 0.16em; color: var(--color-primary-tafi-07);
+  }
+  .chapter-card h4 {
+    font-family: var(--font-family-display); font-size: 22px;
+    margin: 0; letter-spacing: -0.01em; font-weight: 700;
+  }
+  .chapter-card p { margin: 0; font-size: 13px; color: var(--fg2); line-height: 1.55; }
+
+  /* Enfoque 3-card */
+  .enfoque-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+  .enfoque-card {
+    background: var(--bg2);
+    border-radius: var(--radius-l);
+    padding: 32px;
+    min-height: 280px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+  }
+  .enfoque-card .q {
+    font-family: ui-monospace, monospace; font-size: 11px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--color-primary-tafi-07);
+  }
+  .enfoque-card h3 {
+    font-family: var(--font-family-display);
+    font-size: 18px; margin: 0 0 8px; font-weight: 700; color: var(--fg2);
+  }
+  .enfoque-card p {
+    margin: 0; font-size: 17px; line-height: 1.45;
+    letter-spacing: -0.005em;
+  }
+
+  /* Público objetivo */
+  .audience-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+  .audience-card {
+    background: var(--bg2);
+    border-radius: var(--radius-l);
+    padding: 32px;
+    display: flex; flex-direction: column; gap: 20px;
+  }
+  .audience-card.personas { background: var(--color-primary-tafi-02); }
+  .audience-card.comercios { background: #FFF1E9; }
+  .audience-card .label {
+    font-family: ui-monospace, monospace; font-size: 11px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--fg2);
+  }
+  .audience-card h3 {
+    font-family: var(--font-family-display);
+    font-weight: 800; font-size: 32px;
+    margin: 0; letter-spacing: -0.02em;
+  }
+  .audience-card p {
+    margin: 0; font-size: 14px; line-height: 1.65; color: var(--fg2);
+  }
+  .audience-card .problem {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px dashed rgba(0,0,0,0.12);
+    font-size: 14px; line-height: 1.6; color: var(--fg1);
+  }
+
+  /* Values */
+  .values-stack { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
+  .value-card {
+    background: var(--bg2);
+    border-radius: var(--radius-l);
+    padding: 28px 32px;
+    display: grid;
+    grid-template-columns: 64px 280px 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+  .value-card.dark { background: var(--color-primary-dark); color: white; }
+  .value-card.dark .sub { color: rgba(255,255,255,0.7); }
+  .value-card.dark .num { color: var(--color-primary-tafi-05); }
+  .value-card .num {
+    font-family: var(--font-family-display);
+    font-weight: 800; font-size: 56px;
+    color: var(--color-primary-tafi-04);
+    letter-spacing: -0.02em; line-height: 1;
+  }
+  .value-card h3 {
+    font-family: var(--font-family-display);
+    font-size: 28px; margin: 0; letter-spacing: -0.015em;
+    font-weight: 700;
+  }
+  .value-card .sub {
+    font-size: 13px; color: var(--fg2); margin-top: 4px;
+  }
+  .value-card .body { font-size: 15px; line-height: 1.7; white-space: pre-line; }
+  .value-card .body strong { display: block; font-size: 16px; margin-bottom: 8px; }
+
+  /* Positioning */
+  .positioning-hero {
+    background: var(--color-primary-tafi-02);
+    border-radius: var(--radius-xl);
+    padding: 64px;
+    text-align: left;
+    margin-top: 24px;
+  }
+  .positioning-hero .kicker {
+    font-family: ui-monospace, monospace;
+    font-size: 11px; letter-spacing: 0.2em;
+    color: var(--color-primary-tafi-08);
+    margin-bottom: 24px; text-transform: uppercase;
+  }
+  .positioning-hero .statement {
+    font-family: var(--font-family-display);
+    font-weight: 800; font-size: 56px;
+    line-height: 1.02; letter-spacing: -0.025em;
+    max-width: 1100px;
+    color: var(--color-primary-tafi-09);
+  }
+
+  /* Benefits */
+  .benefits-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+  .benefit-card {
+    background: var(--bg2);
+    border-radius: var(--radius-l);
+    padding: 28px;
+    min-height: 240px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .benefit-card .tag {
+    display: inline-block; width: fit-content;
+    font-family: ui-monospace, monospace; font-size: 10px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    background: var(--color-primary-tafi-05); color: white;
+    padding: 4px 10px; border-radius: 999px;
+  }
+  .benefit-card h3 {
+    font-family: var(--font-family-display);
+    font-weight: 700; font-size: 22px;
+    margin: 0; letter-spacing: -0.01em;
+  }
+  .benefit-card p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--fg2); white-space: pre-line; }
+
+  /* Essence */
+  .essence-hero {
+    background: var(--color-primary-dark);
+    color: white;
+    border-radius: var(--radius-xl);
+    padding: 120px 64px 96px;
+    text-align: center;
+    margin-top: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .essence-hero .mark {
+    font-family: ui-monospace, monospace;
+    font-size: 12px; letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-primary-tafi-05);
+    margin-bottom: 32px;
+  }
+  .essence-hero .phrase {
+    font-family: var(--font-family-display);
+    font-weight: 800;
+    font-size: 80px; line-height: 1.0;
+    letter-spacing: -0.03em;
+    max-width: 1400px;
+    margin: 0 auto;
+    color: #FFE8F0;
+  }
+  .essence-hero .phrase em {
+    font-style: normal;
+    color: var(--color-primary-tafi-05);
+  }
+
+  /* Personalidad (3 traits) */
+  .personality-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+    margin-top: 24px;
+  }
+  .personality-card {
+    background: var(--bg2);
+    border-radius: var(--radius-l);
+    padding: 40px 32px;
+    text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 20px;
+    min-height: 360px;
+    justify-content: space-between;
+  }
+  .personality-shape {
+    width: 140px; height: 140px;
+    background: var(--color-primary-tafi-03);
+    border-radius: 40px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .personality-shape svg { width: 100%; height: 100%; }
+  .personality-card h3 {
+    font-family: var(--font-family-display);
+    font-weight: 800; font-size: 22px;
+    margin: 0; letter-spacing: -0.01em;
+  }
+  .personality-card .tagline {
+    font-size: 18px; line-height: 1.4; color: var(--fg2);
+    font-weight: 500;
+    max-width: 260px;
+  }
+
+  /* Territorio / Arquetipo / Concepto */
+  .brand-story-card {
+    background: var(--bg2);
+    border-radius: var(--radius-l);
+    padding: 48px;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 48px;
+    align-items: start;
+    margin-top: 16px;
+  }
+  .brand-story-card.dark { background: var(--color-primary-dark); color: white; }
+  .brand-story-card.dark .tag { color: var(--color-primary-tafi-05); }
+  .brand-story-card.dark p { color: rgba(255,255,255,0.82); }
+  .brand-story-card .tag {
+    font-family: ui-monospace, monospace;
+    font-size: 11px; letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-primary-tafi-08);
+  }
+  .brand-story-card h3 {
+    font-family: var(--font-family-display);
+    font-weight: 700; font-size: 36px;
+    margin: 12px 0 0; letter-spacing: -0.015em;
+    line-height: 1.15;
+    white-space: pre-line;
+  }
+  .brand-story-card p {
+    margin: 0; font-size: 16px; line-height: 1.65; color: var(--fg2);
+    white-space: pre-line;
+  }
+
+  /* Vision row (mission + vision + why) */
+  .mvw-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .mvw-card {
+    background: var(--bg2);
+    border-radius: var(--radius-l);
+    padding: 32px;
+    display: flex; flex-direction: column; gap: 16px;
+    min-height: 260px;
+  }
+  .mvw-card .label {
+    font-family: ui-monospace, monospace;
+    font-size: 11px; letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-primary-tafi-07);
+  }
+  .mvw-card h3 {
+    font-family: var(--font-family-display);
+    font-weight: 700; font-size: 20px;
+    margin: 0; letter-spacing: -0.01em;
+    color: var(--fg2);
+  }
+  .mvw-card p {
+    margin: 0; font-size: 17px; line-height: 1.45;
+    letter-spacing: -0.005em;
+    color: var(--fg1);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="ds-topnav">
+    <a href="index.html">Índice</a>
+    <a href="brand-system.html">Brand System</a>
+    <a href="product-components.html">Product Components</a>
+    <span class="sep"></span>
+    <span class="tag">01 · Strategy</span>
+  </nav>
+
+  <div class="ds-breadcrumb">
+    <a href="brand-system.html">Brand System</a>
+    <span class="arrow">›</span>
+    <span>01 — Brand Strategy</span>
+  </div>
+
+  <header class="hero" data-variant="dark" style="position:relative;">
+    <div class="eyebrow">01 · Brand Strategy</div>
+    <h1>Por qué<br/>existe Tafi.</h1>
+    <p>La hoja de ruta de marca. Enfoque, público objetivo, valores, posicionamiento, esencia
+      y personalidad — los supuestos que todo el sistema (color, tipografía, componentes)
+      traduce a lenguaje visual.</p>
+    <span data-tafi-logo="wordmark" data-color="rosa" data-star="white" data-width="96"
+          style="position:absolute;top:48px;right:64px;"></span>
+  </header>
+
+  <!-- Chapter index (6 bloques) -->
+  <div class="chapter-grid">
+    <a class="chapter-card" href="#enfoque">
+      <div class="n">01</div>
+      <h4>Enfoque</h4>
+      <p>Qué hacemos, cómo lo hacemos y por qué lo hacemos.</p>
+    </a>
+    <a class="chapter-card" href="#publico">
+      <div class="n">02</div>
+      <h4>Público objetivo</h4>
+      <p>Quiénes son nuestros usuarios y qué problema les resolvemos.</p>
+    </a>
+    <a class="chapter-card" href="#valores">
+      <div class="n">03</div>
+      <h4>Valores</h4>
+      <p>Los cinco principios que guían cada decisión de marca.</p>
+    </a>
+    <a class="chapter-card" href="#posicionamiento">
+      <div class="n">04</div>
+      <h4>Posicionamiento</h4>
+      <p>Dónde vivimos en la cabeza del usuario.</p>
+    </a>
+    <a class="chapter-card" href="#esencia">
+      <div class="n">05</div>
+      <h4>Esencia y personalidad</h4>
+      <p>La idea central y las cualidades humanas de Tafi.</p>
+    </a>
+    <a class="chapter-card" href="#concepto">
+      <div class="n">06</div>
+      <h4>Concepto visual</h4>
+      <p>Cómo la estrategia se traduce en lenguaje visual.</p>
+    </a>
+  </div>
+
+  <!-- 01 Enfoque -->
+  <section class="block" id="enfoque">
+    <div class="section-num">01 · Enfoque</div>
+    <h2>Tres preguntas fundamentales</h2>
+    <p class="sub">Antes de diseñar una pantalla, antes de elegir un color, antes de escribir
+      una línea de copy — conviene tener claras las tres respuestas que definen a Tafi.</p>
+
+    <div class="mvw-grid">
+      <div class="mvw-card">
+        <div class="label">¿Qué hacemos?</div>
+        <p>Tafi ofrece un método de pago flexible que permite comprar en cuotas de forma inmediata
+          a través de WhatsApp o en comercios afiliados, sin necesidad de cuenta bancaria.</p>
+      </div>
+      <div class="mvw-card">
+        <div class="label">¿Cómo lo hacemos?</div>
+        <p>A través de un motor de crédito interno que agiliza los procesos con claridad.
+          Toda nuestra experiencia vive en una interfaz conversacional, confiable y cercana.</p>
+      </div>
+      <div class="mvw-card">
+        <div class="label">¿Por qué lo hacemos?</div>
+        <p>Dar acceso real a la libertad financiera.</p>
+      </div>
+    </div>
+
+    <div class="cols-2" style="margin-top: 24px;">
+      <div class="audience-card personas" style="background: var(--color-primary-tafi-02);">
+        <div class="label">Nuestra visión</div>
+        <h3 style="font-size: 28px; letter-spacing: -0.015em;">Revolucionar la forma en que las personas acceden al crédito.</h3>
+        <p>Creando un sistema financiero más humano, inclusivo y transparente para todos.</p>
+      </div>
+      <div class="audience-card comercios" style="background: #1B1819; color: white;">
+        <div class="label" style="color: var(--color-primary-tafi-05);">Misión</div>
+        <h3 style="font-size: 28px; letter-spacing: -0.015em;">Hacemos que pagar se sienta simple, claro y humano.</h3>
+        <p style="color: rgba(255,255,255,0.75);">Cada interacción con Tafi debe devolverle a la gente el control y la tranquilidad
+          sobre su dinero.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 Público objetivo -->
+  <section class="block" id="publico">
+    <div class="section-num">02 · Público objetivo</div>
+    <h2>¿Qué problema resolvemos?</h2>
+    <p class="sub">Tafi habla con dos públicos distintos, con necesidades distintas, pero con un
+      mismo sistema de marca. Entender a ambos es condición para diseñar bien.</p>
+
+    <div class="audience-grid">
+      <div class="audience-card personas">
+        <div class="label">01 · Personas</div>
+        <h3>Personas fuera del sistema bancario tradicional.</h3>
+        <p class="problem">Gran parte de la población con ingresos es excluida del sistema bancario
+          tradicional, ya sea por la falta de historial crediticio o por sus modelos de
+          ingresos no convencionales.</p>
+      </div>
+      <div class="audience-card comercios">
+        <div class="label">02 · Comercios</div>
+        <h3>Comercios que quieren vender más con crédito.</h3>
+        <p class="problem">Quieren vender más ofreciendo crédito o cuotas flexibles, pero no saben
+          explicar ni operar Tafi con seguridad, lo que genera confusión y pérdida de
+          oportunidades de venta.</p>
+      </div>
+    </div>
+
+    <div class="block" style="margin-top:32px; padding: 0;">
+      <h3 style="font-size: 20px; margin-bottom: 16px;">3 beneficios únicos</h3>
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <span class="tag">Funcional</span>
+          <h3>Simplicidad real</h3>
+          <p>Comprar y pagar en cuotas directamente desde WhatsApp, sin trámites ni cuentas bancarias.
+
+Llévatelo ya sin esperar tanto.</p>
+        </div>
+        <div class="benefit-card" style="background: var(--color-primary-tafi-02);">
+          <span class="tag">Emocional</span>
+          <h3>Confianza humana</h3>
+          <p>Un proceso transparente, sin letras pequeñas y con atención real.
+
+Como hablar con alguien que entiende, no con un sistema.</p>
+        </div>
+        <div class="benefit-card" style="background: #1B1819; color: white;">
+          <span class="tag" style="background: var(--color-primary-tafi-05);">Aspiracional</span>
+          <h3 style="color: white;">Progreso accesible</h3>
+          <p style="color: rgba(255,255,255,0.75);">La posibilidad de acceder al crédito sin ser parte del banco.
+
+Tafi construye el paso hacia una vida financiera activa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Valores -->
+  <section class="block" id="valores">
+    <div class="section-num">03 · Valores</div>
+    <h2>Cinco valores, cinco decisiones</h2>
+    <p class="sub">Cada valor es una forma de decidir. Cuando algo está en duda —un feature,
+      un copy, un color— estos son los filtros que usamos.</p>
+
+    <div class="values-stack">
+      <div class="value-card">
+        <div class="num">01</div>
+        <div>
+          <h3>Claridad Radical</h3>
+          <div class="sub">Porque la confianza se construye explicando las cosas como son.</div>
+        </div>
+        <div class="body">En Tafi, creemos que la claridad genera confianza al comunicarnos de manera
+          simple, visual y sin letras pequeñas.</div>
+      </div>
+
+      <div class="value-card dark">
+        <div class="num">02</div>
+        <div>
+          <h3>Empatía Digital</h3>
+          <div class="sub">No diseñamos para usuarios, diseñamos para personas.</div>
+        </div>
+        <div class="body">Cada interacción con Tafi debe ser humana y comprensiva, ya que entendemos
+          que el dinero y las finanzas pueden generar miedo, por lo que ofrecemos apoyo con
+          amabilidad y respeto.</div>
+      </div>
+
+      <div class="value-card">
+        <div class="num">03</div>
+        <div>
+          <h3>Simplicidad Inteligente</h3>
+          <div class="sub">Porque lo fácil no es hacerlo rápido, sino hacerlo bien.</div>
+        </div>
+        <div class="body">Tafi simplifica los procesos para ofrecer soluciones intuitivas,
+          accesibles y eficientes, garantizando calidad y seguridad.</div>
+      </div>
+
+      <div class="value-card dark">
+        <div class="num">04</div>
+        <div>
+          <h3>Confianza que se gana</h3>
+          <div class="sub">La promesa más fuerte es cumplir lo que decimos.</div>
+        </div>
+        <div class="body">Cada vez que un usuario completa una compra o un comercio recibe su pago
+          a tiempo, fortalecemos la credibilidad que sostiene a Tafi.</div>
+      </div>
+
+      <div class="value-card" style="background: var(--color-primary-tafi-02);">
+        <div class="num">05</div>
+        <div>
+          <h3>Progreso Compartido</h3>
+          <div class="sub">Cuando las personas crecen, Tafi crece.</div>
+        </div>
+        <div class="body">Tafi impulsa a las personas, emprendedores y comercios a avanzar, y al
+          hacerlo, impulsa también el desarrollo económico y social de su entorno.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 Posicionamiento -->
+  <section class="block" id="posicionamiento">
+    <div class="section-num">04 · Posicionamiento</div>
+    <h2>El nuevo método de pago flexible</h2>
+    <p class="sub">Una frase, corta, que todo el equipo debería poder repetir.</p>
+
+    <div class="positioning-hero">
+      <div class="kicker">Statement de posicionamiento</div>
+      <div class="statement">
+        Nos posicionamos como<br/>el nuevo método de pago flexible.
+      </div>
+      <div style="margin-top: 32px; max-width: 720px; font-size: 17px; line-height: 1.6; color: var(--color-primary-tafi-09);">
+        No somos banco, no somos billetera, no somos tarjeta de crédito.
+        Somos el camino rápido entre querer algo y tenerlo — en cuotas, sin cuenta bancaria,
+        desde WhatsApp.
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 Esencia + Personalidad -->
+  <section class="block" id="esencia">
+    <div class="section-num">05 · Esencia</div>
+    <h2>Esencia de marca</h2>
+    <p class="sub">La frase que ordena todo. Si una pieza no apoya esta idea, la pieza está mal.</p>
+
+    <div class="essence-hero">
+      <div class="mark">Nuestra esencia</div>
+      <div class="phrase">Hacemos que pagar se sienta <em>simple,<br/>claro y humano</em>.</div>
+    </div>
+
+    <div style="margin-top: 48px;">
+      <h3 style="font-size: 28px; letter-spacing: -0.015em;">Personalidad</h3>
+      <p class="sub" style="margin-top: 8px;">Tres rasgos. Cada uno tiene su forma en el sistema visual.</p>
+      <div class="personality-grid">
+        <div class="personality-card">
+          <div class="personality-shape"><svg viewBox="0 0 240 240"><path d="M 0 164 C 0 73.425 73.425 0 164 0 L 192 0 C 218.51 0 240 21.49 240 48 L 240 192 C 240 218.51 218.51 240 192 240 L 48 240 C 21.49 240 0 218.51 0 192 L 0 164 Z" fill="#FF80B2"/></svg></div>
+          <div>
+            <h3>Simple — Sencilla</h3>
+            <div class="tagline">Que todo sea fácil y rápido de usar.</div>
+          </div>
+        </div>
+        <div class="personality-card">
+          <div class="personality-shape"><svg viewBox="0 0 240 240"><path d="M 120 0 C 186.274 0 240 53.726 240 120 C 240 186.274 186.274 240 120 240 L 19.313 240 C 12.186 240 8.618 231.382 13.657 226.343 L 35.147 204.853 C 13.432 183.137 0 153.137 0 120 C 0 53.726 53.726 0 120 0 Z" fill="#FF80B2"/></svg></div>
+          <div>
+            <h3>Clara — Honesta</h3>
+            <div class="tagline">Sin letras pequeñas, sin trampas, sin sorpresas.</div>
+          </div>
+        </div>
+        <div class="personality-card">
+          <div class="personality-shape"><svg viewBox="0 0 240 240"><path d="M 0 80 C 0 35.817 35.817 0 80 0 L 160 0 C 204.183 0 240 35.817 240 80 L 240 208 C 240 225.673 225.673 240 208 240 L 80 240 C 35.817 240 0 204.183 0 160 L 0 80 Z" fill="#FF80B2"/></svg></div>
+          <div>
+            <h3>Humana — Acompañar</h3>
+            <div class="tagline">Hablamos con empatía y guiamos con claridad.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 48px;">
+      <h3 style="font-size: 28px; letter-spacing: -0.015em;">Arquetipo de marca</h3>
+      <div class="brand-story-card">
+        <div>
+          <div class="tag">Arquetipo · El amigo</div>
+        </div>
+        <div>
+          <h3>Tafi es ese amigo que sabe de dinero,
+pero te lo explica sin complicarte.</h3>
+          <p style="margin-top: 16px;">Te acompaña cuando lo necesitas, te hace reír cuando te estresas y te da
+            confianza cuando dudas.
+
+No juzga, no presume, no impone. Te acompaña.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 24px;">
+      <h3 style="font-size: 28px; letter-spacing: -0.015em;">Territorio de marca</h3>
+      <div class="brand-story-card dark">
+        <div>
+          <div class="tag">Territorio · Atípico dentro de lo relax</div>
+        </div>
+        <div>
+          <h3>Nuestro territorio de marca busca
+lo atípico dentro de lo relax.</h3>
+          <p style="margin-top: 16px;">Tafi habita un territorio visual y conceptual donde las finanzas dejan de
+            ser serias, tensas o aspiracionales, para volverse cómodas, reales y humanas.
+
+Su universo mezcla cotidianidad + frescura + humor ligero, transmitiendo bienestar y
+cercanía sin dejar de ser confiable.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 Concepto visual -->
+  <section class="block" id="concepto">
+    <div class="section-num">06 · Concepto visual</div>
+    <h2>De estrategia a lenguaje visual</h2>
+    <p class="sub">El puente entre esta página y todo el resto del sistema.</p>
+
+    <div class="brand-story-card" style="background: var(--color-primary-tafi-02);">
+      <div>
+        <div class="tag">Concepto visual</div>
+      </div>
+      <div>
+        <h3>Nuestra marca se expresa a través de un universo
+de formas que le dan vida a nuestra esencia.</h3>
+        <p style="margin-top: 16px;">Cada forma representa la naturalidad y fluidez con la que Tafi conecta con
+          las personas.
+Curvas simples, contenedores suaves y espacios claros construyen un lenguaje
+visual que transmite claridad, cercanía y movimiento humano en cada punto de contacto.</p>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top: 24px; background: var(--bg2); border-color: var(--border);">
+      <div style="font-family: ui-monospace, monospace; font-size: 11px; letter-spacing: 0.18em; color: var(--color-primary-tafi-07); margin-bottom: 8px;">SIGUIENTE</div>
+      <p style="margin: 0;">Cómo se traduce esto a color, tipografía, layout y formas →
+        <a href="foundations.html" style="color: var(--color-primary-tafi-08); font-weight: 600;">02 · Foundations</a>
+      </p>
+    </div>
+  </section>
+
+  <footer class="ds-footer">
+    01 · Brand Strategy · <a href="brand-system.html" style="color:inherit">volver al hub</a> ·
+    <a href="foundations.html" style="color:var(--color-primary-tafi-07);font-weight:600;">siguiente → 02 Foundations</a>
+  </footer>
+</div>
+
+<script src="assets/logos/tafi-logo.js"></script>
+</body>
+</html>

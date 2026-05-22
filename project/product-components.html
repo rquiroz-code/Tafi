@@ -1,0 +1,1426 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tafi — Product Components</title>
+<link rel="stylesheet" href="colors_and_type.css" />
+<link rel="stylesheet" href="components.css" />
+<style>
+  /* Page-only layout (not shipped as part of the system) */
+  body { margin: 0; background: var(--bg2); color: var(--fg1); }
+  .page { max-width: 1240px; margin: 0 auto; padding: 56px 48px 120px; }
+
+  /* Header */
+  header.top {
+    background: var(--color-gray-01);
+    color: var(--color-gray-11);
+    border-radius: var(--radius-jumbo);
+    padding: 56px 56px 64px;
+    margin-bottom: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  header.top .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 48px;
+  }
+  header.top .nav a {
+    color: var(--color-gray-11);
+    text-decoration: none;
+    font-size: 14px;
+    opacity: 0.7;
+    transition: opacity 140ms var(--ease-out);
+  }
+  header.top .nav a:hover { opacity: 1; }
+  header.top .nav .back { display: inline-flex; gap: 8px; align-items: center; }
+  header.top .eyebrow {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--color-primary-tafi-04);
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+  header.top h1 {
+    font-family: var(--font-family-display);
+    font-weight: 800;
+    font-size: 88px;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin: 0 0 20px;
+  }
+  header.top p {
+    font-size: 18px;
+    line-height: 28px;
+    opacity: 0.75;
+    max-width: 620px;
+    margin: 0;
+  }
+  /* TOC */
+  .toc {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 48px;
+  }
+  .toc a {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-m);
+    padding: 14px 16px;
+    text-decoration: none;
+    color: var(--fg1);
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: border-color 140ms var(--ease-out), background 140ms var(--ease-out);
+  }
+  .toc a:hover { border-color: var(--color-primary-tafi-05); background: var(--color-primary-tafi-02); }
+  .toc a .n {
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+    color: var(--fg3);
+    width: 24px;
+  }
+
+  /* Section shell */
+  section.block {
+    background: white;
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border);
+    padding: 40px;
+    margin-bottom: 32px;
+  }
+  section.block > header {
+    margin-bottom: 28px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  section.block > header .num {
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+    color: var(--fg3);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 12px;
+  }
+  section.block > header h2 {
+    font-family: var(--font-family-display);
+    font-weight: 800;
+    font-size: 44px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--fg1);
+    margin: 0 0 12px;
+  }
+  section.block > header p.lead {
+    font-size: 15px;
+    line-height: 22px;
+    color: var(--fg3);
+    max-width: 520px;
+    margin: 0;
+  }
+  section.block > header .tokens {
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+    color: var(--fg4);
+    max-width: 260px;
+    text-align: right;
+  }
+  section.block > header .tokens b { color: var(--fg2); font-weight: 500; }
+
+  /* Code snippet accordion */
+  details.code-snippet {
+    margin-top: 32px;
+    background: var(--color-primary-dark);
+    border-radius: var(--radius-l);
+    overflow: hidden;
+  }
+  details.code-snippet > summary {
+    cursor: pointer;
+    padding: 14px 20px;
+    font-family: ui-monospace, monospace;
+    font-size: 11px; letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.7);
+    background: rgba(255,255,255,0.04);
+    display: flex; align-items: center; gap: 10px;
+    user-select: none;
+    list-style: none;
+  }
+  details.code-snippet > summary::-webkit-details-marker { display: none; }
+  details.code-snippet > summary::before {
+    content: "▸";
+    display: inline-block; transition: transform 0.15s;
+    font-size: 10px;
+  }
+  details.code-snippet[open] > summary::before { transform: rotate(90deg); }
+  details.code-snippet > summary .lang {
+    margin-left: auto;
+    padding: 2px 8px;
+    background: var(--color-primary-tafi-05);
+    color: white;
+    border-radius: 999px;
+    font-size: 9px; letter-spacing: 0.1em;
+  }
+  details.code-snippet pre {
+    margin: 0; padding: 20px 24px;
+    font-family: ui-monospace, monospace;
+    font-size: 12px; line-height: 1.55;
+    color: #f8eef3;
+    overflow-x: auto;
+    background: var(--color-primary-dark);
+  }
+  details.code-snippet pre .k { color: #f3a4c3; font-weight: 600; }
+  details.code-snippet pre .s { color: #c8f06b; }
+  details.code-snippet pre .c { color: rgba(255,255,255,0.4); font-style: italic; }
+  details.code-snippet pre .t { color: #ffd5a8; }
+  details.code-snippet pre .p { color: #9fc3ff; }
+
+  /* Variant grid — generic scaffold for showing states */
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    align-items: center;
+    padding: 24px 0;
+    border-top: 1px dashed var(--color-gray-09);
+  }
+  .row:first-child { border-top: 0; padding-top: 0; }
+  .row > .label {
+    width: 120px;
+    flex-shrink: 0;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    color: var(--fg3);
+  }
+  .row--col { align-items: flex-start; }
+  .row--col > .label { padding-top: 6px; }
+
+  .stage {
+    background: var(--color-gray-10);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-l);
+    padding: 28px;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .stage--tight { padding: 20px; }
+  .stage-grid {
+    display: grid;
+    gap: 20px;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+  /* Footer */
+  footer.page-footer {
+    margin-top: 56px;
+    padding: 40px 48px;
+    background: var(--color-gray-01);
+    color: var(--color-gray-11);
+    border-radius: var(--radius-xl);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+  }
+  footer.page-footer a { color: var(--color-primary-tafi-04); text-decoration: none; }
+  footer.page-footer a:hover { color: var(--color-gray-11); }
+
+  /* Notes */
+  .note {
+    font-size: 12px;
+    color: var(--fg3);
+    font-style: italic;
+    margin-top: 12px;
+  }
+</style>
+</head>
+<body data-screen-label="Product Components">
+<div class="page">
+
+  <header class="top">
+    <div class="nav">
+      <a href="index.html" class="back">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        <span>Volver al índice</span>
+      </a>
+      <a href="brand-system.html">Brand System →</a>
+    </div>
+    <div class="eyebrow">Core Components — Tafi Design System v1.0</div>
+    <h1>Product<br/>Components.</h1>
+    <p>Los componentes que construyen producto. Buttons, modales, formularios, listas, tarjetas: todo derivado de los tokens del Brand System, listo para componer interfaces consistentes en web y app.</p>
+    <div class="dot"></div>
+  </header>
+
+  <nav class="toc">
+    <a href="#buttons"><span class="n">01</span> Buttons</a>
+    <a href="#modals"><span class="n">02</span> Modals</a>
+    <a href="#forms"><span class="n">03</span> Form</a>
+    <a href="#menu"><span class="n">04</span> Menu</a>
+    <a href="#badges"><span class="n">05</span> Badges</a>
+    <a href="#stepper"><span class="n">06</span> Stepper</a>
+    <a href="#slider"><span class="n">07</span> Slider</a>
+    <a href="#tabs"><span class="n">08</span> Tabs</a>
+    <a href="#alert"><span class="n">09</span> Alert</a>
+    <a href="#table"><span class="n">10</span> Table Item</a>
+    <a href="#cards"><span class="n">11</span> Cards</a>
+    <a href="#notification"><span class="n">12</span> Notification</a>
+  </nav>
+
+  <!-- 01 — Buttons -->
+  <section class="block" id="buttons">
+    <header>
+      <div>
+        <div class="num">01 — Action</div>
+        <h2>Buttons</h2>
+        <p class="lead">Pill completo, peso 600, sin sombras dramáticas. El hover oscurece un tono; nunca cambia el hue. Usá Primary para la acción principal de cada pantalla — una sola por vista.</p>
+      </div>
+      <div class="tokens">
+        <b>.tf-btn</b><br/>
+        radius: --radius-full<br/>
+        font-weight: 600<br/>
+        padding: 14px 24px
+      </div>
+    </header>
+
+    <div class="row">
+      <div class="label">Primary</div>
+      <button class="tf-btn tf-btn--primary">Abrir mi cuenta</button>
+      <button class="tf-btn tf-btn--primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Agregar dinero
+      </button>
+      <button class="tf-btn tf-btn--primary tf-btn--loading">Cargando…</button>
+      <button class="tf-btn tf-btn--primary" disabled>Deshabilitado</button>
+    </div>
+
+    <div class="row">
+      <div class="label">Secondary</div>
+      <button class="tf-btn tf-btn--secondary">Ver beneficios</button>
+      <button class="tf-btn tf-btn--secondary">
+        Ver más
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+
+    <div class="row">
+      <div class="label">Dark</div>
+      <button class="tf-btn tf-btn--dark">Ingresar</button>
+      <button class="tf-btn tf-btn--dark">Crear cuenta</button>
+    </div>
+
+    <div class="row">
+      <div class="label">Ghost</div>
+      <button class="tf-btn tf-btn--ghost">Cancelar</button>
+      <button class="tf-btn tf-btn--ghost">Saber más →</button>
+    </div>
+
+    <div class="row">
+      <div class="label">Outline</div>
+      <button class="tf-btn tf-btn--outline">Descargar extracto</button>
+    </div>
+
+    <div class="row">
+      <div class="label">Danger</div>
+      <button class="tf-btn tf-btn--danger">Eliminar cuenta</button>
+    </div>
+
+    <div class="row">
+      <div class="label">Sizes</div>
+      <button class="tf-btn tf-btn--primary tf-btn--sm">Small</button>
+      <button class="tf-btn tf-btn--primary">Default</button>
+      <button class="tf-btn tf-btn--primary tf-btn--lg">Large</button>
+    </div>
+
+    <div class="row">
+      <div class="label">Icon-only</div>
+      <button class="tf-btn tf-btn--secondary tf-btn--icon tf-btn--sm" aria-label="Notificaciones">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      </button>
+      <button class="tf-btn tf-btn--dark tf-btn--icon" aria-label="Compartir">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+      </button>
+      <button class="tf-btn tf-btn--ghost tf-btn--icon" aria-label="Más">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+      </button>
+    </div>
+
+    <div class="row row--col">
+      <div class="label">Block</div>
+      <div style="flex: 1; max-width: 400px;">
+        <button class="tf-btn tf-btn--primary tf-btn--block">Continuar</button>
+      </div>
+    </div>
+    <details class="code-snippet">
+      <summary>React · Button<span class="lang">JSX</span></summary>
+      <pre><span class="k">import</span> { TfButton } <span class="k">from</span> <span class="s">'@tafi/ui'</span>;
+
+<span class="c">// Primary · pill · 600 weight</span>
+<span class="p">&lt;</span><span class="t">TfButton</span> variant=<span class="s">"primary"</span> onClick={handleOpen}<span class="p">&gt;</span>
+  Abrir mi cuenta
+<span class="p">&lt;/</span><span class="t">TfButton</span><span class="p">&gt;</span>
+
+<span class="c">// With icon</span>
+<span class="p">&lt;</span><span class="t">TfButton</span> variant=<span class="s">"primary"</span> icon={<span class="p">&lt;</span><span class="t">PlusIcon</span><span class="p">/&gt;</span>}<span class="p">&gt;</span>
+  Agregar dinero
+<span class="p">&lt;/</span><span class="t">TfButton</span><span class="p">&gt;</span>
+
+<span class="c">// States</span>
+<span class="p">&lt;</span><span class="t">TfButton</span> loading<span class="p">&gt;</span>Cargando...<span class="p">&lt;/</span><span class="t">TfButton</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="t">TfButton</span> disabled<span class="p">&gt;</span>Deshabilitado<span class="p">&lt;/</span><span class="t">TfButton</span><span class="p">&gt;</span>
+
+<span class="c">// Props: variant, size (sm|md|lg), block, icon, loading, disabled</span></pre>
+    </details>
+  </section>
+
+  <!-- 02 — Modals -->
+  <section class="block" id="modals">
+    <header>
+      <div>
+        <div class="num">02 — Feedback</div>
+        <h2>Modals</h2>
+        <p class="lead">Interrupciones deliberadas para confirmar, educar o celebrar. Usá un solo modal por flujo; evitá apilarlos. Primary action a la derecha, Cancel a la izquierda.</p>
+      </div>
+      <div class="tokens">
+        <b>.tf-modal</b><br/>
+        max-width: 440–560px<br/>
+        radius: --radius-xl<br/>
+        shadow: --shadow-l
+      </div>
+    </header>
+
+    <div class="grid-2">
+      <div class="tf-modal-stage">
+        <div class="tf-modal">
+          <button class="tf-modal__close" aria-label="Cerrar">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m18 6-12 12M6 6l12 12"/></svg>
+          </button>
+          <div class="tf-modal__icon tf-modal__icon--brand">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          </div>
+          <h3 class="tf-modal__title">Pide tu tarjeta física</h3>
+          <p class="tf-modal__body">Llega en 5 días hábiles a tu domicilio, es gratis y viene con B/. 50.00 de regalo para tu primera compra. ¿La pedimos?</p>
+          <div class="tf-modal__actions">
+            <button class="tf-btn tf-btn--ghost">Ahora no</button>
+            <button class="tf-btn tf-btn--primary">Pedir tarjeta</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tf-modal-stage">
+        <div class="tf-modal">
+          <button class="tf-modal__close" aria-label="Cerrar">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m18 6-12 12M6 6l12 12"/></svg>
+          </button>
+          <div class="tf-modal__icon tf-modal__icon--error">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <h3 class="tf-modal__title">¿Eliminar esta tarjeta?</h3>
+          <p class="tf-modal__body">No vas a poder deshacer esta acción. Los pagos automáticos vinculados a esta tarjeta dejarán de funcionar.</p>
+          <div class="tf-modal__actions">
+            <button class="tf-btn tf-btn--ghost">Cancelar</button>
+            <button class="tf-btn tf-btn--danger">Sí, eliminar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 24px;">
+      <div class="tf-modal-stage">
+        <div class="tf-modal tf-modal--wide">
+          <button class="tf-modal__close" aria-label="Cerrar">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m18 6-12 12M6 6l12 12"/></svg>
+          </button>
+          <div class="tf-modal__icon tf-modal__icon--success">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h3 class="tf-modal__title">¡Tu transferencia se envió!</h3>
+          <p class="tf-modal__body">Transferiste <strong style="color: var(--fg1);">B/. 485.00</strong> a Martín Gutiérrez. El comprobante está disponible en tu historial. Guarda a Martín en tus contactos para tu próximo envío.</p>
+          <div class="tf-modal__actions">
+            <button class="tf-btn tf-btn--ghost">Volver al inicio</button>
+            <button class="tf-btn tf-btn--secondary">Ver comprobante</button>
+            <button class="tf-btn tf-btn--primary">Guardar contacto</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <details class="code-snippet">
+      <summary>React · Modal<span class="lang">JSX</span></summary>
+      <pre><span class="k">import</span> { TfModal, TfButton } <span class="k">from</span> <span class="s">'@tafi/ui'</span>;
+
+<span class="p">&lt;</span><span class="t">TfModal</span>
+  open={open}
+  onClose={() =&gt; setOpen(false)}
+  title=<span class="s">"Confirma el envío"</span>
+  description=<span class="s">"Transfiriendo B/. 450.00 a María López."</span>
+<span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="t">TfModal.Actions</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="t">TfButton</span> variant=<span class="s">"ghost"</span> onClick={close}<span class="p">&gt;</span>Cancelar<span class="p">&lt;/</span><span class="t">TfButton</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="t">TfButton</span> variant=<span class="s">"primary"</span> onClick={confirm}<span class="p">&gt;</span>Enviar<span class="p">&lt;/</span><span class="t">TfButton</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="t">TfModal.Actions</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="t">TfModal</span><span class="p">&gt;</span>
+
+<span class="c">// Variants: default · celebrate · warning · danger</span>
+<span class="c">// Primary action always on the right.</span></pre>
+    </details>
+  </section>
+
+  <!-- 03 — Form -->
+  <section class="block" id="forms">
+    <header>
+      <div>
+        <div class="num">03 — Input</div>
+        <h2>Form</h2>
+        <p class="lead">Inputs con border suave y focus en pink. Label arriba, helper abajo, errores en rojo sistema. Escribí labels que describan el dato, no la acción.</p>
+      </div>
+      <div class="tokens">
+        <b>.tf-input, .tf-select,<br/>.tf-textarea</b><br/>
+        radius: --radius-m<br/>
+        focus: 3px pink-02 ring
+      </div>
+    </header>
+
+    <div class="grid-2" style="gap: 32px; align-items: start;">
+      <div>
+        <div class="tf-field">
+          <label class="tf-field__label">Email</label>
+          <input type="email" value="juana@tafi.com" class="tf-input" />
+          <div class="tf-field__helper">Usamos este email para iniciar sesión.</div>
+        </div>
+
+        <div class="tf-field">
+          <label class="tf-field__label">Buscar</label>
+          <div class="tf-input-group">
+            <svg class="tf-input-group__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="text" placeholder="Buscar beneficios, comercios…" class="tf-input" />
+          </div>
+        </div>
+
+        <div class="tf-field">
+          <label class="tf-field__label">País</label>
+          <select class="tf-select">
+            <option>Panamá</option>
+            <option>Costa Rica</option>
+            <option>Colombia</option>
+            <option>Paraguay</option>
+          </select>
+        </div>
+
+        <div class="tf-field">
+          <label class="tf-field__label">Contraseña</label>
+          <input type="password" value="shhh-secret-123" class="tf-input" disabled />
+          <div class="tf-field__helper">Este campo está deshabilitado en este paso.</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="tf-field">
+          <label class="tf-field__label">Cédula</label>
+          <input type="text" value="8-823-1547" class="tf-input tf-input--error" />
+          <div class="tf-field__helper tf-field__helper--error">Revisa el número de documento.</div>
+        </div>
+
+        <div class="tf-field">
+          <label class="tf-field__label">Mensaje</label>
+          <textarea class="tf-textarea" placeholder="Contanos en qué podemos ayudarte..."></textarea>
+        </div>
+
+        <div class="tf-field">
+          <label class="tf-field__label" style="margin-bottom: 14px;">Permisos</label>
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <label class="tf-control-row">
+              <span class="tf-checkbox tf-checkbox--checked"></span>
+              <span>Acepto los términos y condiciones</span>
+            </label>
+            <label class="tf-control-row">
+              <span class="tf-checkbox"></span>
+              <span>Quiero recibir novedades</span>
+            </label>
+            <label class="tf-control-row">
+              <span class="tf-radio tf-radio--checked"></span>
+              <span>Soy persona física</span>
+            </label>
+            <label class="tf-control-row">
+              <span class="tf-radio"></span>
+              <span>Soy comercio</span>
+            </label>
+            <label class="tf-control-row">
+              <span class="tf-toggle tf-toggle--on"></span>
+              <span>Notificaciones push</span>
+            </label>
+            <label class="tf-control-row">
+              <span class="tf-toggle"></span>
+              <span>Modo oscuro (próximamente)</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <details class="code-snippet">
+      <summary>React · TextField<span class="lang">JSX</span></summary>
+      <pre><span class="k">import</span> { TfTextField } <span class="k">from</span> <span class="s">'@tafi/ui'</span>;
+
+<span class="p">&lt;</span><span class="t">TfTextField</span>
+  label=<span class="s">"Alias o Cuenta"</span>
+  value={alias}
+  onChange={setAlias}
+  placeholder=<span class="s">"maria.lopez.pal"</span>
+  helper=<span class="s">"Lo usás para recibir transferencias."</span>
+<span class="p">/&gt;</span>
+
+<span class="c">// Error state</span>
+<span class="p">&lt;</span><span class="t">TfTextField</span>
+  label=<span class="s">"Cédula"</span>
+  value={cedula}
+  onChange={setCedula}
+  error=<span class="s">"Ingresa una cédula válida."</span>
+<span class="p">/&gt;</span>
+
+<span class="c">// Also: TfSelect, TfTextArea, TfCheckbox, TfRadio, TfSwitch</span></pre>
+    </details>
+  </section>
+
+  <!-- 04 — Menu -->
+  <section class="block" id="menu">
+    <header>
+      <div>
+        <div class="num">04 — Navigation</div>
+        <h2>Menu</h2>
+        <p class="lead">Menús flotantes para acciones secundarias. Items con ícono a la izquierda, shortcut opcional a la derecha. Agrupá por tipo separando con divisores.</p>
+      </div>
+      <div class="tokens">
+        <b>.tf-menu</b><br/>
+        min-width: 220px<br/>
+        radius: --radius-l<br/>
+        shadow: --shadow-l
+      </div>
+    </header>
+
+    <div class="grid-3" style="gap: 24px; align-items: start;">
+      <div>
+        <div class="label" style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; color: var(--fg3); margin-bottom: 16px;">User menu</div>
+        <div class="tf-menu">
+          <div class="tf-menu__section">
+            <div class="tf-menu__item tf-menu__item--active">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span>Mi perfil</span>
+            </div>
+            <div class="tf-menu__item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span>Configuración</span>
+              <span class="shortcut">⌘,</span>
+            </div>
+            <div class="tf-menu__item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              <span>Mis tarjetas</span>
+            </div>
+            <div class="tf-menu__item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <span>Ayuda</span>
+            </div>
+          </div>
+          <div class="tf-menu__section">
+            <div class="tf-menu__item tf-menu__item--danger">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              <span>Cerrar sesión</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="label" style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; color: var(--fg3); margin-bottom: 16px;">Contextual menu</div>
+        <div class="tf-menu">
+          <div class="tf-menu__section">
+            <div class="tf-menu__label">Movimiento</div>
+            <div class="tf-menu__item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+              <span>Ver detalle</span>
+            </div>
+            <div class="tf-menu__item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Descargar comprobante</span>
+            </div>
+            <div class="tf-menu__item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+              <span>Compartir</span>
+              <span class="shortcut">⌘S</span>
+            </div>
+          </div>
+          <div class="tf-menu__section">
+            <div class="tf-menu__item tf-menu__item--danger">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+              <span>Reportar problema</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="label" style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; color: var(--fg3); margin-bottom: 16px;">Select dropdown</div>
+        <div class="tf-menu">
+          <div class="tf-menu__section">
+            <div class="tf-menu__label">Ordenar por</div>
+            <div class="tf-menu__item tf-menu__item--active">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Más recientes</span>
+            </div>
+            <div class="tf-menu__item">
+              <span style="width: 18px;"></span>
+              <span>Más antiguos</span>
+            </div>
+            <div class="tf-menu__item">
+              <span style="width: 18px;"></span>
+              <span>Mayor monto</span>
+            </div>
+            <div class="tf-menu__item">
+              <span style="width: 18px;"></span>
+              <span>Menor monto</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <details class="code-snippet">
+      <summary>React · Menu<span class="lang">JSX</span></summary>
+      <pre><span class="k">import</span> { TfMenu } <span class="k">from</span> <span class="s">'@tafi/ui'</span>;
+
+<span class="p">&lt;</span><span class="t">TfMenu</span> trigger={<span class="p">&lt;</span><span class="t">TfButton</span> variant=<span class="s">"ghost"</span> icon=<span class="s">"more"</span> /&gt;}<span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="t">TfMenu.Item</span> icon=<span class="s">"edit"</span> onSelect={edit}<span class="p">&gt;</span>Editar<span class="p">&lt;/</span><span class="t">TfMenu.Item</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="t">TfMenu.Item</span> icon=<span class="s">"share"</span> shortcut=<span class="s">"⌘S"</span><span class="p">&gt;</span>Compartir<span class="p">&lt;/</span><span class="t">TfMenu.Item</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="t">TfMenu.Divider</span> /<span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="t">TfMenu.Item</span> icon=<span class="s">"trash"</span> variant=<span class="s">"danger"</span><span class="p">&gt;</span>Eliminar<span class="p">&lt;/</span><span class="t">TfMenu.Item</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="t">TfMenu</span><span class="p">&gt;</span>
+
+<span class="c">// Placement: top|right|bottom|left + -start|-end</span></pre>
+    </details>
+  </section>
+
+  <!-- 05 — Badges -->
+  <section class="block" id="badges">
+    <header>
+      <div>
+        <div class="num">05 — Signal</div>
+        <h2>Badges & Chips</h2>
+        <p class="lead">Estados del sistema para etiquetas, filtros y notificaciones. Badges son pasivos (describen); Chips son interactivos (seleccionan).</p>
+      </div>
+      <div class="tokens">
+        <b>.tf-badge, .tf-chip</b><br/>
+        radius: --radius-full<br/>
+        font-weight: 600<br/>
+        font-size: 12–13px
+      </div>
+    </header>
+
+    <div class="row">
+      <div class="label">Status</div>
+      <span class="tf-badge tf-badge--brand">Nuevo</span>
+      <span class="tf-badge tf-badge--success"><span class="dot"></span>Aprobado</span>
+      <span class="tf-badge tf-badge--warning"><span class="dot"></span>Pendiente</span>
+      <span class="tf-badge tf-badge--error"><span class="dot"></span>Rechazado</span>
+      <span class="tf-badge tf-badge--info">En revisión</span>
+      <span class="tf-badge tf-badge--neutral">Borrador</span>
+    </div>
+
+    <div class="row">
+      <div class="label">Emphasis</div>
+      <span class="tf-badge tf-badge--solid-brand">Premium</span>
+      <span class="tf-badge tf-badge--dark">Pro</span>
+      <span class="tf-badge tf-badge--brand" style="background: var(--color-secondary-lime); color: var(--color-gray-01);">Promo</span>
+    </div>
+
+    <div class="row">
+      <div class="label">Chips (static)</div>
+      <button class="tf-chip tf-chip--active">Todos</button>
+      <button class="tf-chip">Ingresos</button>
+      <button class="tf-chip">Gastos</button>
+      <button class="tf-chip">Servicios</button>
+      <button class="tf-chip">Beneficios</button>
+    </div>
+
+    <div class="row">
+      <div class="label">Chips (filter)</div>
+      <button class="tf-chip tf-chip--active">
+        Este mes
+        <svg class="close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m18 6-12 12M6 6l12 12"/></svg>
+      </button>
+      <button class="tf-chip tf-chip--active">
+        &gt; B/. 10,000
+        <svg class="close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m18 6-12 12M6 6l12 12"/></svg>
+      </button>
+      <button class="tf-chip">+ Filtro</button>
+    </div>
+    <details class="code-snippet">
+      <summary>React · Badge & Chip<span class="lang">JSX</span></summary>
+      <pre><span class="k">import</span> { TfBadge, TfChip } <span class="k">from</span> <span class="s">'@tafi/ui'</span>;
+
+<span class="c">// Badge — passive</span>
+<span class="p">&lt;</span><span class="t">TfBadge</span> tone=<span class="s">"success"</span><span class="p">&gt;</span>Acreditado<span class="p">&lt;/</span><span class="t">TfBadge</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="t">TfBadge</span> tone=<span class="s">"warning"</span><span class="p">&gt;</span>Pendiente<span class="p">&lt;/</span><span class="t">TfBadge</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="t">TfBadge</span> tone=<span class="s">"danger"</span> dot<span class="p">&gt;</span>Rechazado<span class="p">&lt;/</span><span class="t">TfBadge</span><span class="p">&gt;</span>
+
+<span class="c">// Chip — interactive</span>
+<span class="p">&lt;</span><span class="t">TfChip</span> active={filter === <span class="s">'all'</span>} onClick={setFilter}<span class="p">&gt;</span>
+  Todos
+<span class="p">&lt;/</span><span class="t">TfChip</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="t">TfChip</span> removable onRemove={clearFilter}<span class="p">&gt;</span>
+  Últimos 30 días
+<span class="p">&lt;/</span><span class="t">TfChip</span><span class="p">&gt;</span></pre>
+    </details>
+  </section>
+
+  <!-- 06 — Stepper -->
+  <section class="block" id="stepper">
+    <header>
+      <div>
+        <div class="num">06 — Input</div>
+        <h2>Stepper</h2>
+        <p class="lead">Dos variantes: numeric para ajustar cantidades (cuotas, monto) y progress para guiar flujos de onboarding. Estados deshabilitados cuando se alcanza un límite.</p>
+      </div>
+      <div class="tokens">
+        <b>.tf-stepper<br/>.tf-progress-stepper</b>
+      </div>
+    </header>
+
+    <div class="row">
+      <div class="label">Numeric</div>
+      <div class="tf-stepper">
+        <button aria-label="Quitar">−</button>
+        <span class="val">1</span>
+        <button aria-label="Sumar">+</button>
+      </div>
+      <div class="tf-stepper">
+        <button aria-label="Quitar">−</button>
+        <span class="val">6</span>
+        <button aria-label="Sumar">+</button>
+      </div>
+      <div class="tf-stepper">
+        <button disabled aria-label="Quitar">−</button>
+        <span class="val">1</span>
+        <button aria-label="Sumar">+</button>
+      </div>
+      <div class="tf-stepper">
+        <button aria-label="Quitar">−</button>
+        <span class="val">12</span>
+        <button disabled aria-label="Sumar">+</button>
+      </div>
+    </div>
+
+    <div class="row row--col">
+      <div class="label">Progress</div>
+      <div style="flex: 1;">
+        <div class="tf-progress-stepper">
+          <div class="step step--done">
+            <span class="dot"><span class="n">1</span></span>
+            <span class="lbl">Datos personales</span>
+          </div>
+          <div class="bar bar--done"></div>
+          <div class="step step--done">
+            <span class="dot"><span class="n">2</span></span>
+            <span class="lbl">Verificación</span>
+          </div>
+          <div class="bar bar--done"></div>
+          <div class="step step--current">
+            <span class="dot"><span class="n">3</span></span>
+            <span class="lbl">Domicilio</span>
+          </div>
+          <div class="bar"></div>
+          <div class="step">
+            <span class="dot"><span class="n">4</span></span>
+            <span class="lbl">Listo</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row row--col">
+      <div class="label">In context</div>
+      <div class="stage" style="align-items: flex-start;">
+        <div style="width: 100%; max-width: 360px; background: white; border: 1px solid var(--border); border-radius: var(--radius-l); padding: 24px;">
+          <div style="font-size: 13px; color: var(--fg3); margin-bottom: 6px;">En cuántas cuotas</div>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+            <div>
+              <div style="font-family: var(--font-family-display); font-weight: 800; font-size: 32px; letter-spacing: -0.02em;">6 cuotas</div>
+              <div style="font-size: 13px; color: var(--fg3);">de B/. 42.50 c/u</div>
+            </div>
+            <div class="tf-stepper">
+              <button>−</button>
+              <span class="val">6</span>
+              <button>+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <details class="code-snippet">
+      <summary>React · Stepper<span class="lang">JSX</span></summary>
+      <pre><span class="k">import</span> { TfStepper, TfProgressStepper } <span class="k">from</span> <span class="s">'@tafi/ui'</span>;
+
+<span class="c">// Numeric — cuotas, cantidad</span>
+<span class="p">&lt;</span><span class="t">TfStepper</span>
+  value={cuotas}
+  onChange={setCuotas}
+  min={1}
+  max={12}
+  label=<span class="s">"Cuotas"</span>
+<span class="p">/&gt;</span>
+
+<span class="c">// Progress — onboarding</span>
+<span class="p">&lt;</span><span class="t">TfProgressStepper</span>
+  current={2}
+  steps={[<span class="s">'cédula'</span>, <span class="s">'Selfie'</span>, <span class="s">'Domicilio'</span>, <span class="s">'OK'</span>]}
+<span class="p">/&gt;</span></pre>
+    </details>
+  </section>
+
+  <!-- 07 — Slider -->
+  <section class="block" id="slider">
+    <header>
+      <div>
+        <div class="num">07 — Input</div>
+        <h2>Slider</h2>
+        <p class="lead">Rango continuo para valores donde el feel importa más que la precisión. Combiná con un valor mostrado prominentemente. Pink-05 para fill; thumb blanco con border pink.</p>
+      </div>
+      <div class="tokens">
+        <b>.tf-slider</b><br/>
+        track: 4–8px<br/>
+        thumb: 22px
+      </div>
+    </header>
+
+    <div class="row row--col">
+      <div class="label">Native</div>
+      <div style="flex: 1; max-width: 520px;">
+        <input type="range" class="tf-slider" min="0" max="100" value="35" />
+      </div>
+    </div>
+
+    <div class="row row--col">
+      <div class="label">Custom track</div>
+      <div style="flex: 1; max-width: 520px;">
+        <div class="tf-slider-track">
+          <div class="fill" style="width: 62%;"></div>
+        </div>
+        <div class="tf-slider-labels">
+          <span>B/. 0</span>
+          <span>B/. 5,000</span>
+          <span>B/. 10,000</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="row row--col">
+      <div class="label">In context</div>
+      <div class="stage" style="align-items: stretch;">
+        <div style="background: white; border: 1px solid var(--border); border-radius: var(--radius-l); padding: 28px;">
+          <div style="font-size: 13px; color: var(--fg3); margin-bottom: 8px;">¿Cuánto quieres pedir?</div>
+          <div style="font-family: var(--font-family-display); font-weight: 800; font-size: 48px; letter-spacing: -0.02em; margin-bottom: 8px;">B/. 6,200</div>
+          <div style="font-size: 13px; color: var(--fg3); margin-bottom: 24px;">Plazo: 12 cuotas de B/. 583.00</div>
+          <div class="tf-slider-track">
+            <div class="fill" style="width: 62%;"></div>
+          </div>
+          <div class="tf-slider-labels">
+            <span>B/. 1,000.00</span>
+            <span>B/. 10,000</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <details class="code-snippet">
+      <summary>React · Slider<span class="lang">JSX</span></summary>
+      <pre><span class="k">import</span> { TfSlider } <span class="k">from</span> <span class="s">'@tafi/ui'</span>;
+
+<span class="p">&lt;</span><span class="t">TfSlider</span>
+  value={monto}
+  onChange={setMonto}
+  min={1000}
+  max={500000}
+  step={1000}
+  format={(v) =&gt; <span class="s">`$ ${v.toLocaleString()}`</span>}
+<span class="p">/&gt;</span>
+
+<span class="c">// Range slider (two thumbs)</span>
+<span class="p">&lt;</span><span class="t">TfSlider</span> range value={[min, max]} onChange={setRange} /<span class="p">&gt;</span></pre>
+    </details>
+  </section>
+
+  <!-- 08 — Tabs -->
+  <section class="block" id="tabs">
+    <header>
+      <div>
+        <div class="num">08 — Navigation</div>
+        <h2>Tabs</h2>
+        <p class="lead">Pill tabs para filtros compactos y toggles de vista. Underline tabs para jerarquías de página con más contenido asociado a cada solapa.</p>
+      </div>
+      <div class="tokens">
+        <b>.tf-tabs-pill<br/>.tf-tabs-underline</b>
+      </div>
+    </header>
+
+    <div class="row row--col">
+      <div class="label">Pill</div>
+      <div class="tf-tabs-pill">
+        <button class="active">Todo</button>
+        <button>Ingresos</button>
+        <button>Gastos</button>
+        <button>Inversiones</button>
+      </div>
+    </div>
+
+    <div class="row row--col">
+      <div class="label">Pill (two)</div>
+      <div class="tf-tabs-pill">
+        <button class="active">Mensual</button>
+        <button>Anual</button>
+      </div>
+    </div>
+
+    <div class="row row--col">
+      <div class="label">Underline</div>
+      <div style="flex: 1;">
+        <div class="tf-tabs-underline">
+          <button class="active">Movimientos <span class="count">128</span></button>
+          <button>Beneficios <span class="count">12</span></button>
+          <button>Tarjetas <span class="count">3</span></button>
+          <button>Extractos</button>
+          <button>Detalles</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="row row--col">
+      <div class="label">In context</div>
+      <div class="stage" style="align-items: stretch; gap: 0; padding: 0; background: white;">
+        <div style="padding: 24px 24px 0;">
+          <div class="tf-tabs-underline">
+            <button class="active">Resumen</button>
+            <button>Movimientos</button>
+            <button>Configuración</button>
+          </div>
+        </div>
+        <div style="padding: 28px 24px 32px;">
+          <div style="font-size: 13px; color: var(--fg3); margin-bottom: 8px;">Saldo total</div>
+          <div style="font-family: var(--font-family-display); font-weight: 800; font-size: 40px; letter-spacing: -0.02em;">B/. 2,485.40</div>
+        </div>
+      </div>
+    </div>
+    <details class="code-snippet">
+      <summary>React · Tabs<span class="lang">JSX</span></summary>
+      <pre><span class="k">import</span> { TfTabs } <span class="k">from</span> <span class="s">'@tafi/ui'</span>;
+
+<span class="c">// Pill — compact filters</span>
+<span class="p">&lt;</span><span class="t">TfTabs</span> variant=<span class="s">"pill"</span> value={view} onChange={setView}<span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="t">TfTabs.Tab</span> value=<span class="s">"all"</span><span class="p">&gt;</span>Todos<span class="p">&lt;/</span><span class="t">TfTabs.Tab</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="t">TfTabs.Tab</span> value=<span class="s">"in"</span><span class="p">&gt;</span>Entrantes<span class="p">&lt;/</span><span class="t">TfTabs.Tab</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="t">TfTabs.Tab</span> value=<span class="s">"out"</span><span class="p">&gt;</span>Salientes<span class="p">&lt;/</span><span class="t">TfTabs.Tab</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="t">TfTabs</span><span class="p">&gt;</span>
+
+<span class="c">// Underline — page hierarchy</span>
+<span class="p">&lt;</span><span class="t">TfTabs</span> variant=<span class="s">"underline"</span><span class="p">&gt;</span> ... <span class="p">&lt;/</span><span class="t">TfTabs</span><span class="p">&gt;</span></pre>
+    </details>
+  </section>
+
+  <!-- 09 — Alert -->
+  <section class="block" id="alert">
+    <header>
+      <div>
+        <div class="num">09 — Feedback</div>
+        <h2>Alert</h2>
+        <p class="lead">Mensajes inline contextuales. No interrumpen; conviven con el contenido. Usá Info para educación, Success para confirmar, Warning para cuidado, Error para bloquear.</p>
+      </div>
+      <div class="tokens">
+        <b>.tf-alert</b><br/>
+        radius: --radius-l<br/>
+        padding: 16px 20px
+      </div>
+    </header>
+
+    <div style="display: flex; flex-direction: column; gap: 16px;">
+      <div class="tf-alert tf-alert--info">
+        <svg class="tf-alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <div class="tf-alert__content">
+          <div class="tf-alert__title">Verificá tu identidad</div>
+          <p class="tf-alert__body">Necesitamos una foto de tu cédula para activar las transferencias. Te toma 2 minutos.</p>
+        </div>
+        <button class="tf-alert__close" aria-label="Cerrar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m18 6-12 12M6 6l12 12"/></svg></button>
+      </div>
+
+      <div class="tf-alert tf-alert--success">
+        <svg class="tf-alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        <div class="tf-alert__content">
+          <div class="tf-alert__title">Se acreditó tu salario</div>
+          <p class="tf-alert__body">Recibiste B/. 4,800 de Dinámico, S.A. Ya está disponible para transferir o pagar.</p>
+        </div>
+        <button class="tf-alert__close" aria-label="Cerrar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m18 6-12 12M6 6l12 12"/></svg></button>
+      </div>
+
+      <div class="tf-alert tf-alert--warning">
+        <svg class="tf-alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <div class="tf-alert__content">
+          <div class="tf-alert__title">Tu tarjeta vence en 30 días</div>
+          <p class="tf-alert__body">Pide la renovación desde Mi tarjeta antes del 17 de mayo para no interrumpir tus pagos automáticos.</p>
+        </div>
+        <button class="tf-alert__close" aria-label="Cerrar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m18 6-12 12M6 6l12 12"/></svg></button>
+      </div>
+
+      <div class="tf-alert tf-alert--error">
+        <svg class="tf-alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+        <div class="tf-alert__content">
+          <div class="tf-alert__title">No pudimos procesar la transferencia</div>
+          <p class="tf-alert__body">El Cuenta ingresado no corresponde a una cuenta activa. Revisa el número o intenta con un alias.</p>
+        </div>
+        <button class="tf-alert__close" aria-label="Cerrar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m18 6-12 12M6 6l12 12"/></svg></button>
+      </div>
+
+      <div class="tf-alert tf-alert--brand">
+        <svg class="tf-alert__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 8.5 22 9.2 17 14 18.3 21 12 17.8 5.7 21 7 14 2 9.2 9 8.5 12 2"/></svg>
+        <div class="tf-alert__content">
+          <div class="tf-alert__title">Nuevo beneficio Tafi</div>
+          <p class="tf-alert__body">30% de descuento en Supermercados Rey los miércoles. Tope B/. 50.00 por mes.</p>
+        </div>
+        <button class="tf-alert__close" aria-label="Cerrar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m18 6-12 12M6 6l12 12"/></svg></button>
+      </div>
+    </div>
+    <details class="code-snippet">
+      <summary>React · Alert<span class="lang">JSX</span></summary>
+      <pre><span class="k">import</span> { TfAlert } <span class="k">from</span> <span class="s">'@tafi/ui'</span>;
+
+<span class="p">&lt;</span><span class="t">TfAlert</span> tone=<span class="s">"info"</span> title=<span class="s">"Tu cuenta está validada"</span><span class="p">&gt;</span>
+  Ya puedes recibir transferencias sin límite.
+<span class="p">&lt;/</span><span class="t">TfAlert</span><span class="p">&gt;</span>
+
+<span class="p">&lt;</span><span class="t">TfAlert</span> tone=<span class="s">"warning"</span> dismissible onDismiss={ack}<span class="p">&gt;</span>
+  Actualizá tu domicilio antes del 30 de abril.
+<span class="p">&lt;/</span><span class="t">TfAlert</span><span class="p">&gt;</span>
+
+<span class="c">// Tones: info · success · warning · danger</span>
+<span class="c">// Props: title, icon, dismissible, action</span></pre>
+    </details>
+  </section>
+
+  <!-- 10 — Table Item -->
+  <section class="block" id="table">
+    <header>
+      <div>
+        <div class="num">10 — Data</div>
+        <h2>Table Item</h2>
+        <p class="lead">Filas de listas — movimientos, beneficios, contactos. Avatar + título + descripción + valor. Divisores por fecha para listas largas. Monto positivo en verde success.</p>
+      </div>
+      <div class="tokens">
+        <b>.tf-list, .tf-list-item</b><br/>
+        grid: 44px 1fr auto<br/>
+        divider: --color-gray-10
+      </div>
+    </header>
+
+    <div class="tf-list" style="max-width: 720px;">
+      <div class="tf-list__divider">Hoy · 17 abril</div>
+      <div class="tf-list-item">
+        <div class="avatar icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <div class="body">
+          <div class="title">Transferencia recibida</div>
+          <div class="desc">De Martín Gutiérrez · 14:32</div>
+        </div>
+        <div class="value pos">+ B/. 85.00<span class="sub">USD</span></div>
+      </div>
+      <div class="tf-list-item tf-list-item--selected">
+        <div class="avatar">MC</div>
+        <div class="body">
+          <div class="title">Mercadolibre</div>
+          <div class="desc">Compra online · 09:15 · 3 cuotas</div>
+        </div>
+        <div class="value">– B/. 124.50</div>
+      </div>
+
+      <div class="tf-list__divider">Ayer · 16 abril</div>
+      <div class="tf-list-item">
+        <div class="avatar">ST</div>
+        <div class="body">
+          <div class="title">Starbucks Palermo</div>
+          <div class="desc">Café · 09:15</div>
+        </div>
+        <div class="value">– B/. 32.00</div>
+      </div>
+      <div class="tf-list-item">
+        <div class="avatar avatar--success icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="body">
+          <div class="title">Pago de servicio aprobado</div>
+          <div class="desc">Naturgy · 11:22 · Débito automático</div>
+        </div>
+        <div class="value">– B/. 189.40</div>
+      </div>
+      <div class="tf-list-item">
+        <div class="avatar avatar--neutral icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div>
+        <div class="body">
+          <div class="title">Coto Dorrego 2400</div>
+          <div class="desc">Supermercado · 20:45</div>
+        </div>
+        <div class="value">– B/. 421.80</div>
+      </div>
+
+      <div class="tf-list__divider">14 abril</div>
+      <div class="tf-list-item">
+        <div class="avatar">JP</div>
+        <div class="body">
+          <div class="title">Juana Pérez</div>
+          <div class="desc">Transferencia enviada · 17:08</div>
+        </div>
+        <div class="value">– B/. 250.00</div>
+      </div>
+    </div>
+
+    <p class="note">La divider muestra la fecha agrupadora. El valor soporta un sub-label para moneda u otros detalles cortos.</p>
+    <details class="code-snippet">
+      <summary>React · TableItem<span class="lang">JSX</span></summary>
+      <pre><span class="k">import</span> { TfTableItem, TfList } <span class="k">from</span> <span class="s">'@tafi/ui'</span>;
+
+<span class="p">&lt;</span><span class="t">TfList</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="t">TfList.Divider</span><span class="p">&gt;</span>Hoy<span class="p">&lt;/</span><span class="t">TfList.Divider</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="t">TfTableItem</span>
+    avatar=<span class="s">"M"</span>
+    title=<span class="s">"María López"</span>
+    subtitle=<span class="s">"Alquiler abril"</span>
+    value=<span class="s">"+ B/. 450.00"</span>
+    valueTone=<span class="s">"success"</span>
+  /<span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="t">TfTableItem</span>
+    avatar={<span class="p">&lt;</span><span class="t">StoreIcon</span> /<span class="p">&gt;</span>}
+    title=<span class="s">"Yappy"</span>
+    value=<span class="s">"- B/. 12,340"</span>
+  /<span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="t">TfList</span><span class="p">&gt;</span></pre>
+    </details>
+  </section>
+
+  <!-- 11 — Cards -->
+  <section class="block" id="cards">
+    <header>
+      <div>
+        <div class="num">11 — Container</div>
+        <h2>Cards</h2>
+        <p class="lead">Cuatro variantes: Stat (números), Action (entrada a un flujo), Credit (visualización de producto), Promo (mensaje destacado). Todas sobre fondo blanco con borde suave.</p>
+      </div>
+      <div class="tokens">
+        <b>.tf-stat, .tf-action-card,<br/>.tf-credit-card, .tf-promo-card</b>
+      </div>
+    </header>
+
+    <div class="grid-3">
+      <div class="tf-stat">
+        <div class="l">Ingresos del mes</div>
+        <div class="n">B/. 12,483</div>
+        <div class="d">↑ 12% vs. marzo</div>
+      </div>
+      <div class="tf-stat">
+        <div class="l">Gastos del mes</div>
+        <div class="n">B/. 7,421</div>
+        <div class="d down">↑ 8% vs. marzo</div>
+      </div>
+      <div class="tf-stat">
+        <div class="l">Ahorro en Bóveda</div>
+        <div class="n">B/. 1,280</div>
+        <div class="d">↑ Meta: 60%</div>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top: 24px;">
+      <div class="tf-action-card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <h4>Bóveda de ahorro</h4>
+        <p>Creá tu primera meta y ahorrá sin darte cuenta.</p>
+        <div class="arrow">Empezar →</div>
+      </div>
+      <div class="tf-action-card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 4v4"/></svg></div>
+        <h4>Paga tus servicios</h4>
+        <p>Luz, gas, internet. Todo desde la app y sin comisión.</p>
+        <div class="arrow">Ver servicios →</div>
+      </div>
+      <div class="tf-action-card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg></div>
+        <h4>Invierte tu saldo</h4>
+        <p>Rendimiento diario, sin monto mínimo y sin letra chica.</p>
+        <div class="arrow">Invertir →</div>
+      </div>
+    </div>
+
+    <div style="margin-top: 24px; display: flex; gap: 24px; flex-wrap: wrap;">
+      <div class="tf-credit-card">
+        <div class="top">
+          <svg viewBox="0 0 48 42" fill="none"><path fill="#FFFFFF" d="M 24.718 38.219 L 23.253 32.839 C 22.994 31.887 22.012 31.325 21.061 31.583 C 20.29 31.793 19.305 31.927 18.55 31.927 C 16.679 31.927 15.73 30.758 15.73 28.45 L 15.73 17.425 L 21.8 17.425 C 22.782 17.425 23.582 16.617 23.582 15.625 L 23.582 10.323 C 23.582 9.332 22.782 8.524 21.8 8.524 L 15.793 8.524 L 15.793 2.027 C 15.793 1.451 15.549 0.9 15.124 0.517 C 14.699 0.133 14.13 -0.052 13.564 0.013 L 11.314 0.265 C 7.99 0.638 5.483 3.466 5.483 6.843 L 5.483 8.523 L 1.782 8.523 C 0.8 8.523 0 9.331 0 10.322 L 0 15.624 C 0 16.616 0.8 17.424 1.782 17.424 L 5.483 17.424 L 5.483 28.449 C 5.483 33.077 6.627 36.527 8.885 38.701 C 10.798 40.545 13.506 41.476 16.949 41.476 C 17.26 41.476 17.578 41.468 17.901 41.453 C 20.08 41.341 21.721 41.036 23.566 40.402 C 24.463 40.094 24.969 39.134 24.719 38.218 Z"/><g transform="translate(24.783 22.197)"><path fill="#FF80B2" d="M 10.211 0.627 L 12.454 5.217 L 17.47 5.953 C 18.383 6.087 18.748 7.22 18.088 7.869 L 14.457 11.441 L 15.314 16.486 C 15.47 17.405 14.515 18.105 13.699 17.671 L 9.212 15.289 L 4.725 17.671 C 3.909 18.105 2.955 17.405 3.111 16.486 L 3.968 11.441 L 0.337 7.869 C -0.323 7.219 0.041 6.086 0.954 5.953 L 5.971 5.217 L 8.214 0.627 C 8.622 -0.209 9.802 -0.209 10.21 0.627 Z"/></g></svg>
+          <div class="chip"></div>
+        </div>
+        <div class="num">4509  ••••  ••••  3921</div>
+        <div class="holder"><div>Juana Pérez</div><div>12/29</div></div>
+      </div>
+
+      <div class="tf-credit-card tf-credit-card--rosa">
+        <div class="top">
+          <svg viewBox="0 0 48 42" fill="none"><path fill="#FFFFFF" d="M 24.718 38.219 L 23.253 32.839 C 22.994 31.887 22.012 31.325 21.061 31.583 C 20.29 31.793 19.305 31.927 18.55 31.927 C 16.679 31.927 15.73 30.758 15.73 28.45 L 15.73 17.425 L 21.8 17.425 C 22.782 17.425 23.582 16.617 23.582 15.625 L 23.582 10.323 C 23.582 9.332 22.782 8.524 21.8 8.524 L 15.793 8.524 L 15.793 2.027 C 15.793 1.451 15.549 0.9 15.124 0.517 C 14.699 0.133 14.13 -0.052 13.564 0.013 L 11.314 0.265 C 7.99 0.638 5.483 3.466 5.483 6.843 L 5.483 8.523 L 1.782 8.523 C 0.8 8.523 0 9.331 0 10.322 L 0 15.624 C 0 16.616 0.8 17.424 1.782 17.424 L 5.483 17.424 L 5.483 28.449 C 5.483 33.077 6.627 36.527 8.885 38.701 C 10.798 40.545 13.506 41.476 16.949 41.476 C 17.26 41.476 17.578 41.468 17.901 41.453 C 20.08 41.341 21.721 41.036 23.566 40.402 C 24.463 40.094 24.969 39.134 24.719 38.218 Z"/><g transform="translate(24.783 22.197)"><path fill="#1B1819" d="M 10.211 0.627 L 12.454 5.217 L 17.47 5.953 C 18.383 6.087 18.748 7.22 18.088 7.869 L 14.457 11.441 L 15.314 16.486 C 15.47 17.405 14.515 18.105 13.699 17.671 L 9.212 15.289 L 4.725 17.671 C 3.909 18.105 2.955 17.405 3.111 16.486 L 3.968 11.441 L 0.337 7.869 C -0.323 7.219 0.041 6.086 0.954 5.953 L 5.971 5.217 L 8.214 0.627 C 8.622 -0.209 9.802 -0.209 10.21 0.627 Z"/></g></svg>
+          <div class="chip"></div>
+        </div>
+        <div class="num">4509  ••••  ••••  8823</div>
+        <div class="holder"><div>Juana Pérez</div><div>05/30</div></div>
+      </div>
+    </div>
+
+    <div style="margin-top: 24px;">
+      <div class="tf-promo-card">
+        <div>
+          <span class="tag">Promo</span>
+          <h4>Pide tu tarjeta física<br/>y lleva Tafi a todos lados.</h4>
+          <p>Gratis, llega en 5 días hábiles y viene con B/. 50.00 de regalo para tu primera compra.</p>
+          <div style="margin-top: 20px;"><button class="tf-btn tf-btn--primary">Pedir tarjeta</button></div>
+        </div>
+        <div class="ill">t.</div>
+      </div>
+    </div>
+    <details class="code-snippet">
+      <summary>React · Card<span class="lang">JSX</span></summary>
+      <pre><span class="k">import</span> { TfCard, TfStatCard } <span class="k">from</span> <span class="s">'@tafi/ui'</span>;
+
+<span class="c">// Stat — numeric KPI</span>
+<span class="p">&lt;</span><span class="t">TfStatCard</span>
+  label=<span class="s">"Saldo disponible"</span>
+  value=<span class="s">"B/. 1,425.80"</span>
+  trend=<span class="s">"+12%"</span>
+  trendTone=<span class="s">"success"</span>
+/<span class="p">&gt;</span>
+
+<span class="c">// Action — entry to a flow</span>
+<span class="p">&lt;</span><span class="t">TfCard</span> as=<span class="s">"button"</span> onClick={openFlow}<span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="t">TfCard.Icon</span> name=<span class="s">"plus"</span> /<span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="t">TfCard.Title</span><span class="p">&gt;</span>Agregar dinero<span class="p">&lt;/</span><span class="t">TfCard.Title</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="t">TfCard</span><span class="p">&gt;</span>
+
+<span class="c">// Credit · Promo variants available</span></pre>
+    </details>
+  </section>
+
+  <!-- 12 — Notification -->
+  <section class="block" id="notification">
+    <header>
+      <div>
+        <div class="num">12 — Feedback</div>
+        <h2>Notification</h2>
+        <p class="lead">Toasts efímeros (4–6s) que aparecen abajo-derecha sin bloquear. Banners estáticos para mensajes persistentes al tope de la pantalla.</p>
+      </div>
+      <div class="tokens">
+        <b>.tf-toast<br/>.tf-notification-banner</b>
+      </div>
+    </header>
+
+    <div class="row row--col">
+      <div class="label">Toasts</div>
+      <div class="stage" style="align-items: stretch; gap: 12px;">
+        <div class="tf-toast">
+          <div class="tf-toast__icon tf-toast__icon--success">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="tf-toast__body">
+            <div class="tf-toast__title">Contacto guardado</div>
+            <p class="tf-toast__desc">Martín Gutiérrez ya está en tus favoritos.</p>
+          </div>
+          <button class="tf-toast__close" aria-label="Cerrar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m18 6-12 12M6 6l12 12"/></svg></button>
+        </div>
+
+        <div class="tf-toast">
+          <div class="tf-toast__icon tf-toast__icon--brand">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </div>
+          <div class="tf-toast__body">
+            <div class="tf-toast__title">Recibiste un dinero</div>
+            <p class="tf-toast__desc">Juana te transfirió B/. 15.00 hace un momento.</p>
+            <div class="tf-toast__actions">
+              <a href="#">Ver movimiento</a>
+              <a href="#">Responder</a>
+            </div>
+          </div>
+          <button class="tf-toast__close" aria-label="Cerrar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m18 6-12 12M6 6l12 12"/></svg></button>
+        </div>
+
+        <div class="tf-toast">
+          <div class="tf-toast__icon tf-toast__icon--error">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+          </div>
+          <div class="tf-toast__body">
+            <div class="tf-toast__title">No se pudo enviar</div>
+            <p class="tf-toast__desc">Revisa tu conexión e inténtalo de nuevo.</p>
+          </div>
+          <button class="tf-toast__close" aria-label="Cerrar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m18 6-12 12M6 6l12 12"/></svg></button>
+        </div>
+
+        <div class="tf-toast">
+          <div class="tf-toast__icon tf-toast__icon--warning">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <div class="tf-toast__body">
+            <div class="tf-toast__title">Verificación pendiente</div>
+            <p class="tf-toast__desc">Completa tu cédula para transferir más de B/. 1,000.00.</p>
+          </div>
+          <button class="tf-toast__close" aria-label="Cerrar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m18 6-12 12M6 6l12 12"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="row row--col">
+      <div class="label">Banner</div>
+      <div style="flex: 1;">
+        <div class="tf-notification-banner">
+          <div class="tf-notification-banner__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          </div>
+          <div class="tf-notification-banner__body">
+            <strong>Mantenimiento programado.</strong> <span>Las transferencias estarán pausadas el domingo 20 de abril de 02:00 a 04:00 hs.</span>
+          </div>
+          <button class="tf-btn tf-btn--outline tf-btn--sm" style="color: var(--color-gray-11); border-color: rgba(255,255,255,0.3);">Saber más</button>
+        </div>
+      </div>
+    </div>
+    <details class="code-snippet">
+      <summary>React · Toast & Banner<span class="lang">JSX</span></summary>
+      <pre><span class="k">import</span> { useToast, TfBanner } <span class="k">from</span> <span class="s">'@tafi/ui'</span>;
+
+<span class="c">// Toast — ephemeral (4–6s)</span>
+<span class="k">const</span> toast = useToast();
+
+toast.success(<span class="s">'Transferencia enviada'</span>);
+toast.error(<span class="s">'No pudimos procesar el pago'</span>, {
+  action: { label: <span class="s">'Reintentar'</span>, onClick: retry },
+});
+
+<span class="c">// Banner — persistent, top-of-screen</span>
+<span class="p">&lt;</span><span class="t">TfBanner</span> tone=<span class="s">"warning"</span><span class="p">&gt;</span>
+  Mantenimiento programado el sábado.
+<span class="p">&lt;/</span><span class="t">TfBanner</span><span class="p">&gt;</span></pre>
+    </details>
+  </section>
+
+  <footer class="page-footer">
+    <div>Tafi Product Components · Mantenido por Dinámico × Tafi · 2026</div>
+    <div>
+      <a href="brand-system.html">Brand System →</a>
+      &nbsp;&nbsp;
+      <a href="index.html">Índice</a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

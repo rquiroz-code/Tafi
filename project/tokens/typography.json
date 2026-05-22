@@ -1,0 +1,191 @@
+{
+  "font": {
+    "family": {
+      "display": { "value": "'Goldplay Alt', sans-serif", "description": "Personalidad y calidez — títulos, display" },
+      "body":    { "value": "'Be Vietnam Pro', sans-serif", "description": "Claridad y funcionalidad digital — UI, párrafos" }
+    },
+    "weight": {
+      "regular": { "value": "400" },
+      "medium":  { "value": "500" },
+      "bold":    { "value": "700" }
+    }
+  },
+  "typography": {
+    "detail": {
+      "s": {
+        "fontSize":   { "value": "12px" },
+        "lineHeight": { "value": "16px" },
+        "tracking":   { "value": "0" },
+        "description": "Microcopy, notas pequeñas"
+      },
+      "m-regular": {
+        "fontSize":   { "value": "14px" },
+        "lineHeight": { "value": "20px" },
+        "tracking":   { "value": "0" },
+        "fontWeight": { "value": "{font.weight.regular}" },
+        "description": "Labels secundarios"
+      },
+      "l-medium": {
+        "fontSize":   { "value": "14px" },
+        "lineHeight": { "value": "20px" },
+        "tracking":   { "value": "0" },
+        "fontWeight": { "value": "{font.weight.medium}" },
+        "description": "Labels con énfasis"
+      }
+    },
+    "body": {
+      "s": {
+        "fontSize":   { "value": "16px" },
+        "lineHeight": { "value": "22px" },
+        "tracking":   { "value": "0" },
+        "fontWeight": { "value": "{font.weight.regular}" },
+        "description": "Párrafos principales"
+      },
+      "l-medium": {
+        "fontSize":   { "value": "16px" },
+        "lineHeight": { "value": "22px" },
+        "tracking":   { "value": "0" },
+        "fontWeight": { "value": "{font.weight.medium}" },
+        "description": "Párrafos con peso medio"
+      },
+      "xl-bold": {
+        "fontSize":   { "value": "16px" },
+        "lineHeight": { "value": "22px" },
+        "tracking":   { "value": "0" },
+        "fontWeight": { "value": "{font.weight.bold}" },
+        "description": "Párrafos destacados"
+      }
+    },
+    "button": {
+      "s": {
+        "fontSize":   { "value": "14px" },
+        "lineHeight": { "value": "18px" },
+        "tracking":   { "value": "0" },
+        "description": "Botones pequeños"
+      },
+      "m": {
+        "fontSize":   { "value": "16px" },
+        "lineHeight": { "value": "20px" },
+        "tracking":   { "value": "0" },
+        "description": "Botones principales"
+      }
+    },
+    "link": {
+      "s": {
+        "fontSize":   { "value": "14px" },
+        "lineHeight": { "value": "18px" },
+        "description": "Links secundarios"
+      },
+      "m": {
+        "fontSize":   { "value": "16px" },
+        "lineHeight": { "value": "20px" },
+        "description": "Links principales"
+      }
+    },
+    "heading": {
+      "xs": {
+        "fontSize":   { "value": "18px" },
+        "lineHeight": { "value": "22px" },
+        "tracking":   { "value": "0" },
+        "description": "Subtítulos menores"
+      },
+      "xs-bold": {
+        "fontSize":   { "value": "18px" },
+        "lineHeight": { "value": "22px" },
+        "tracking":   { "value": "0" },
+        "fontWeight": { "value": "{font.weight.bold}" },
+        "description": "Subtítulos con énfasis"
+      },
+      "s": {
+        "fontSize":   { "value": "20px" },
+        "lineHeight": { "value": "24px" },
+        "tracking":   { "value": "0" },
+        "description": "Headings de sección"
+      },
+      "s-bold": {
+        "fontSize":   { "value": "20px" },
+        "lineHeight": { "value": "24px" },
+        "tracking":   { "value": "0" },
+        "fontWeight": { "value": "{font.weight.bold}" },
+        "description": "Headings de sección con peso"
+      },
+      "m": {
+        "fontSize":   { "value": "24px" },
+        "lineHeight": { "value": "28px" },
+        "tracking":   { "value": "0" },
+        "description": "Headings medianos"
+      },
+      "m-bold": {
+        "fontSize":   { "value": "24px" },
+        "lineHeight": { "value": "28px" },
+        "tracking":   { "value": "0" },
+        "fontWeight": { "value": "{font.weight.bold}" },
+        "description": "Headings medianos con peso"
+      },
+      "l": {
+        "fontSize":   { "value": "28px" },
+        "lineHeight": { "value": "32px" },
+        "tracking":   { "value": "0" },
+        "description": "Headings grandes"
+      },
+      "l-bold": {
+        "fontSize":   { "value": "28px" },
+        "lineHeight": { "value": "32px" },
+        "tracking":   { "value": "0" },
+        "fontWeight": { "value": "{font.weight.bold}" },
+        "description": "Headings grandes con peso"
+      },
+      "xl": {
+        "fontSize":   { "value": "32px" },
+        "lineHeight": { "value": "36px" },
+        "tracking":   { "value": "-1px" },
+        "description": "Headings principales"
+      },
+      "xl-bold": {
+        "fontSize":   { "value": "32px" },
+        "lineHeight": { "value": "36px" },
+        "tracking":   { "value": "-1px" },
+        "fontWeight": { "value": "{font.weight.bold}" },
+        "description": "Headings principales con peso"
+      }
+    },
+    "title": {
+      "xxs": {
+        "fontSize":   { "value": "36px" },
+        "lineHeight": { "value": "36px" },
+        "tracking":   { "value": "-1px" },
+        "description": "Títulos pequeños"
+      },
+      "xs": {
+        "fontSize":   { "value": "40px" },
+        "lineHeight": { "value": "40px" },
+        "tracking":   { "value": "-1px" },
+        "description": "Títulos medianos"
+      },
+      "m": {
+        "fontSize":   { "value": "72px" },
+        "lineHeight": { "value": "72px" },
+        "tracking":   { "value": "-1px" },
+        "description": "Títulos de página"
+      },
+      "l": {
+        "fontSize":   { "value": "84px" },
+        "lineHeight": { "value": "80px" },
+        "tracking":   { "value": "-1px" },
+        "description": "Títulos hero"
+      },
+      "xl": {
+        "fontSize":   { "value": "92px" },
+        "lineHeight": { "value": "96px" },
+        "tracking":   { "value": "-1px" },
+        "description": "Títulos de impacto"
+      },
+      "xxl": {
+        "fontSize":   { "value": "120px" },
+        "lineHeight": { "value": "116px" },
+        "tracking":   { "value": "-1px" },
+        "description": "Display máximo"
+      }
+    }
+  }
+}

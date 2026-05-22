@@ -1,0 +1,61 @@
+{
+  "color": {
+    "primary": {
+      "tafi": {
+        "01": { "value": "#FDF6F9", "description": "Fondos muy suaves, hover states" },
+        "02": { "value": "#FBE9F0", "description": "Fondos suaves, contenedores" },
+        "03": { "value": "#FAD1E1", "description": "Backgrounds destacados" },
+        "04": { "value": "#F7A1C3", "description": "Acentos, elementos secundarios" },
+        "05": { "value": "#FF80B2", "description": "Color principal — Botones, CTAs, logo" },
+        "06": { "value": "#EB4789", "description": "Hover del color principal" },
+        "07": { "value": "#D9266E", "description": "Estados activos, pressed" },
+        "08": { "value": "#9F144C", "description": "Texto inverso sobre fondo rosa" },
+        "09": { "value": "#660F32", "description": "Estados oscuros" }
+      },
+      "dark": { "value": "#1B1819", "description": "Dark backgrounds, footer" },
+      "gray": { "value": "#F7F3F4", "description": "Fondo neutro base" }
+    },
+    "gray": {
+      "01": { "value": "#1B1819", "description": "Texto principal" },
+      "02": { "value": "#353132", "description": "Texto secundario oscuro" },
+      "03": { "value": "#6B6164", "description": "Texto terciario" },
+      "04": { "value": "#86797D", "description": "Texto deshabilitado" },
+      "07": { "value": "#D1C7CA", "description": "Bordes, separadores" },
+      "09": { "value": "#EEE8E9", "description": "Fondos secundarios" },
+      "10": { "value": "#F7F3F4", "description": "Fondo neutro" },
+      "11": { "value": "#FFFFFF", "description": "Blanco puro" }
+    },
+    "secondary": {
+      "blue":   { "value": "#61A6FA", "description": "Mensajes informativos, accents" },
+      "lime":   { "value": "#BAF15B", "description": "Elementos frescos, energéticos" },
+      "violet": { "value": "#B7A6FD", "description": "Acentos creativos, destacados" }
+    },
+    "functional": {
+      "success": { "value": "#10B77F", "description": "Confirmaciones, estados positivos" },
+      "warning": { "value": "#EAAD00", "description": "Advertencias, alertas" },
+      "error":   { "value": "#CF2541", "description": "Errores, validaciones fallidas" },
+      "info":    { "value": "#3479E9", "description": "Tooltips, banners informativos" }
+    },
+    "semantic": {
+      "text": {
+        "primary":   { "value": "{color.gray.01}", "description": "Texto principal sobre fondo claro" },
+        "secondary": { "value": "{color.gray.02}", "description": "Texto complementario" },
+        "tertiary":  { "value": "{color.gray.03}", "description": "Texto deshabilitado, placeholders" },
+        "white":     { "value": "{color.gray.11}", "description": "Texto sobre fondo oscuro o rosa" }
+      },
+      "bg": {
+        "primary":     { "value": "{color.gray.11}", "description": "Fondo principal" },
+        "secondary":   { "value": "{color.gray.10}", "description": "Fondo gris suave, tarjetas" },
+        "dark":        { "value": "{color.primary.dark}", "description": "Footer, dark mode" }
+      },
+      "surface": {
+        "default":  { "value": "{color.gray.11}", "description": "Tarjetas, inputs" },
+        "hover":    { "value": "{color.gray.09}", "description": "Elementos interactivos en hover" },
+        "disabled": { "value": "{color.gray.09}", "description": "Campos inactivos" }
+      },
+      "border": {
+        "default": { "value": "{color.gray.07}", "description": "Bordes estándar" }
+      }
+    }
+  }
+}

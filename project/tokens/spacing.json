@@ -1,0 +1,30 @@
+{
+  "spacing": {
+    "xs":  { "value": "4px",  "description": "Gaps internos mínimos" },
+    "s":   { "value": "8px",  "description": "Padding de elementos compactos" },
+    "m":   { "value": "16px", "description": "Padding estándar de cards" },
+    "l":   { "value": "24px", "description": "Separación entre secciones" },
+    "xl":  { "value": "32px", "description": "Márgenes de layout" },
+    "xxl": { "value": "48px", "description": "Separación entre bloques grandes" }
+  },
+  "radius": {
+    "s":    { "value": "8px",    "description": "Inputs, chips pequeños" },
+    "m":    { "value": "12px",   "description": "Cards, botones principales" },
+    "l":    { "value": "16px",   "description": "Modales, paneles" },
+    "full": { "value": "9999px", "description": "Pills, avatares, badges" }
+  },
+  "shadow": {
+    "s": {
+      "value": "0px 1px 3px rgba(27, 24, 25, 0.08), 0px 1px 2px rgba(27, 24, 25, 0.06)",
+      "description": "Cards en reposo"
+    },
+    "m": {
+      "value": "0px 4px 8px rgba(27, 24, 25, 0.10), 0px 2px 4px rgba(27, 24, 25, 0.06)",
+      "description": "Cards en hover, floating elements"
+    },
+    "l": {
+      "value": "0px 12px 24px rgba(27, 24, 25, 0.12), 0px 4px 8px rgba(27, 24, 25, 0.08)",
+      "description": "Modales, drawers"
+    }
+  }
+}

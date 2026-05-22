@@ -1,0 +1,21 @@
+{
+  "name": "@tafi/design-system",
+  "version": "1.0.0",
+  "description": "Tafi Design System — tokens, CSS variables y fundamentos visuales de marca",
+  "main": "css/variables.css",
+  "files": [
+    "tokens/",
+    "css/"
+  ],
+  "scripts": {
+    "build": "style-dictionary build --config sd.config.json",
+    "build:watch": "style-dictionary build --config sd.config.json --watch"
+  },
+  "keywords": ["tafi", "design-system", "design-tokens", "css-variables"],
+  "author": "Dinámico <hola@bydinamico.com>",
+  "license": "UNLICENSED",
+  "private": true,
+  "devDependencies": {
+    "style-dictionary": "^3.9.0"
+  }
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <clipPath id="clip"><rect width="720" height="440"></rect></clipPath>
+  </defs>
+  <g clip-path="url(#clip)" fill="rgba(255,255,255,0.10)">
+    
+    <path d="M -40 -40 C 200 60, 60 280, 200 340 C 320 390, 360 240, 280 140 C 200 40, 120 -20, -40 -40 Z"></path>
+    <circle cx="640" cy="80" r="220"></circle>
+    <path d="M 540 360 C 620 300, 720 340, 780 440 L 540 440 Z"></path>
+  </g>
+</svg>

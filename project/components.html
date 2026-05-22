@@ -1,0 +1,1035 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>03 · Components — Tafi Brand System</title>
+<link rel="stylesheet" href="colors_and_type.css" />
+<link rel="stylesheet" href="brand-system-shared.css" />
+<style>
+  /* Logos */
+  .logo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .logo-tile {
+    border-radius: var(--radius-l);
+    padding: 48px 32px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border);
+    min-height: 180px;
+    position: relative;
+  }
+  .logo-tile svg, .logo-tile img { width: 180px; height: auto; display: block; }
+  .logo-tile .tag-mini {
+    position: absolute; bottom: 12px; left: 16px;
+    font-family: ui-monospace, monospace; font-size: 10px;
+    color: var(--fg3);
+  }
+  .logo-tile.rosa { background: var(--color-primary-tafi-05); border-color: transparent; }
+  .logo-tile.dark { background: var(--color-primary-dark); border-color: transparent; }
+  .logo-tile.light { background: var(--color-gray-11); }
+  .logo-tile.rosa .tag-mini, .logo-tile.dark .tag-mini { color: rgba(255,255,255,0.75); }
+
+  .logo-subhead {
+    font-family: var(--font-family-display);
+    font-weight: 700; font-size: 15px;
+    text-transform: uppercase; letter-spacing: 0.14em;
+    color: var(--fg3); margin: 32px 0 12px;
+  }
+  .logo-subhead:first-of-type { margin-top: 0; }
+
+  /* App Icon */
+  .appicon-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .appicon-card {
+    background: var(--bg2); padding: 32px;
+    border-radius: var(--radius-l); border: 1px solid var(--border);
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+  }
+  .appicon-card .icon {
+    width: 96px; height: 96px;
+    border-radius: 22px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: var(--shadow-m);
+  }
+  .appicon-card .icon.rosa { background: var(--color-primary-tafi-05); }
+  .appicon-card .icon.dark { background: var(--color-primary-dark); }
+  .appicon-card .icon.white { background: white; border: 1px solid var(--border); }
+  .appicon-card .icon.lime { background: var(--color-secondary-lime); }
+  .appicon-card .icon svg { width: 56px; height: 56px; }
+  .appicon-card .name {
+    font-size: 12px; font-weight: 600; color: var(--fg2);
+  }
+
+  /* Avatar */
+  .avatar-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .avatar-card {
+    background: var(--bg2); padding: 20px;
+    border-radius: var(--radius-m); border: 1px solid var(--border);
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+  }
+  .av {
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-family-body);
+    font-weight: 700; color: white;
+  }
+  .av.xs { width: 24px; height: 24px; font-size: 10px; }
+  .av.s  { width: 32px; height: 32px; font-size: 12px; }
+  .av.m  { width: 44px; height: 44px; font-size: 15px; }
+  .av.l  { width: 56px; height: 56px; font-size: 18px; }
+  .av.xl { width: 72px; height: 72px; font-size: 22px; }
+  .av.xxl{ width: 96px; height: 96px; font-size: 28px; }
+  .av.rosa { background: var(--color-primary-tafi-05); }
+  .av.dark { background: var(--color-primary-dark); color: var(--color-secondary-lime); }
+  .av.pale { background: var(--color-primary-tafi-02); color: var(--color-primary-tafi-08); }
+  .av.photo { background-size: cover; background-position: center; color: transparent; }
+  .avatar-card .cap {
+    font-family: ui-monospace, monospace;
+    font-size: 10px; color: var(--fg3);
+  }
+
+  /* Badge (brand) */
+  .badge-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .badge-tile {
+    background: var(--bg2); padding: 32px;
+    border-radius: var(--radius-l); border: 1px solid var(--border);
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+  }
+  .brand-badge {
+    padding: 10px 22px;
+    border-radius: 999px;
+    font-family: var(--font-family-body);
+    font-weight: 700; font-size: 14px;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .brand-badge.solid { background: var(--color-primary-tafi-05); color: white; }
+  .brand-badge.dark { background: var(--color-primary-dark); color: white; }
+  .brand-badge.outline {
+    background: transparent;
+    border: 1.5px solid var(--color-primary-tafi-05);
+    color: var(--color-primary-tafi-07);
+  }
+  .brand-badge .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: currentColor;
+  }
+
+  /* Sistema visual — shapes */
+  .shape-canvas {
+    background: var(--bg2);
+    border-radius: var(--radius-l);
+    padding: 40px;
+    min-height: 280px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .s-circle { position: absolute; border-radius: 50%; }
+  .s-pill { position: absolute; border-radius: 999px; }
+  .s-blob { position: absolute; border-radius: 60% 40% 50% 50% / 50% 60% 40% 50%; }
+  .s-square { position: absolute; border-radius: var(--radius-l); }
+
+  /* Tafi shape tiles — real 10 Normales + 8 Transparencia */
+  .tafi-shapes-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px;
+  }
+  .shape-tile {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-l);
+    padding: 20px 16px;
+    text-align: center;
+  }
+  .shape-tile svg {
+    width: 96px; height: 96px; margin: 8px auto 12px;
+    display: block;
+  }
+  .shape-tile .st-num {
+    font-family: ui-monospace, monospace; font-size: 10px;
+    color: var(--fg3); letter-spacing: 0.08em; margin-bottom: 4px;
+  }
+  .shape-tile .st-name {
+    font-family: var(--font-family-body); font-weight: 700; font-size: 14px;
+    color: var(--fg1); margin-bottom: 6px;
+  }
+  .shape-tile .st-desc {
+    font-size: 11px; line-height: 1.45; color: var(--fg3);
+  }
+
+  .layout-demo {
+    padding: 24px;
+    background: var(--bg2);
+    border-radius: var(--radius-l);
+    border: 1px solid var(--border);
+    display: grid; gap: 12px;
+  }
+  .layout-demo .bar { background: var(--color-primary-tafi-02); border-radius: 6px; }
+  .layout-demo[data-l="hero"]    { grid-template-columns: 1fr 1fr; aspect-ratio: 16/9; }
+  .layout-demo[data-l="split"]   { grid-template-columns: 2fr 1fr; aspect-ratio: 16/9; }
+  .layout-demo[data-l="stack"]   { grid-template-rows: auto auto auto; aspect-ratio: 9/12; }
+  .layout-demo[data-l="grid"]    { grid-template-columns: repeat(3,1fr); grid-template-rows: repeat(2,1fr); aspect-ratio: 4/3; }
+
+  /* Content blocks */
+  .bubble {
+    max-width: 320px;
+    padding: 16px 20px 16px 20px;
+    border-radius: 24px 24px 24px 6px;
+    font-family: var(--font-family-body);
+    font-size: 15px; line-height: 1.5;
+    margin-bottom: 12px;
+    display: inline-block;
+  }
+  .bubble.rosa { background: var(--color-primary-tafi-05); color: white; border-radius: 24px 24px 6px 24px; }
+  .bubble.pale { background: var(--color-primary-tafi-02); color: var(--color-primary-tafi-09); }
+  .bubble.dark { background: var(--color-primary-dark); color: white; }
+  .bubble.lime { background: var(--color-secondary-lime); color: var(--color-primary-dark); }
+
+  .cierre {
+    background: var(--color-primary-dark);
+    color: white;
+    border-radius: var(--radius-xl);
+    padding: 64px;
+    position: relative;
+    overflow: hidden;
+    min-height: 280px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .cierre .claim {
+    font-family: var(--font-family-display);
+    font-weight: 800;
+    font-size: 48px; line-height: 1;
+    letter-spacing: -0.03em;
+    max-width: 360px;
+  }
+  .cierre .logo-slot {
+    display: flex; align-items: center; gap: 16px;
+  }
+  .cierre .shape {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--color-primary-tafi-05);
+    width: 240px; height: 240px;
+    right: -40px; top: -40px;
+    opacity: 0.9;
+  }
+  .cierre.rosa { background: var(--color-primary-tafi-05); }
+  .cierre.rosa .shape { background: var(--color-primary-dark); opacity: 0.2; }
+  .cierre.lime { background: var(--color-secondary-lime); color: var(--color-primary-dark); }
+  .cierre.lime .shape { background: var(--color-primary-tafi-05); opacity: 0.9; }
+
+  .text-block {
+    background: var(--color-gray-11);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-l);
+    padding: 32px;
+  }
+  .text-block .eyebrow {
+    font-family: ui-monospace, monospace;
+    font-size: 11px; color: var(--color-primary-tafi-07);
+    letter-spacing: 0.16em; text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .text-block h3 {
+    font-family: var(--font-family-display);
+    font-weight: 800; font-size: 32px;
+    line-height: 1.05; letter-spacing: -0.02em;
+    margin: 0 0 12px;
+  }
+  .text-block p { margin: 0 0 12px; font-size: 15px; line-height: 1.6; color: var(--fg2); }
+
+  /* Content Blocks · real Figma content */
+  .cb-sub {
+    font-family: ui-monospace, monospace; font-size: 11px; font-weight: 600;
+    color: var(--fg3); letter-spacing: 0.14em; text-transform: uppercase;
+    margin: 32px 0 14px; padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Bubble chat demo */
+  .bubble-chat-demo {
+    background: var(--bg2);
+    border-radius: var(--radius-l);
+    padding: 32px;
+    border: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 12px;
+    max-width: 640px;
+  }
+  .bc-row { display: flex; }
+  .bc-row.end { justify-content: flex-end; }
+  .bc-bubble {
+    max-width: 420px;
+    padding: 14px 20px;
+    font-family: var(--font-family-body);
+    font-size: 17px; line-height: 1.4;
+    font-weight: 500;
+  }
+  .bc-bubble.down-left  { border-radius: 24px 24px 24px 6px; }
+  .bc-bubble.down-right { border-radius: 24px 24px 6px 24px; }
+  .bc-bubble.rosa { background: var(--color-primary-tafi-05); color: white; }
+  .bc-bubble.pale { background: var(--color-primary-tafi-02); color: var(--color-primary-tafi-09); }
+  .bc-bubble.dark { background: var(--color-primary-dark); color: white; }
+  .bc-bubble.lime { background: var(--color-secondary-lime); color: var(--color-primary-dark); }
+
+  /* Bubble size scale */
+  .bubble-size-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px;
+    margin-top: 16px;
+  }
+  .bs-tile {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: var(--radius-l);
+    padding: 20px 16px; text-align: center;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 140px;
+  }
+  .bs-bubble {
+    background: var(--color-primary-tafi-05); color: white;
+    border-radius: 24px 24px 24px 6px;
+    font-weight: 700; font-family: var(--font-family-display);
+    margin-bottom: 12px;
+    display: inline-block;
+  }
+  .bs-bubble.bs-xl { font-size: 20px; padding: 18px 26px; }
+  .bs-bubble.bs-l  { font-size: 16px; padding: 14px 20px; }
+  .bs-bubble.bs-m  { font-size: 13px; padding: 10px 16px; background: var(--color-primary-tafi-07); }
+  .bs-bubble.bs-s  { font-size: 11px; padding: 8px 12px; background: var(--color-primary-dark); }
+  .bs-bubble.bs-xs { font-size: 9px; padding: 6px 10px; background: var(--color-secondary-lime); color: var(--color-primary-dark); }
+  .bs-cap {
+    font-family: ui-monospace, monospace; font-size: 10px;
+    color: var(--fg3); letter-spacing: 0.08em;
+  }
+
+  /* Icon + Shape grid */
+  .icon-shape-grid {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px;
+    margin-top: 8px;
+  }
+  .is-tile {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: var(--radius-l);
+    padding: 20px 12px; text-align: center;
+  }
+  .is-wrap {
+    position: relative;
+    width: 96px; height: 96px;
+    margin: 0 auto 12px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .is-wrap .is-shape {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+  }
+  .is-wrap .is-shape.base.rosa-pale {
+    background: var(--color-primary-tafi-02);
+    border-radius: 24px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .is-wrap .is-icon {
+    position: relative; z-index: 2;
+    width: 40%; height: 40%;
+  }
+  .is-cap {
+    font-family: ui-monospace, monospace; font-size: 10px;
+    color: var(--fg3); letter-spacing: 0.08em;
+  }
+
+  /* Cierres — real Figma */
+  .cierre-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    margin-top: 8px;
+  }
+  .cierre-card {
+    border-radius: var(--radius-l);
+    padding: 40px 32px 32px;
+    min-height: 200px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    border: 1px solid var(--border);
+  }
+  .cierre-card.light { background: var(--bg1); }
+  .cierre-card.rosa  { background: var(--color-primary-tafi-05); border-color: transparent; }
+  .cierre-card.dark  { background: var(--color-primary-dark); border-color: transparent; }
+  .c-wordmark { margin-bottom: auto; }
+  .c-tagline {
+    font-family: var(--font-family-display); font-weight: 700;
+    font-size: 28px; line-height: 1.05; letter-spacing: -0.01em;
+    color: var(--color-primary-tafi-07);
+    margin-top: 24px;
+  }
+
+  .cierre-rrss-row {
+    display: flex; flex-wrap: wrap; gap: 48px;
+    align-items: center;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-l);
+    padding: 32px;
+  }
+  .c-rrss { display: flex; align-items: center; gap: 20px; }
+  .c-rrss-icon {
+    width: 64px; height: 64px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .c-rrss-icon.base { background: var(--color-primary-tafi-02); border-radius: 18px; }
+  .c-rrss-icon.burbuja {
+    background: var(--color-primary-dark);
+    border-radius: 32px 32px 32px 8px;
+  }
+  .c-rrss-icon svg { width: 32px; height: 32px; }
+  .c-rrss-icon-only { width: 48px; height: 48px; flex-shrink: 0; }
+  .c-rrss-text {
+    font-family: var(--font-family-display); font-weight: 700;
+    font-size: 26px; letter-spacing: -0.01em; color: var(--fg1);
+  }
+
+  .cierre-bullet-row {
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .c-bullet {
+    display: flex; align-items: flex-start; gap: 16px;
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: var(--radius-l);
+    padding: 20px 24px;
+  }
+  .c-bullet-dot {
+    width: 24px; height: 24px; flex-shrink: 0;
+    background: var(--color-primary-tafi-05);
+    border-radius: 50% 50% 50% 6px;
+    margin-top: 4px;
+  }
+  .c-bullet-dot.lime { background: var(--color-secondary-lime); }
+  .c-bullet-dot.dark { background: var(--color-primary-dark); }
+  .c-bullet-text {
+    font-family: var(--font-family-body); font-size: 17px; line-height: 1.45;
+    color: var(--fg1);
+  }
+
+  /* Text block — size scale */
+  .tb-scale {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: var(--radius-l);
+    padding: 24px 32px;
+  }
+  .tb-row {
+    display: grid; grid-template-columns: 60px 1fr 140px;
+    gap: 24px; align-items: baseline;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+  }
+  .tb-row:first-child { border-top: 0; }
+  .tb-lbl {
+    font-family: ui-monospace, monospace; font-size: 11px; font-weight: 700;
+    color: var(--color-primary-tafi-07);
+    letter-spacing: 0.08em;
+  }
+  .tb-text {
+    font-family: var(--font-family-display); font-weight: 700;
+    color: var(--fg1); letter-spacing: -0.01em; line-height: 1.05;
+  }
+  .tb-text.xxl { font-size: 48px; letter-spacing: -0.02em; }
+  .tb-text.l   { font-size: 32px; }
+  .tb-text.m   { font-size: 24px; line-height: 1.15; }
+  .tb-text.s   { font-size: 18px; line-height: 1.3; font-weight: 600; }
+  .tb-text.xs  { font-size: 13px; line-height: 1.5; font-weight: 500; color: var(--fg2); }
+  .tb-meta {
+    font-family: ui-monospace, monospace; font-size: 10px; color: var(--fg3);
+    letter-spacing: 0.06em; text-align: right;
+  }
+
+  .tb-bullets {
+    list-style: none; padding: 0; margin: 16px 0 0;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .tb-bullets li {
+    position: relative;
+    padding-left: 28px;
+    font-size: 15px; line-height: 1.5;
+  }
+  .tb-bullets li::before {
+    content: ""; position: absolute;
+    left: 0; top: 8px;
+    width: 14px; height: 14px;
+    background: var(--color-primary-tafi-05);
+    border-radius: 50% 50% 50% 3px;
+  }
+  .tb-bullets.dark-mode li::before { background: var(--color-primary-tafi-04); }
+
+  .color-use-row {
+    display: grid; grid-template-columns: 1fr 3fr; gap: 24px;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+    align-items: center;
+  }
+  .color-use-row:first-child { border-top: 0; }
+  .color-use-row .bar { height: 24px; border-radius: 6px; }
+  .color-use-row .desc { font-size: 13px; color: var(--fg2); }
+  .color-use-row .pct {
+    font-family: var(--font-family-display);
+    font-weight: 800; font-size: 28px;
+    letter-spacing: -0.01em;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="ds-topnav">
+    <a href="index.html">Índice</a>
+    <a href="brand-system.html">Brand System</a>
+    <a href="product-components.html">Product Components</a>
+    <span class="sep"></span>
+    <span class="tag">03 · Components</span>
+  </nav>
+
+  <div class="ds-breadcrumb">
+    <a href="brand-system.html">Brand System</a>
+    <span class="arrow">›</span>
+    <span>03 — Components</span>
+  </div>
+
+  <header class="hero" data-variant="lime">
+    <div class="eyebrow">03 · Components</div>
+    <h1>Componentes<br/>de marca.</h1>
+    <p>Piezas expresivas de identidad: logo y sus variantes, sistema visual (grids,
+      shapes, color use) y content blocks para comunicación. No confundir con los
+      componentes de producto (botones, tablas, formularios) — esos viven en Product Components.</p>
+    <span data-tafi-logo="wordmark" data-color="dark" data-width="96"
+          style="position:absolute;top:48px;right:64px;"></span>
+  </header>
+
+  <div class="in-page-toc">
+    <span class="title">En esta página</span>
+    <a href="#logos">3.1 Logos</a>
+    <a href="#sistema-visual">3.2 Sistema Visual</a>
+    <a href="#content-blocks">3.3 Content Blocks</a>
+  </div>
+
+  <!-- 3.1 LOGOS -->
+  <section class="block" id="logos">
+    <div class="section-num">3.1 · Logos</div>
+    <h2>Logos</h2>
+    <p class="sub">El sistema de identidad tiene cuatro construcciones: el <strong>wordmark</strong>
+      <em>tafi</em>, el <strong>símbolo</strong> (isotipo <em>t.</em>), el <strong>app icon</strong>
+      para productos digitales, y el <strong>avatar + badge</strong> para representaciones de marca
+      en UI. Todos se usan como SVG vector — nunca re-escritos en tipografía.</p>
+
+    <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px;">
+      <a href="assets/logos/wordmark-rosa-white.svg" download
+         style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px;
+                background: var(--color-primary-tafi-05); color: white; text-decoration: none;
+                border-radius: 999px; font-weight: 600; font-size: 14px;">
+        ↓ Wordmark (SVG)
+      </a>
+      <a href="assets/logos/tafi-symbol-rosa.svg" download
+         style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px;
+                background: var(--color-primary-dark); color: white; text-decoration: none;
+                border-radius: 999px; font-weight: 600; font-size: 14px;">
+        ↓ Símbolo (SVG)
+      </a>
+      <a href="#" onclick="downloadAllLogos(event)"
+         style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px;
+                background: transparent; color: var(--fg1); text-decoration: none;
+                border: 1.5px solid var(--color-gray-07);
+                border-radius: 999px; font-weight: 600; font-size: 14px;">
+        ↓ Paquete completo (12 SVG)
+      </a>
+      <span style="align-self: center; font-size: 12px; color: var(--fg3);">
+        PNG y EPS bajo pedido → <a href="mailto:brand@tafi.app" style="color: var(--fg3);">brand@tafi.app</a>
+      </span>
+    </div>
+
+    <h3>Wordmark</h3>
+    <div class="logo-grid">
+      <div class="logo-tile light">
+        <span data-tafi-logo="wordmark" data-color="dark" data-width="180"></span>
+        <span class="tag-mini">wordmark-dark-rosa</span>
+      </div>
+      <div class="logo-tile rosa">
+        <span data-tafi-logo="wordmark" data-color="white" data-width="180"></span>
+        <span class="tag-mini">wordmark-white-rosa</span>
+      </div>
+      <div class="logo-tile dark">
+        <span data-tafi-logo="wordmark" data-color="rosa" data-star="white" data-width="180"></span>
+        <span class="tag-mini">wordmark-rosa-white</span>
+      </div>
+    </div>
+
+    <h3>Símbolo</h3>
+    <p class="sub" style="margin-bottom:12px;">Para espacios reducidos o cuando la marca ya está establecida visualmente.</p>
+    <div class="logo-grid">
+      <div class="logo-tile light">
+        <span data-tafi-logo="symbol" data-color="rosa" data-star="dark" data-width="110"></span>
+        <span class="tag-mini">symbol-rosa</span>
+      </div>
+      <div class="logo-tile rosa">
+        <span data-tafi-logo="symbol" data-color="white" data-star="dark" data-width="110"></span>
+        <span class="tag-mini">symbol-white</span>
+      </div>
+      <div class="logo-tile dark">
+        <span data-tafi-logo="symbol" data-color="rosa" data-star="white" data-width="110"></span>
+        <span class="tag-mini">symbol-rosa-star-white</span>
+      </div>
+    </div>
+
+    <h3>App Icon</h3>
+    <p class="sub" style="margin-bottom:12px;">Icono de aplicación — iOS, Android, PWA. Radio nativo del sistema (iOS: continuous 22%, Android: 25%).</p>
+    <div class="appicon-grid">
+      <div class="appicon-card">
+        <div class="icon rosa"><span data-tafi-logo="symbol" data-color="white" data-star="dark" data-width="56"></span></div>
+        <div class="name">Primario · rosa</div>
+      </div>
+      <div class="appicon-card">
+        <div class="icon dark"><span data-tafi-logo="symbol" data-color="rosa" data-star="white" data-width="56"></span></div>
+        <div class="name">Dark</div>
+      </div>
+      <div class="appicon-card">
+        <div class="icon white"><span data-tafi-logo="symbol" data-color="rosa" data-star="dark" data-width="56"></span></div>
+        <div class="name">Light</div>
+      </div>
+      <div class="appicon-card">
+        <div class="icon lime"><span data-tafi-logo="symbol" data-color="dark" data-star="rosa" data-width="56"></span></div>
+        <div class="name">Secondary · lime</div>
+      </div>
+    </div>
+
+    <h3>Avatar</h3>
+    <p class="sub" style="margin-bottom:12px;">Para representar usuarios o la marca en contextos de UI. Tamaños xs · s · m · l · xl · xxl.</p>
+    <div class="avatar-grid">
+      <div class="avatar-card"><div class="av xs rosa">JG</div><div class="cap">xs · 24px</div></div>
+      <div class="avatar-card"><div class="av s rosa">JG</div><div class="cap">s · 32px</div></div>
+      <div class="avatar-card"><div class="av m rosa">JG</div><div class="cap">m · 44px</div></div>
+      <div class="avatar-card"><div class="av l rosa">JG</div><div class="cap">l · 56px</div></div>
+      <div class="avatar-card"><div class="av xl rosa">JG</div><div class="cap">xl · 72px</div></div>
+      <div class="avatar-card"><div class="av xxl rosa">JG</div><div class="cap">xxl · 96px</div></div>
+    </div>
+    <div class="avatar-grid" style="margin-top:16px;">
+      <div class="avatar-card"><div class="av l dark">MA</div><div class="cap">dark</div></div>
+      <div class="avatar-card"><div class="av l pale">LC</div><div class="cap">pale</div></div>
+      <div class="avatar-card"><div class="av l rosa"><span data-tafi-logo="symbol" data-color="white" data-star="dark" data-width="28"></span></div><div class="cap">brand</div></div>
+      <div class="avatar-card"><div class="av l" style="background:var(--color-secondary-lime);color:var(--color-primary-dark);">TF</div><div class="cap">lime</div></div>
+      <div class="avatar-card"><div class="av l" style="background:var(--color-secondary-blue);">BL</div><div class="cap">blue</div></div>
+      <div class="avatar-card"><div class="av l" style="background:var(--color-secondary-violet);">VI</div><div class="cap">violet</div></div>
+    </div>
+
+    <h3>Badge (brand)</h3>
+    <p class="sub" style="margin-bottom:12px;">Sello de marca para piezas de comunicación — no confundir con badges de estado en UI.</p>
+    <div class="badge-grid">
+      <div class="badge-tile">
+        <span class="brand-badge solid"><span class="dot"></span>Tafi Verified</span>
+        <div class="cap" style="font-family:ui-monospace,monospace;font-size:10px;color:var(--fg3);">solid</div>
+      </div>
+      <div class="badge-tile">
+        <span class="brand-badge dark"><span class="dot"></span>Powered by Tafi</span>
+        <div class="cap" style="font-family:ui-monospace,monospace;font-size:10px;color:var(--fg3);">dark</div>
+      </div>
+      <div class="badge-tile">
+        <span class="brand-badge outline"><span class="dot"></span>Socio oficial</span>
+        <div class="cap" style="font-family:ui-monospace,monospace;font-size:10px;color:var(--fg3);">outline</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3.2 SISTEMA VISUAL -->
+  <section class="block" id="sistema-visual">
+    <div class="section-num">3.2 · Sistema Visual</div>
+    <h2>Sistema Visual</h2>
+    <p class="sub">Cómo componemos una pieza. Grids de layout, estructuras estándar y formas —
+      normales y dinámicas — que juntas arman el lenguaje visual de Tafi.</p>
+
+    <h3>Color Use · 40-20-10-30</h3>
+    <p class="sub" style="margin-bottom:12px;">Proporciones de uso en cualquier pieza. La regla se mide sobre el área total, no sobre la cantidad de elementos.</p>
+    <div>
+      <div class="color-use-row">
+        <div class="pct" style="color:var(--color-primary-tafi-05);">40%</div>
+        <div>
+          <div class="bar" style="background:var(--color-primary-tafi-05); width: 60%;"></div>
+          <div class="desc" style="margin-top:8px;"><strong>Rosa primario</strong> — fondos de hero, CTAs, áreas de marca fuerte.</div>
+        </div>
+      </div>
+      <div class="color-use-row">
+        <div class="pct" style="color:var(--color-gray-02);">20%</div>
+        <div>
+          <div class="bar" style="background:var(--color-gray-02); width: 30%;"></div>
+          <div class="desc" style="margin-top:8px;"><strong>Grises / negros</strong> — tipografía principal, superficies oscuras, soporte estructural.</div>
+        </div>
+      </div>
+      <div class="color-use-row">
+        <div class="pct" style="color:var(--color-secondary-lime);">10%</div>
+        <div>
+          <div class="bar" style="background:var(--color-secondary-lime); width: 15%;"></div>
+          <div class="desc" style="margin-top:8px;"><strong>Secundarios (lime/blue/violet)</strong> — acentos puntuales, nunca protagonistas.</div>
+        </div>
+      </div>
+      <div class="color-use-row">
+        <div class="pct" style="color:var(--fg3);">30%</div>
+        <div>
+          <div class="bar" style="background:var(--color-gray-11); border: 1px solid var(--border); width: 45%;"></div>
+          <div class="desc" style="margin-top:8px;"><strong>Blanco / fondo neutro</strong> — aire. Tafi respira. Nunca apretar el layout.</div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Layout Grid</h3>
+    <p class="sub" style="margin-bottom:12px;">Grid de 12 columnas con gutter 16px. En mobile colapsa a 4 columnas con gutter 12px.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div>
+        <div class="cap" style="font-family:ui-monospace,monospace;font-size:10px;color:var(--fg3);margin-bottom:8px;">DESKTOP · 12 COL · GUTTER 16</div>
+        <div style="display:grid;grid-template-columns:repeat(12,1fr);gap:8px;padding:12px;background:var(--bg2);border-radius:var(--radius-m);">
+          <div style="background:var(--color-primary-tafi-02);height:48px;border-radius:4px;grid-column: span 1;"></div>
+          <div style="background:var(--color-primary-tafi-02);height:48px;border-radius:4px;grid-column: span 1;"></div>
+          <div style="background:var(--color-primary-tafi-02);height:48px;border-radius:4px;grid-column: span 1;"></div>
+          <div style="background:var(--color-primary-tafi-02);height:48px;border-radius:4px;grid-column: span 1;"></div>
+          <div style="background:var(--color-primary-tafi-02);height:48px;border-radius:4px;grid-column: span 1;"></div>
+          <div style="background:var(--color-primary-tafi-02);height:48px;border-radius:4px;grid-column: span 1;"></div>
+          <div style="background:var(--color-primary-tafi-02);height:48px;border-radius:4px;grid-column: span 1;"></div>
+          <div style="background:var(--color-primary-tafi-02);height:48px;border-radius:4px;grid-column: span 1;"></div>
+          <div style="background:var(--color-primary-tafi-02);height:48px;border-radius:4px;grid-column: span 1;"></div>
+          <div style="background:var(--color-primary-tafi-02);height:48px;border-radius:4px;grid-column: span 1;"></div>
+          <div style="background:var(--color-primary-tafi-02);height:48px;border-radius:4px;grid-column: span 1;"></div>
+          <div style="background:var(--color-primary-tafi-02);height:48px;border-radius:4px;grid-column: span 1;"></div>
+        </div>
+      </div>
+      <div>
+        <div class="cap" style="font-family:ui-monospace,monospace;font-size:10px;color:var(--fg3);margin-bottom:8px;">MOBILE · 4 COL · GUTTER 12</div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px;background:var(--bg2);border-radius:var(--radius-m);max-width:320px;">
+          <div style="background:var(--color-primary-tafi-02);height:48px;border-radius:4px;"></div>
+          <div style="background:var(--color-primary-tafi-02);height:48px;border-radius:4px;"></div>
+          <div style="background:var(--color-primary-tafi-02);height:48px;border-radius:4px;"></div>
+          <div style="background:var(--color-primary-tafi-02);height:48px;border-radius:4px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Standard Layouts</h3>
+    <p class="sub" style="margin-bottom:12px;">Cuatro patrones base — cubren el 90% de las piezas de comunicación.</p>
+    <div class="cols-4">
+      <div>
+        <div class="cap" style="font-family:ui-monospace,monospace;font-size:10px;color:var(--fg3);margin-bottom:8px;">01 · HERO</div>
+        <div class="layout-demo" data-l="hero">
+          <div class="bar"></div>
+          <div class="bar"></div>
+        </div>
+      </div>
+      <div>
+        <div class="cap" style="font-family:ui-monospace,monospace;font-size:10px;color:var(--fg3);margin-bottom:8px;">02 · SPLIT</div>
+        <div class="layout-demo" data-l="split">
+          <div class="bar"></div>
+          <div class="bar"></div>
+        </div>
+      </div>
+      <div>
+        <div class="cap" style="font-family:ui-monospace,monospace;font-size:10px;color:var(--fg3);margin-bottom:8px;">03 · STACK</div>
+        <div class="layout-demo" data-l="stack">
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+        </div>
+      </div>
+      <div>
+        <div class="cap" style="font-family:ui-monospace,monospace;font-size:10px;color:var(--fg3);margin-bottom:8px;">04 · GRID</div>
+        <div class="layout-demo" data-l="grid">
+          <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+          <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Formas Normales · 10 tipos</h3>
+    <p class="sub" style="margin-bottom: 20px;">Estas figuras se inspiran en las <strong>burbujas de conversación y gestos humanos</strong>,
+      evocando calidez y naturalidad. Cada una tiene un uso recomendado.</p>
+    <div class="tafi-shapes-grid" id="shapes-normales"></div>
+
+    <h3 style="margin-top: 56px;">Formas con Transparencia · 8 tipos</h3>
+    <p class="sub" style="margin-bottom: 20px;">Representan la voz visual de Tafi. Cada burbuja es una conversación abierta,
+      clara y humana. Cuando las ves juntas, sientes diálogo, confianza y fluidez.</p>
+    <div class="tafi-shapes-grid" id="shapes-transparencia"></div>
+
+    <h3 style="margin-top: 56px;">Curvas que fluyen</h3>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px;">
+      <div style="padding: 20px 24px; background: var(--bg2); border-radius: var(--radius-l);">
+        <div style="font-family: var(--font-family-display); font-weight: 700; font-size: 18px; color: var(--fg1); margin-bottom: 6px;">Proporciones equilibradas</div>
+        <div style="font-size: 13px; color: var(--fg3); line-height: 1.5;">Evitan el ruido y priorizan la claridad.</div>
+      </div>
+      <div style="padding: 20px 24px; background: var(--bg2); border-radius: var(--radius-l);">
+        <div style="font-family: var(--font-family-display); font-weight: 700; font-size: 18px; color: var(--fg1); margin-bottom: 6px;">Uso flexible</div>
+        <div style="font-size: 13px; color: var(--fg3); line-height: 1.5;">Pueden enmarcar, destacar o contener información.</div>
+      </div>
+      <div style="padding: 20px 24px; background: var(--bg2); border-radius: var(--radius-l);">
+        <div style="font-family: var(--font-family-display); font-weight: 700; font-size: 18px; color: var(--fg1); margin-bottom: 6px;">Conexión con el color</div>
+        <div style="font-size: 13px; color: var(--fg3); line-height: 1.5;">Las formas y el color trabajan en conjunto para reforzar el estado de ánimo de cada pieza.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3.3 CONTENT BLOCKS -->
+  <section class="block" id="content-blocks">
+    <div class="section-num">3.3 · Content Blocks</div>
+    <h2>Content Blocks</h2>
+    <p class="sub">Bloques expresivos de comunicación. Se combinan en templates para armar mailers,
+      posts y piezas de campaña. Cada bloque tiene una misión distinta y un estilo tipográfico asociado.</p>
+
+    <!-- BUBBLE BLOCKS -->
+    <h3>Bubble blocks</h3>
+    <p class="sub" style="margin-bottom: 20px;">Mensajes en formato chat. Se componen con una <strong>burbuja de conversación</strong>
+      (redondeada con la esquina <em>down-left</em> o <em>down-right</em>) y un <strong>ícono dentro de una forma</strong>.
+      5 tamaños: XS · S · M · L · XL.</p>
+
+    <h4 class="cb-sub">Bubble Chat · anatomía</h4>
+    <div class="bubble-chat-demo">
+      <div class="bc-row">
+        <div class="bc-bubble rosa down-left">¿Te transferí al alias o al Cuenta?</div>
+      </div>
+      <div class="bc-row end">
+        <div class="bc-bubble pale down-right">Al alias, más fácil. <strong>tafi.rocio</strong></div>
+      </div>
+      <div class="bc-row">
+        <div class="bc-bubble dark down-left">Listo, ya te llegó 👀</div>
+      </div>
+      <div class="bc-row end">
+        <div class="bc-bubble lime down-right">¡Genial! Gracias capa 💚</div>
+      </div>
+    </div>
+
+    <h4 class="cb-sub">Tamaños · Bubble</h4>
+    <div class="bubble-size-grid">
+      <div class="bs-tile"><div class="bs-bubble bs-xl">XL · 72 px</div><div class="bs-cap">Size XL</div></div>
+      <div class="bs-tile"><div class="bs-bubble bs-l">L · 56 px</div><div class="bs-cap">Size L</div></div>
+      <div class="bs-tile"><div class="bs-bubble bs-m">M · 40 px</div><div class="bs-cap">Size M</div></div>
+      <div class="bs-tile"><div class="bs-bubble bs-s">S · 28 px</div><div class="bs-cap">Size S</div></div>
+      <div class="bs-tile"><div class="bs-bubble bs-xs">XS · 20 px</div><div class="bs-cap">Size XS</div></div>
+    </div>
+
+    <h4 class="cb-sub">Icon + Shape · combinaciones</h4>
+    <p class="sub" style="margin-bottom: 16px;">Ícono outline dentro de una forma del sistema.
+      Combiná cualquier forma (Base, Triangle, Burbuja, Chat, Hexágono) con cualquier ícono — siempre el ícono centrado y con tamaño proporcional (42% de la altura del contenedor).</p>
+    <div class="icon-shape-grid">
+      <div class="is-tile">
+        <div class="is-wrap"><div class="is-shape base rosa-pale"><svg width="42%" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary-tafi-07)" stroke-width="2"><path d="M20 15c0 1.1-.9 2-2 2H7l-4 4V5c0-1.1.9-2 2-2h13c1.1 0 2 .9 2 2v10z"/></svg></div></div>
+        <div class="is-cap">Base · Chat</div>
+      </div>
+      <div class="is-tile">
+        <div class="is-wrap">
+          <svg class="is-shape" viewBox="0 0 188 188"><path d="M 0 128.47 C 0 57.52 57.52 0 128.47 0 L 150.4 0 C 171.17 0 188 16.83 188 37.6 L 188 150.4 C 188 171.17 171.17 188 150.4 188 L 37.6 188 C 16.83 188 0 171.17 0 150.4 L 0 128.47 Z" fill="var(--color-primary-tafi-05)"/></svg>
+          <svg class="is-icon" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        </div>
+        <div class="is-cap">Triangle · Sent</div>
+      </div>
+      <div class="is-tile">
+        <div class="is-wrap">
+          <svg class="is-shape" viewBox="0 0 240 240"><path d="M 0 96 C 0 42.98 42.98 0 96 0 L 192 0 C 218.51 0 240 21.49 240 48 L 240 192 C 240 218.51 218.51 240 192 240 L 96 240 C 42.98 240 0 197.02 0 144 L 0 96 Z" fill="var(--color-primary-dark)"/></svg>
+          <svg class="is-icon" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <div class="is-cap">Burbuja · Clock</div>
+      </div>
+      <div class="is-tile">
+        <div class="is-wrap">
+          <svg class="is-shape" viewBox="0 0 240 216"><path d="M 48 0 L 192 0 C 218.51 0 240 21.49 240 48 L 240 168 C 240 194.51 218.51 216 192 216 L 140 216 L 112 240 L 112 216 L 48 216 C 21.49 216 0 194.51 0 168 L 0 48 C 0 21.49 21.49 0 48 0 Z" fill="var(--color-secondary-lime)"/></svg>
+          <svg class="is-icon" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary-dark)" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </div>
+        <div class="is-cap">Chat · WhatsApp</div>
+      </div>
+      <div class="is-tile">
+        <div class="is-wrap">
+          <svg class="is-shape" viewBox="0 0 240 240"><path d="M 120 4 L 220 62 L 220 178 L 120 236 L 20 178 L 20 62 Z" fill="var(--color-secondary-violet)"/></svg>
+          <svg class="is-icon" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 5L2 7"/></svg>
+        </div>
+        <div class="is-cap">Hexágono · Mail</div>
+      </div>
+      <div class="is-tile">
+        <div class="is-wrap">
+          <svg class="is-shape" viewBox="0 0 240 220"><path d="M 40 20 C 40 8.95 48.95 0 60 0 L 200 0 C 211.05 0 220 8.95 220 20 L 220 120 C 220 175.23 175.23 220 120 220 C 64.77 220 20 175.23 20 120 L 20 40 C 20 28.95 28.95 20 40 20 Z" fill="var(--color-primary-tafi-02)"/></svg>
+          <svg class="is-icon" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary-tafi-07)" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <div class="is-cap">Sonrisa · Heart</div>
+      </div>
+    </div>
+
+    <!-- CIERRES -->
+    <h3 style="margin-top: 64px;">Cierres de marca</h3>
+    <p class="sub" style="margin-bottom: 20px;">Pieza de cierre de campaña — siempre <strong>logo + tagline</strong>, opcionalmente acompañada de
+      <strong>Web + RRSS</strong> o de un <strong>bullet con burbuja</strong>. Usar al final de mailers, posts, videos y presentaciones.</p>
+
+    <h4 class="cb-sub">Logo + Tagline (Size S)</h4>
+    <div class="cierre-grid">
+      <div class="cierre-card light">
+        <div class="c-wordmark"><span data-tafi-logo="wordmark" data-color="rosa" data-star="dark" data-width="140"></span></div>
+        <div class="c-tagline">Dulces por dentro.</div>
+      </div>
+      <div class="cierre-card rosa">
+        <div class="c-wordmark"><span data-tafi-logo="wordmark" data-color="white" data-width="140"></span></div>
+        <div class="c-tagline" style="color: white;">Tu dinero, más simple.</div>
+      </div>
+      <div class="cierre-card dark">
+        <div class="c-wordmark"><span data-tafi-logo="wordmark" data-color="rosa" data-star="white" data-width="140"></span></div>
+        <div class="c-tagline" style="color: white;">Abre tu Tafi en 3 min.</div>
+      </div>
+    </div>
+
+    <h4 class="cb-sub">Web & RRSS · con ícono en forma (Size XL)</h4>
+    <div class="cierre-rrss-row">
+      <div class="c-rrss">
+        <div class="c-rrss-icon base">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--color-primary-tafi-07)" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 17V7l7 5-7 5z" fill="var(--color-primary-tafi-07)" stroke="none"/></svg>
+        </div>
+        <div class="c-rrss-text">Tafi.com.pa</div>
+      </div>
+      <div class="c-rrss">
+        <svg class="c-rrss-icon-only" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary-tafi-05)" stroke-width="2.2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.72"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.72-1.72"/></svg>
+        <div class="c-rrss-text">@tafi.pa</div>
+      </div>
+      <div class="c-rrss">
+        <div class="c-rrss-icon burbuja">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <div class="c-rrss-text">5.0 · App Store</div>
+      </div>
+    </div>
+
+    <h4 class="cb-sub">Type · Bullet + Bubble (Size L)</h4>
+    <div class="cierre-bullet-row">
+      <div class="c-bullet">
+        <div class="c-bullet-dot"></div>
+        <div class="c-bullet-text">Abre tu cuenta en <strong>3 minutos</strong>, sin costo de apertura.</div>
+      </div>
+      <div class="c-bullet">
+        <div class="c-bullet-dot lime"></div>
+        <div class="c-bullet-text">Recibe y envía dinero por <strong>Cuenta, alias o QR</strong>.</div>
+      </div>
+      <div class="c-bullet">
+        <div class="c-bullet-dot dark"></div>
+        <div class="c-bullet-text">Paga servicios, celular y transporte sin salir de la app.</div>
+      </div>
+    </div>
+
+    <!-- TEXT BLOCK -->
+    <h3 style="margin-top: 64px;">Text block</h3>
+    <p class="sub" style="margin-bottom: 20px;">Bloques de texto estándar. 5 tamaños (XS · S · M · L · XXL) · con o sin bullet.
+      Usar para comunicar un concepto con densidad media — complementan a Bubble y Cierres.</p>
+
+    <h4 class="cb-sub">Jerarquía de tamaños</h4>
+    <div class="tb-scale">
+      <div class="tb-row"><div class="tb-lbl">XXL</div><div class="tb-text xxl">Tu dinero, en movimiento.</div><div class="tb-meta">120 / 120 · -2</div></div>
+      <div class="tb-row"><div class="tb-lbl">L</div><div class="tb-text l">Abre tu cuenta Tafi en 3 minutos</div><div class="tb-meta">72 / 72 · -1</div></div>
+      <div class="tb-row"><div class="tb-lbl">M</div><div class="tb-text m">Sin costo de apertura ni mantenimiento mensual.</div><div class="tb-meta">56 / 64 · -1</div></div>
+      <div class="tb-row"><div class="tb-lbl">S</div><div class="tb-text s">Envía y recibe dinero con alias, Cuenta o QR. Instantáneo.</div><div class="tb-meta">40 / 48 · -0.5</div></div>
+      <div class="tb-row"><div class="tb-lbl">XS</div><div class="tb-text xs">Términos y condiciones aplican. Tafi es una billetera virtual regulada por el SBP.</div><div class="tb-meta">20 / 28 · 0</div></div>
+    </div>
+
+    <h4 class="cb-sub">Con bullet</h4>
+    <div class="cols-2">
+      <div class="text-block">
+        <div class="eyebrow">Cuenta Tafi</div>
+        <h3>Abre tu cuenta en 3 minutos</h3>
+        <ul class="tb-bullets">
+          <li>Sin costo de apertura</li>
+          <li>Sin mínimo de saldo</li>
+          <li>Validación 100% digital con cédula</li>
+        </ul>
+      </div>
+      <div class="text-block" style="background: var(--color-primary-dark); color: white; border-color: transparent;">
+        <div class="eyebrow" style="color: var(--color-primary-tafi-04);">Tafi Business</div>
+        <h3 style="color: white;">Para tu comercio, que ya arranca</h3>
+        <ul class="tb-bullets dark-mode">
+          <li>QR, link de pago, POS virtual</li>
+          <li>Liquidación instantánea</li>
+          <li>Tarifas claras, sin letra chica</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="ds-footer">
+    <a href="foundations.html" style="color:inherit;">← 02 Foundations</a> ·
+    03 · Components · <a href="brand-system.html" style="color:inherit">hub</a> ·
+    <a href="templates.html" style="color:var(--color-primary-tafi-07);font-weight:600;">siguiente → 04 Templates</a>
+  </footer>
+</div>
+
+<script src="assets/logos/tafi-logo.js"></script>
+<script>
+  function downloadAllLogos(e) {
+    e.preventDefault();
+    const files = [
+      'wordmark-rosa-white.svg','wordmark-dark-rosa.svg','wordmark-white-rosa.svg',
+      'wordmark-rosa-dark.svg','wordmark-dark-lime.svg',
+      'tafi-symbol-rosa.svg','tafi-symbol-dark.svg','tafi-symbol-white.svg',
+      'symbol-rosa-t.svg','symbol-rosa-dot-inner.svg','symbol-rosa-dot-outer.svg',
+      'wordmark-rosa-dot-inner.svg'
+    ];
+    files.forEach((f, i) => {
+      setTimeout(() => {
+        const a = document.createElement('a');
+        a.href = 'assets/logos/' + f;
+        a.download = f;
+        document.body.appendChild(a); a.click(); a.remove();
+      }, i * 200);
+    });
+  }
+</script>
+<script>
+  // Real shape paths from Figma (240x240 or 188x188 viewBox).
+  // Burbuja = real path from Tafi figma. Others are SVG approximations of the named figure.
+  const SHAPE_PATHS = {
+    triangle: "M 56 8 C 84 -8 156 -8 184 8 C 212 24 232 60 232 96 L 232 184 C 232 212 212 232 184 232 L 56 232 C 28 232 8 212 8 184 L 8 96 C 8 60 28 24 56 8 Z",
+    base:     "M 40 0 L 200 0 C 222.09 0 240 17.91 240 40 L 240 200 C 240 222.09 222.09 240 200 240 L 40 240 C 17.91 240 0 222.09 0 200 L 0 40 C 0 17.91 17.91 0 40 0 Z",
+    chat:     "M 48 0 L 192 0 C 218.51 0 240 21.49 240 48 L 240 168 C 240 194.51 218.51 216 192 216 L 140 216 L 112 240 L 112 216 L 48 216 C 21.49 216 0 194.51 0 168 L 0 48 C 0 21.49 21.49 0 48 0 Z",
+    burbuja:  "M 0 96 C 0 42.98 42.98 0 96 0 L 192 0 C 218.51 0 240 21.49 240 48 L 240 192 C 240 218.51 218.51 240 192 240 L 96 240 C 42.98 240 0 197.02 0 144 L 0 96 Z",
+    hexagono: "M 120 4 L 220 62 L 220 178 L 120 236 L 20 178 L 20 62 Z",
+    sonrisa:  "M 40 20 C 40 8.95 48.95 0 60 0 L 200 0 C 211.05 0 220 8.95 220 20 L 220 120 C 220 175.23 175.23 220 120 220 C 64.77 220 20 175.23 20 120 L 20 40 C 20 28.95 28.95 20 40 20 Z",
+    pentagono:"M 120 8 L 232 88 L 189 220 L 51 220 L 8 88 Z",
+    spark:    "M 120 8 C 125 70 170 115 232 120 C 170 125 125 170 120 232 C 115 170 70 125 8 120 C 70 115 115 70 120 8 Z",
+    star:     "M 120 8 L 150 90 L 232 94 L 170 148 L 190 228 L 120 182 L 50 228 L 70 148 L 8 94 L 90 90 Z",
+    diamante: "M 120 8 L 232 120 L 120 232 L 8 120 Z",
+  };
+  const NORMALES = [
+    ["01","Triangle","Representa movimiento y apertura. Perfecta para esquinas o composiciones con dirección.","triangle","var(--color-primary-tafi-05)"],
+    ["02","Base","Base estructural del sistema. Simple, versátil y equilibrada.","base","var(--color-primary-tafi-02)"],
+    ["03","Chat","Inspirada en las conversaciones de chat. Simboliza conexión y fluidez.","chat","var(--color-primary-dark)"],
+    ["04","Burbuja","Forma amigable y estable, ideal para fondos o contenedores de información.","burbuja","var(--color-primary-tafi-07)"],
+    ["05","Hexágono","Transmite dinamismo y naturalidad. Ideal para layouts más fluidos.","hexagono","var(--color-secondary-lime)"],
+    ["06","Sonrisa","Evoca el toque relajado y divertido de la marca. Perfecta para destacar.","sonrisa","var(--color-primary-tafi-05)"],
+    ["07","Pentágono","Estabilidad y confianza. Útil para destacar valores o mensajes clave.","pentagono","var(--color-secondary-blue)"],
+    ["08","Spark","Energía y movimiento. Funciona como acento o punto focal.","spark","var(--color-primary-tafi-05)"],
+    ["09","Star","Humor y espontaneidad. Ideal para resaltar beneficios o íconos.","star","var(--color-secondary-lime)"],
+    ["10","Diamante","Conexión y unión. Se usa para componer fondos o acentos visuales.","diamante","var(--color-secondary-violet)"],
+  ];
+  const TRANSPARENCIA = [
+    ["01","Punto","La forma base del sistema de conversación. Equilibrada, clara y estable.","burbuja"],
+    ["02","Diálogo","Representa una conversación abierta y fluida. Suaviza los mensajes y crea una sensación más humana.","chat"],
+    ["03","Nota","Perfecta para destacar mensajes breves o frases clave. Ideal para mobile o banners angostos.","base"],
+    ["04","Chat","Forma extendida, usada para mensajes más largos o destacados. Ideal para headers o testimonios.","chat"],
+    ["05","Conversación","Cercanía y movimiento. Perfecta para composiciones dinámicas o interactivas.","burbuja"],
+    ["06","Eco","El intercambio: ida y vuelta entre usuario y marca. Ideal para estructuras con dos mensajes o quotes.","triangle"],
+    ["07","Mensaje","La forma más minimalista. Representa claridad, foco y síntesis.","diamante"],
+    ["08","Diálogo libre","La más orgánica. Refleja la conversación humana. Para campañas visuales expresivas.","sonrisa"],
+  ];
+
+  function shapeSVG(pathKey, fill) {
+    const d = SHAPE_PATHS[pathKey] || SHAPE_PATHS.burbuja;
+    return `<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="${d}" fill="${fill}"/>
+    </svg>`;
+  }
+  const nl = document.getElementById('shapes-normales');
+  if (nl) NORMALES.forEach(([num, name, desc, key, fill]) => {
+    const div = document.createElement('div'); div.className = 'shape-tile';
+    div.innerHTML = `${shapeSVG(key, fill)}
+      <div class="st-num">${num}</div>
+      <div class="st-name">${name}</div>
+      <div class="st-desc">${desc}</div>`;
+    nl.appendChild(div);
+  });
+  const tr = document.getElementById('shapes-transparencia');
+  if (tr) TRANSPARENCIA.forEach(([num, name, desc, key]) => {
+    const div = document.createElement('div'); div.className = 'shape-tile';
+    // Transparencia = outline (transparent fill, stroke)
+    const pathD = SHAPE_PATHS[key] || SHAPE_PATHS.burbuja;
+    div.innerHTML = `<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+        <path d="${pathD}" fill="none" stroke="var(--color-primary-tafi-05)" stroke-width="6"/>
+      </svg>
+      <div class="st-num">${num}</div>
+      <div class="st-name">${name}</div>
+      <div class="st-desc">${desc}</div>`;
+    tr.appendChild(div);
+  });
+</script>
+</body>
+</html>
